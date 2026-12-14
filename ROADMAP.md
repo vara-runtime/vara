@@ -2,10 +2,12 @@
 
 ### v0.5.0
 - [ ] standard library
-    - [ ] Application builder
-        - [x] logging
-        - [ ] diagnostics
-        - [ ] lifecycle
+    - [ ] host
+        - [x] application builder
+        - [x] application
+            - [x] logging
+            - [ ] UI
+                - [ ] iced?
     - [ ] networking
         - [ ] websockets
         - [ ] UDP
@@ -14,9 +16,6 @@
         - [ ] OAuth
         - [ ] CSV
         - [ ] parquet
-    - [ ] UI
-        - [ ] iced?
-    
 
 ### do at a later veresion
 - [ ] standard library
