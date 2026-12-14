@@ -1,29 +1,17 @@
+use std::sync::Arc;
 
-enum Severity {
-    DEBUG,
-    INFO,
-    WARNING,
-    ERROR,
-    CRITICAL
-}
+use mlua::{ExternalError, ExternalResult};
 
-impl Severity {
-    fn label(&self) -> &'static str {
-        match self {
-            Self::DEBUG => "DEBUG",
-            Self::INFO => "INFO",
-            Self::WARNING => "WARNING",
-            Self::ERROR => "ERROR",
-            Self::CRITICAL => "CRITICAL",
-        }
-    }
-}
-
+use crate::{Severity, log_file_sink::LogFileSink};
 
 #[derive(mlua::UserData)]
 pub struct Logger{
     #[lua(skip)]
     pub log_to_console: bool,
+    #[lua(skip)]
+    pub log_to_file: bool,
+    #[lua(skip)]
+    pub file_sink: Option<Arc<LogFileSink>>
 }
 
 #[mlua::userdata_impl]
@@ -42,6 +30,15 @@ impl Logger {
             let datetime = vara_chrono::now(context, ())?;
             println!("\x1b[2m[{}] {ansi_colour}\x1b[22m{:8}\x1b[0m {message}",datetime.to_iso8601(),severity.label())
         }
+
+        if self.log_to_file {
+            let Some(file_sink) = &self.file_sink else {
+                return Err("Logger has no file sink".into_lua_err())
+            };
+
+            file_sink.log(context, severity, message).into_lua_err()?;
+        }
+
 
         Ok(())
     } 
@@ -74,6 +71,10 @@ impl Logger {
 
 impl Default for Logger {
     fn default() -> Self {
-        Self { log_to_console: false }
+        Self { 
+            log_to_console: false,
+            log_to_file: false, 
+            file_sink: None
+        }
     }
 }

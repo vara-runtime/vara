@@ -3,7 +3,7 @@
 ### v0.5.0
 - [ ] standard library
     - [ ] Application builder
-        - [ ] logging
+        - [x] logging
         - [ ] diagnostics
         - [ ] lifecycle
     - [ ] networking

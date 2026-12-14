@@ -16,3 +16,5 @@ mlua = { version = "0.12.1", features = [
 
 vara_util = { path = "../vara-util" }
 vara_chrono = { path = "../vara-chrono" }
+serde = "1.0.230"
+serde_json = "1.0.157"

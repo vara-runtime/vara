@@ -32,6 +32,14 @@ declare extern type ApplicationBuilder with
     function EnableConsoleLog(self): ApplicationBuilder
     --[=[
         @within ApplicationBuilder
+        @method EnableFileLog
+        @return Itself.
+
+        Enable loggers to output to a log.ndjson file using the [open telemetry](https://opentelemetry.io/docs/specs/otel/logs/data-model/) specification.
+    ]=]
+    function EnableFileLog(self): ApplicationBuilder
+    --[=[
+        @within ApplicationBuilder
         @method Build
         @return A new application object.
 

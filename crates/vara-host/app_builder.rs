@@ -1,3 +1,5 @@
+use std::path::Path;
+
 use crate::app_obj::Application;
 
 #[derive(mlua::UserData)]
@@ -13,7 +15,7 @@ impl ApplicationBuilder {
     #[lua(skip)]
     pub fn new() -> Self {
         Self { 
-            app: Application::default()
+            app: Application::new(&Path::new("log.ndjson"))
         }
     }
 
@@ -42,6 +44,16 @@ impl ApplicationBuilder {
         {
             let mut builder = this.borrow_mut::<ApplicationBuilder>()?;
             builder.app.log_console_enabled = true
+        }
+
+        Ok(this)
+    }
+
+    #[lua(name = "EnableFileLog")]
+    fn enable_file_log(this: mlua::AnyUserData) -> mlua::Result<mlua::AnyUserData>{
+        {
+            let mut builder = this.borrow_mut::<ApplicationBuilder>()?;
+            builder.app.log_file_enabled = true
         }
 
         Ok(this)
