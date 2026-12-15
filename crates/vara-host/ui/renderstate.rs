@@ -3,6 +3,8 @@ use std::sync::Arc;
 use wgpu::{Device, Instance};
 use winit::{event_loop::ActiveEventLoop, keyboard::KeyCode, window::Window};
 
+use crate::ui::{frame::Frame, frame_pipeline::FramePipeline};
+
 pub struct RenderState {
     window: Arc<Window>,
     instance: Instance,
@@ -11,7 +13,8 @@ pub struct RenderState {
     queue: wgpu::Queue,
     surface_config: wgpu::SurfaceConfiguration,
     needs_resize: bool,
-    is_surface_configured: bool
+    is_surface_configured: bool,
+    frame_pipeline: FramePipeline
 }
 
 impl RenderState {
@@ -64,6 +67,8 @@ impl RenderState {
             color_space: wgpu::SurfaceColorSpace::Auto,
         };
 
+        let frame_pipeline = FramePipeline::new(&device, &surface_config);
+
         Ok(Self{
             window,
             instance,
@@ -72,7 +77,8 @@ impl RenderState {
             queue,
             needs_resize: true,
             is_surface_configured: false,
-            surface_config
+            surface_config,
+            frame_pipeline
         })
     }
 
@@ -122,7 +128,7 @@ impl RenderState {
             wgpu::CurrentSurfaceTexture::Outdated => {
                 self.surface.configure(&self.device, &self.surface_config);
                 return Ok(());
-            }
+            } 
             wgpu::CurrentSurfaceTexture::Lost => {
                 return Err("Lost device".into());
             }
@@ -134,7 +140,7 @@ impl RenderState {
         });
 
         {
-            let _render_pass = encoder.begin_render_pass(&wgpu::RenderPassDescriptor {
+            let mut render_pass = encoder.begin_render_pass(&wgpu::RenderPassDescriptor {
                 label: Some("Render Pass"),
                 color_attachments: &[Some(wgpu::RenderPassColorAttachment { 
                     view: &view, 
@@ -142,10 +148,10 @@ impl RenderState {
                     resolve_target: None, 
                     ops: wgpu::Operations { 
                         load: wgpu::LoadOp::Clear(wgpu::Color { 
-                            r: 1.0, 
-                            g: 1.0, 
-                            b: 1.0, 
-                            a: 1.0 
+                            r: 0.02, 
+                            g: 0.02, 
+                            b: 0.02, 
+                            a: 1.0
                         }), 
                         store: wgpu::StoreOp::Store }
                 })],
@@ -155,6 +161,28 @@ impl RenderState {
                 timestamp_writes: None,
                 multiview_mask: None
             });
+
+            self.frame_pipeline.clear();
+
+            self.frame_pipeline.add_frame(Frame {
+                position: [-0.98, 0.9],
+                size: [1.95, 0.1],
+                colour: [0.05, 0.05, 0.05, 1.0],
+                corner_radius: 0.01,
+                border_width: 0.005,
+                border_colour: [1.0, 1.0, 1.0, 1.0],
+            });
+            self.frame_pipeline.add_frame(Frame {
+                position: [-0.98, 0.78],
+                size: [1.95, 0.1],
+                colour: [0.05, 0.05, 0.05, 1.0],
+                corner_radius: 0.01,
+                border_width: 0.005,
+                border_colour: [1.0, 1.0, 1.0, 1.0],
+            });
+
+            self.frame_pipeline.upload(&self.queue);
+            self.frame_pipeline.render(&mut render_pass);
         }
 
         self.queue.submit(std::iter::once(encoder.finish()));

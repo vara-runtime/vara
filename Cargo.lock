@@ -4593,6 +4593,7 @@ dependencies = [
 name = "vara_host"
 version = "0.0.0"
 dependencies = [
+ "bytemuck",
  "mlua",
  "serde",
  "serde_json",
