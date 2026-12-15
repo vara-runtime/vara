@@ -1,7 +1,7 @@
 --[=[
     @class ApplicationBuilder
 
-    A class for building application objects.
+    A object for building application objects.
 ]=]
 declare extern type ApplicationBuilder with
     --[=[
@@ -51,7 +51,7 @@ end
 --[=[
     @class Application
 
-    A class for managing applications.
+    A object for managing applications.
 ]=]
 declare extern type Application with
     read Name: string
@@ -64,6 +64,14 @@ declare extern type Application with
         Creates a new logger object.
     ]=]
     function Logger(self): Logger
+    --[=[
+        @within Application
+        @method UiContext
+        @return A new UiContext.
+
+        Creates a new UiContext.
+    ]=]
+    function UiContext(self): UiContext
 end
 
 
@@ -113,4 +121,19 @@ declare extern type Logger with
         Logs a message with log level = Critical
     ]=]        
     function Critical(self,message: string)
+end
+
+--[=[
+    @class UiContext
+
+    Object for drawing and managing user interfaces.
+]=]
+declare extern type UiContext with 
+    --[=[
+        @within UiContext
+        @method run
+
+        Starts rendering the user interface.
+    ]=]
+    function run(self)
 end

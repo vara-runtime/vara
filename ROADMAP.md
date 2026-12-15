@@ -7,7 +7,12 @@
         - [x] application
             - [x] logging
             - [ ] UI
-                - [ ] iced?
+                - [ ] box drawing
+                - [ ] squircles
+                - [ ] ui tree
+                - [ ] taffy layouts
+                - [ ] text
+                - [ ] images
     - [ ] networking
         - [ ] websockets
         - [ ] UDP

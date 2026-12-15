@@ -14,3 +14,5 @@ logger:Debug("message B")
 logger:Warning("message C")
 logger:Error("message D")
 logger:Critical("message E")
+
+app:UiContext():run()
