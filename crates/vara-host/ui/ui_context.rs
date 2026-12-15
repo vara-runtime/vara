@@ -1,7 +1,7 @@
 use std::sync::Arc;
 
 use mlua::ExternalResult;
-use winit::{application::ApplicationHandler, event::{KeyEvent, WindowEvent}, event_loop::EventLoop, keyboard::{KeyCode, PhysicalKey}, window::Window};
+use winit::{application::ApplicationHandler, event::{KeyEvent, WindowEvent}, event_loop::EventLoop, keyboard::PhysicalKey, window::Window};
 
 use crate::ui::renderstate::RenderState;
 
@@ -56,9 +56,17 @@ impl ApplicationHandler<RenderState> for UiContext {
 
         match event {
             WindowEvent::CloseRequested => event_loop.exit(),
-            WindowEvent::Resized(size) => state.resize(size.width,size.height),
+            WindowEvent::Resized(size) => {
+                state.resize(size.width,size.height);
+            },
             WindowEvent::RedrawRequested => {
-                state.render();
+                match state.render() {
+                    Ok(_) => {}
+                    Err(e) => {
+                        println!("ui error: {}",e);
+                        event_loop.exit();
+                    }
+                };
             },
              WindowEvent::KeyboardInput {
                 event:

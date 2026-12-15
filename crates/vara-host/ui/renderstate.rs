@@ -1,7 +1,7 @@
 use std::sync::Arc;
 
 use wgpu::{Device, Instance};
-use winit::{event_loop::{self, ActiveEventLoop}, keyboard::KeyCode, window::Window};
+use winit::{event_loop::ActiveEventLoop, keyboard::KeyCode, window::Window};
 
 pub struct RenderState {
     window: Arc<Window>,
@@ -10,6 +10,7 @@ pub struct RenderState {
     device: Device,
     queue: wgpu::Queue,
     surface_config: wgpu::SurfaceConfiguration,
+    needs_resize: bool,
     is_surface_configured: bool
 }
 
@@ -69,18 +70,20 @@ impl RenderState {
             surface,
             device,
             queue,
+            needs_resize: true,
             is_surface_configured: false,
             surface_config
         })
     }
 
     pub fn resize(&mut self, width: u32, height: u32) {
-        if width > 0 && height > 0 {
-            self.surface_config.width = width;
-            self.surface_config.height = height;
-            self.surface.configure(&self.device, &self.surface_config);
-            self.is_surface_configured = true;
+        if width == 0 || height == 0 {
+            return
         }
+
+        self.surface_config.width = width;
+        self.surface_config.height = height;
+        self.needs_resize = true
     }   
 
     pub fn handle_key(&self,event_loop: &ActiveEventLoop, code: KeyCode, is_pressed: bool) {
@@ -90,7 +93,73 @@ impl RenderState {
         }
     }
 
-    pub fn render(&mut self) {
-        // self.window.request_redraw();
+    pub fn render(&mut self) -> Result<(),Box<dyn std::error::Error>> {
+        
+        if self.surface_config.width == 0 || self.surface_config.height == 0 {
+            return Ok(())
+        }
+
+        if self.needs_resize {
+            self.surface.configure(&self.device, &self.surface_config);
+            self.needs_resize = false;
+            self.is_surface_configured = true;
+        }
+
+        if !self.is_surface_configured {
+            return Ok(())
+        }
+
+        let output = match self.surface.get_current_texture() {
+            wgpu::CurrentSurfaceTexture::Success(surface_texture) => surface_texture,
+            wgpu::CurrentSurfaceTexture::Suboptimal(surface_texture) => {
+                surface_texture
+            }
+            wgpu::CurrentSurfaceTexture::Timeout
+            | wgpu::CurrentSurfaceTexture::Occluded
+            | wgpu::CurrentSurfaceTexture::Validation => {
+                return Ok(());
+            }
+            wgpu::CurrentSurfaceTexture::Outdated => {
+                self.surface.configure(&self.device, &self.surface_config);
+                return Ok(());
+            }
+            wgpu::CurrentSurfaceTexture::Lost => {
+                return Err("Lost device".into());
+            }
+        };
+
+        let view = output.texture.create_view(&wgpu::TextureViewDescriptor::default());
+        let mut encoder = self.device.create_command_encoder(&wgpu::wgt::CommandEncoderDescriptor { 
+            label: Some("Command Encoder")
+        });
+
+        {
+            let _render_pass = encoder.begin_render_pass(&wgpu::RenderPassDescriptor {
+                label: Some("Render Pass"),
+                color_attachments: &[Some(wgpu::RenderPassColorAttachment { 
+                    view: &view, 
+                    depth_slice: None, 
+                    resolve_target: None, 
+                    ops: wgpu::Operations { 
+                        load: wgpu::LoadOp::Clear(wgpu::Color { 
+                            r: 1.0, 
+                            g: 1.0, 
+                            b: 1.0, 
+                            a: 1.0 
+                        }), 
+                        store: wgpu::StoreOp::Store }
+                })],
+
+                depth_stencil_attachment: None,
+                occlusion_query_set: None,
+                timestamp_writes: None,
+                multiview_mask: None
+            });
+        }
+
+        self.queue.submit(std::iter::once(encoder.finish()));
+        self.queue.present(output);
+
+        Ok(())
     }
 }
