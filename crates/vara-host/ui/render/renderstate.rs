@@ -163,9 +163,9 @@ impl RenderState {
                 multiview_mask: None
             });
 
-            self.frame_pipeline.clear();
+            self.frame_pipeline.begin();
 
-            self.frame_pipeline.add_frame(Frame {
+            self.frame_pipeline.draw_frame(Frame {
                 position: [-0.98, 0.9],
                 size: [1.95, 0.1],
                 colour: [0.05, 0.05, 0.05, 1.0],
@@ -173,7 +173,7 @@ impl RenderState {
                 border_width: 0.005,
                 border_colour: [1.0, 1.0, 1.0, 1.0],
             });
-            self.frame_pipeline.add_frame(Frame {
+            self.frame_pipeline.draw_frame(Frame {
                 position: [-0.98, 0.78],
                 size: [1.95, 0.1],
                 colour: [0.05, 0.05, 0.05, 1.0],
@@ -182,7 +182,7 @@ impl RenderState {
                 border_colour: [1.0, 1.0, 1.0, 1.0],
             });
 
-            self.frame_pipeline.upload(&self.queue);
+            self.frame_pipeline.upload(&self.device,&self.queue);
             self.frame_pipeline.render(&mut render_pass);
         }
 

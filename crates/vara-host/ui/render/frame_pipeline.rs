@@ -19,10 +19,12 @@ pub struct FramePipeline {
     index_buffer: wgpu::Buffer,
 
     instance_buffer: wgpu::Buffer,
+    instance_capacity: u64,
+
+    staging_buffer: Vec<Frame>,
+    instance_count: u32,
 
     render_pipeline: wgpu::RenderPipeline,
-
-    instances: Vec<Frame>,
 }
 
 impl FramePipeline {
@@ -104,35 +106,59 @@ impl FramePipeline {
             vertex_buffer,
             index_buffer,
             instance_buffer,
-            render_pipeline,
 
-            instances: Vec::new(),
+            instance_capacity: INITIAL_BUFFER_SIZE,
+            staging_buffer: Vec::with_capacity(256),
+            instance_count: 0,
+
+            render_pipeline,
         }
     }
 
-    pub fn clear(&mut self) {
-        self.instances.clear();
+    pub fn begin(&mut self){
+        self.staging_buffer.clear();
+        self.instance_count = 0;
     }
 
-    pub fn add_frame(&mut self, frame: Frame) {
-        self.instances.push(frame);
+    pub fn draw_frame(&mut self, frame: Frame){
+        self.staging_buffer.push(frame);
+        self.instance_count += 1;
     }
 
-    pub fn upload(&mut self, queue: &wgpu::Queue) {
-        if self.instances.is_empty() {
+    pub fn upload(&mut self,device: &wgpu::Device, queue: &wgpu::Queue) {
+        if self.staging_buffer.is_empty() {
             return;
         }
 
-        queue.write_buffer(&self.instance_buffer, 0, bytemuck::cast_slice(&self.instances));
+        let data = bytemuck::cast_slice(&self.staging_buffer);
+        let required_size = data.len() as u64;
+
+        if required_size > self.instance_capacity {
+
+            self.instance_capacity = required_size.next_power_of_two();
+            self.instance_buffer = device.create_buffer(&wgpu::BufferDescriptor {
+                label: Some("instance buffer"),
+                size: self.instance_capacity,
+                usage: wgpu::BufferUsages::VERTEX | wgpu::BufferUsages::COPY_DST,
+                mapped_at_creation: false
+            })
+        }
+
+        queue.write_buffer(&self.instance_buffer, 0, data);
     }
 
     pub fn render(&self, render_pass: &mut wgpu::RenderPass) {
+
+        if self.instance_count == 0 {
+            return;
+        }
+
         render_pass.set_pipeline(&self.render_pipeline);
 
         render_pass.set_vertex_buffer(0, self.vertex_buffer.slice(..));
         render_pass.set_vertex_buffer(1, self.instance_buffer.slice(..));
         render_pass.set_index_buffer(self.index_buffer.slice(..), wgpu::IndexFormat::Uint16);
 
-        render_pass.draw_indexed(0..6, 0, 0..self.instances.len() as u32);
+        render_pass.draw_indexed(0..6, 0, 0..self.instance_count as u32);
     }
 }
