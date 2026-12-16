@@ -3,7 +3,8 @@ use std::sync::Arc;
 use wgpu::{Device, Instance};
 use winit::{event_loop::ActiveEventLoop, keyboard::KeyCode, window::Window};
 
-use crate::ui::{frame::Frame, frame_pipeline::FramePipeline};
+use crate::ui::components::frame::Frame;
+use super::frame_pipeline::FramePipeline;
 
 pub struct RenderState {
     window: Arc<Window>,

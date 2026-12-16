@@ -6,9 +6,9 @@
         - [x] application builder
         - [x] application
             - [x] logging
-            - [ ] UI
-                - [ ] box drawing
-                - [ ] squircles
+            - [] UI
+                - [x] box drawing
+                - [x] squircles
                 - [ ] ui tree
                 - [ ] taffy layouts
                 - [ ] text

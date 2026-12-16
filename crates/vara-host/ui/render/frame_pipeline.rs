@@ -1,4 +1,5 @@
-use super::{frame::Frame, vertex::Vertex};
+use crate::ui::components::frame::Frame;
+use crate::ui::components::vertex::Vertex;
 
 use wgpu::util::DeviceExt;
 
@@ -28,7 +29,7 @@ impl FramePipeline {
     pub fn new(device: &wgpu::Device, config: &wgpu::SurfaceConfiguration) -> Self {
         let shader = device.create_shader_module(wgpu::ShaderModuleDescriptor {
             label: Some("shader"),
-            source: wgpu::ShaderSource::Wgsl(include_str!("frame.wgsl").into()),
+            source: wgpu::ShaderSource::Wgsl(include_str!("../frame.wgsl").into()),
         });
 
         let render_pipeline_layout = device.create_pipeline_layout(&wgpu::PipelineLayoutDescriptor {
