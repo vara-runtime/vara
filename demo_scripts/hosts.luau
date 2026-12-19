@@ -9,7 +9,4 @@ local app = host.ApplicationBuilder()
 
 local logger = app:Logger()
 
-app:UiContext():run()
-
-
 logger:Info("test")
