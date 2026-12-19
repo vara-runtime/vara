@@ -46,40 +46,6 @@ impl mlua::FromLua for SerdeFormat {
     }
 }
 
-fn encode(
-    context: &mlua::Lua,
-    (format, value): (SerdeFormat, mlua::Value),
-) -> mlua::Result<mlua::LuaString> {
-    let bytes = match format {
-        SerdeFormat::JSON => {
-            let serialised: serde_json::Value =
-                context.from_value_with(value, LUAU_DESERIALISE_OPTION)?;
-            serde_json::to_vec(&serialised).into_lua_err()?
-        }
-
-        SerdeFormat::TOML => {
-            let serialised: toml::Value =
-                context.from_value_with(value, LUAU_DESERIALISE_OPTION)?;
-            toml::to_string(&serialised)
-                .into_lua_err()?
-                .as_bytes()
-                .to_vec()
-        }
-
-        SerdeFormat::YAML => {
-            // saphyr for some reason needs us to use serde_json values
-            let serialised: serde_json::Value =
-                context.from_value_with(value, LUAU_DESERIALISE_OPTION)?;
-
-            serde_saphyr::to_string(&serialised)
-                .into_lua_err()?
-                .into_bytes()
-        }
-    };
-
-    context.create_string(bytes)
-}
-
 fn decode(
     context: &mlua::Lua,
     (format, value): (SerdeFormat, mlua::LuaString),
@@ -111,9 +77,51 @@ fn decode(
     }
 }
 
+fn encode_json(context: &mlua::Lua,value: mlua::Value) -> mlua::Result<mlua::Buffer>{
+    let serialised: serde_json::Value = context.from_value_with(value, LUAU_DESERIALISE_OPTION)?;
+    let bytes = serde_json::to_vec(&serialised).into_lua_err()?;
+
+    context.create_buffer(bytes)
+}
+
+fn encode_toml(context: &mlua::Lua,value: mlua::Value) -> mlua::Result<mlua::Buffer>{
+    let serialised: toml::Value = context.from_value_with(value, LUAU_DESERIALISE_OPTION)?;
+    let bytes = toml::to_string(&serialised)
+        .into_lua_err()?
+        .as_bytes()
+        .to_vec();
+
+    context.create_buffer(bytes)
+}
+
+fn encode_yaml(context: &mlua::Lua,value: mlua::Value) -> mlua::Result<mlua::Buffer>{
+    // saphyr for some reason needs us to use serde_json values
+    let serialised: serde_json::Value = context.from_value_with(value, LUAU_DESERIALISE_OPTION)?;
+
+    let bytes = serde_saphyr::to_string(&serialised)
+        .into_lua_err()?
+        .into_bytes();
+
+    context.create_buffer(bytes)
+}
+
 pub fn get_module(context: &mlua::Lua) -> mlua::Result<mlua::Table> {
+
+    let json_table = TableBuilder::new(context.clone())?
+        .add_function("Encode", encode_json)?
+        .build_readonly()?;
+
+    let toml_table = TableBuilder::new(context.clone())?
+        .add_function("Encode", encode_toml)?
+        .build_readonly()?;
+
+    let yaml_table = TableBuilder::new(context.clone())?
+        .add_function("Encode", encode_yaml)?
+        .build_readonly()?;
+
     TableBuilder::new(context.clone())?
-        .add_function("Encode", encode)?
-        .add_function("Decode", decode)?
+        .add_value("Json", json_table)?
+        .add_value("Toml", toml_table)?
+        .add_value("Yaml", yaml_table)?
         .build_readonly()
 }
