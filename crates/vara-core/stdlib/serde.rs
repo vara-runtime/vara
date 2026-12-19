@@ -46,10 +46,43 @@ fn encode_yaml(context: &mlua::Lua,value: mlua::Value) -> mlua::Result<mlua::Buf
     context.create_buffer(bytes)
 }
 
-fn encode_csv(context: &mlua::Lua,tab: mlua::Table) -> mlua::Result<mlua::Buffer>{
+fn encode_csv_headerless(context: &mlua::Lua,tab: mlua::Table) -> mlua::Result<mlua::Buffer>{
     let mut result = Vec::new();
     {
-        let mut writer = csv::WriterBuilder::new().from_writer(&mut result);
+        let mut writer = csv::WriterBuilder::new()
+        .has_headers(false)
+        .from_writer(&mut result);
+
+        for row in tab.sequence_values::<mlua::Table>() {
+            let row = row?;
+            let mut record = Vec::new();
+
+            for value in row.sequence_values::<mlua::Value>() {
+                record.push(value?.to_string()?)
+            }
+
+            writer.write_record(&record).into_lua_err()?;
+        }
+
+        writer.flush().into_lua_err()?;
+    }
+
+
+    context.create_buffer(result)
+}
+
+fn encode_csv(context: &mlua::Lua,(tab,has_headers): (mlua::Table,Option<bool>)) -> mlua::Result<mlua::Buffer>{
+    let has_headers = has_headers.unwrap_or(true);
+
+    if has_headers == false {
+        return encode_csv_headerless(context, tab);
+    }
+
+    let mut result = Vec::new();
+    {
+        let mut writer = csv::WriterBuilder::new()
+        .has_headers(true)
+        .from_writer(&mut result);
 
         let first_row: mlua::Table = tab.get(1)?;
         let mut headers = Vec::new();
@@ -68,11 +101,7 @@ fn encode_csv(context: &mlua::Lua,tab: mlua::Table) -> mlua::Result<mlua::Buffer
             for header in &headers {
                 let value: mlua::Value = row.get(header.as_str())?;
 
-                let value_string = match value {
-                    _ => value.to_string()?
-                };
-
-                record.push(value_string)
+                record.push(value.to_string()?)
             }
 
             writer.write_record(&record).into_lua_err()?;
@@ -80,7 +109,7 @@ fn encode_csv(context: &mlua::Lua,tab: mlua::Table) -> mlua::Result<mlua::Buffer
 
         writer.flush().into_lua_err()?;
     }
-    
+
     context.create_buffer(result)
 }
 
@@ -112,7 +141,7 @@ fn decode_yaml(context: &mlua::Lua,value: mlua::Buffer) -> mlua::Result<mlua::Va
 
 fn decode_csv(context: &mlua::Lua,(data,has_headers): (mlua::Buffer,Option<bool>)) -> mlua::Result<mlua::Table>{
 
-    let has_headers = has_headers.unwrap_or(false);
+    let has_headers = has_headers.unwrap_or(true);
 
     let mut reader = csv::ReaderBuilder::new()
         .has_headers(has_headers)

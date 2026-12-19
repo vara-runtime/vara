@@ -117,18 +117,20 @@ module.Csv = {
 		@within serde
 		@method Encode
 		@param data The data being encoded.
+		@param has_headers Whether the csv data is expected to have headers.
 		@tag must_use
 		@return buffer
 		
 		Encodes the data provided into CSV.
 	]=]
-	Encode = function(data: {{string} | {[string]: string}}): buffer
+	Encode = function(data: {{string} | {[string]: string}},has_headers: boolean?): buffer
 		return nil :: unknown
 	end,
 	--[=[
 		@within serde
 		@method Decode
 		@param data The data being decoded.
+		@param has_headers Whether the csv data is expected to have headers.
 		@tag must_use
 		@return unknown
 		

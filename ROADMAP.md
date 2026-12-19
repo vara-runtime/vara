@@ -7,7 +7,7 @@
         - [x] application
             - [x] logging
     - [ ] serde rework
-        - [ ] CSV
+        - [x] CSV
         - [ ] parquet
         - [ ] compression
             - [ ] zlib

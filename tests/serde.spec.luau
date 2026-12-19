@@ -99,23 +99,19 @@ c,456,d
         {one = "c",two = "d",three = "456"}
     }
 
-    unit.AssertEquals(buffer.tostring(serde.Csv.Encode(decoded)), encoded)
+    unit.AssertEquals(buffer.tostring(serde.Csv.Encode(decoded,true)), encoded)
     unit.AssertTableEquals(serde.Csv.Decode(buffer.fromstring(encoded),true), decoded)
 end
 
 function module.CsvHeaderless()
-    local encoded = "a,b,123\nc,d,456"
+    local encoded = "a,b,123\nc,d,456\n"
     local decoded = {
         {"a","b","123"},
         {"c","d","456"}
     }
 
-    -- unit.AssertEquals(buffer.tostring(serde.Csv.Encode(decoded)), encoded)
+    unit.AssertEquals(buffer.tostring(serde.Csv.Encode(decoded,false)), encoded)
     unit.AssertTableEquals(serde.Csv.Decode(buffer.fromstring(encoded),false), decoded)
-
-    print(serde.Csv.Decode(buffer.fromstring(encoded),false))
-    print(decoded)
-
 end
 
 
