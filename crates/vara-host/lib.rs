@@ -4,7 +4,6 @@ mod app_builder;
 mod app_obj;
 mod logger;
 mod log_file_sink;
-mod ui;
 
 pub(crate) enum Severity {
     DEBUG,

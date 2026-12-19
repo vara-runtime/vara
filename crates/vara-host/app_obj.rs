@@ -1,6 +1,6 @@
 use std::{path::Path, sync::Arc};
 
-use crate::{log_file_sink::LogFileSink, logger::Logger, ui::ui_context::UiContext};
+use crate::{log_file_sink::LogFileSink, logger::Logger};
 
 
 #[derive(mlua::UserData)]
@@ -39,12 +39,5 @@ impl Application {
         logger.file_sink = Some(Arc::clone(&self.log_file_sink));
 
         Ok(logger)
-    }
-
-    #[lua(name="UiContext")]
-    fn new_ui_context(&self) -> mlua::Result<UiContext> {
-        let ui = UiContext::new();
-
-        Ok(ui)
     }
 }
