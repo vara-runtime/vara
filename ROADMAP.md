@@ -8,12 +8,18 @@
             - [x] logging
     - [ ] serde rework
         - [x] CSV
-        - [ ] parquet
+        - [ ] XML
+        - [ ] message pack
+        - [ ] CBOR?
         - [ ] compression
             - [ ] zlib
-            - [ ] gz
+            - [ ] gzip
+            - [ ] zstd
     - [ ] cryptography
         - [ ] OAuth
+        - [ ] sha256
+        - [ ] ML-KEM
+        - [ ] MLDSA
     - [ ] official extensions
         - [ ] qt qml bridge
 - [ ] configuration
