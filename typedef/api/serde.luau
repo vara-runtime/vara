@@ -6,7 +6,7 @@
 	```luau
 	local serde = require("@vara/serde")
 
-	local message = serde.Encode("JSON", { hello = "world", testing = 123 })
+	local message = serde.Json.Encode({ hello = "world", testing = 123 })
 	print(message)
 
 	local data : { hello: string, testing: number } = serde.Decode("JSON",message)
@@ -16,33 +16,96 @@
 ]=]
 const module = {}
 
-type SerdeFormat = "JSON" | "TOML" | "YAML"
 --[=[
-	@within serde
-	@method Encode
-	@param data The data being encoded.
-	@param format Support formats: `JSON`, `TOML` & `YAML`.
-	@tag must_use
-	@return string
-	
-	Encodes the data provided into a specified file format.
+	@class serdeJson
+	serde namespace for json encoding and decoding
 ]=]
-function module.Encode(format: SerdeFormat, data: unknown): string
-	return nil :: unknown
-end
+module.Json = {
+	--[=[
+		@within serde
+		@method Encode
+		@param data The data being encoded.
+		@tag must_use
+		@return buffer
+		
+		Encodes the data provided into JSON.
+	]=]
+	Encode = function(data: unknown): buffer
+		return nil :: unknown
+	end,
+	--[=[
+		@within serde
+		@method Decode
+		@param message The message being sent to stdout.
+		@tag must_use
+		@return unknown
+		
+		Decode the data provided from JSON into luau values.
+	]=]
+	Decode = function(data: string): unknown
+		return nil :: unknown
+	end
+}
+--[=[
+	@class serdeToml
+	serde namespace for TOML encoding and decoding
+]=]
+module.Toml = {
+	--[=[
+		@within serde
+		@method Encode
+		@param data The data being encoded.
+		@tag must_use
+		@return buffer
+		
+		Encodes the data provided into TOML.
+	]=]
+	Encode = function(data: unknown): buffer
+		return nil :: unknown
+	end,
+	--[=[
+		@within serde
+		@method Decode
+		@param message The message being sent to stdout.
+		@tag must_use
+		@return unknown
+		
+		Decode the data provided from TOML into luau values.
+	]=]
+	Decode = function(data: string): unknown
+		return nil :: unknown
+	end
+}
 
 --[=[
-	@within serde
-	@method Decode
-	@param message The message being sent to stdout.
-	@param format Support formats: `JSON`, `TOML` & `YAML`.
-	@tag must_use
-	@return unknown
-	
-	Decode the data provided from a specified file format into luau values.
+	@class serdeYaml
+	serde namespace for YAML encoding and decoding
 ]=]
-function module.Decode(format: SerdeFormat, data: string): unknown
-	return nil :: unknown
-end
+module.Yaml = {
+	--[=[
+		@within serde
+		@method Encode
+		@param data The data being encoded.
+		@tag must_use
+		@return buffer
+		
+		Encodes the data provided into YAML.
+	]=]
+	Encode = function(data: unknown): buffer
+		return nil :: unknown
+	end,
+	--[=[
+		@within serde
+		@method Decode
+		@param message The message being sent to stdout.
+		@tag must_use
+		@return unknown
+		
+		Decode the data provided from YAML into luau values.
+	]=]
+	Decode = function(data: string): unknown
+		return nil :: unknown
+	end
+}
 
 return module
