@@ -42,7 +42,7 @@ module.Json = {
 		
 		Decode the data provided from JSON into luau values.
 	]=]
-	Decode = function(data: string): unknown
+	Decode = function(data: buffer): unknown
 		return nil :: unknown
 	end
 }
@@ -72,7 +72,7 @@ module.Toml = {
 		
 		Decode the data provided from TOML into luau values.
 	]=]
-	Decode = function(data: string): unknown
+	Decode = function(data: buffer): unknown
 		return nil :: unknown
 	end
 }
@@ -97,13 +97,13 @@ module.Yaml = {
 	--[=[
 		@within serde
 		@method Decode
-		@param message The message being sent to stdout.
+		@param data The data being decoded.
 		@tag must_use
 		@return unknown
 		
 		Decode the data provided from YAML into luau values.
 	]=]
-	Decode = function(data: string): unknown
+	Decode = function(data: buffer): unknown
 		return nil :: unknown
 	end
 }
