@@ -89,13 +89,17 @@ end
 
 --// CSV
 function module.CsvHeaders()
-    local encoded = "one,two,three\na,b,123\nc,d,456"
+    local encoded = [[
+one,three,two
+a,123,b
+c,456,d
+]]
     local decoded = {
         {one = "a",two ="b",three = "123"},
         {one = "c",two = "d",three = "456"}
     }
 
-    -- unit.AssertEquals(buffer.tostring(serde.Csv.Encode(decoded)), encoded)
+    unit.AssertEquals(buffer.tostring(serde.Csv.Encode(decoded)), encoded)
     unit.AssertTableEquals(serde.Csv.Decode(buffer.fromstring(encoded),true), decoded)
 end
 

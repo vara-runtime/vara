@@ -46,8 +46,42 @@ fn encode_yaml(context: &mlua::Lua,value: mlua::Value) -> mlua::Result<mlua::Buf
     context.create_buffer(bytes)
 }
 
-fn encode_csv(context: &mlua::Lua,value: mlua::Value) -> mlua::Result<mlua::Buffer>{
-    unimplemented!()
+fn encode_csv(context: &mlua::Lua,tab: mlua::Table) -> mlua::Result<mlua::Buffer>{
+    let mut result = Vec::new();
+    {
+        let mut writer = csv::WriterBuilder::new().from_writer(&mut result);
+
+        let first_row: mlua::Table = tab.get(1)?;
+        let mut headers = Vec::new();
+
+        for pair in first_row.pairs::<String,mlua::Value>() {
+            let (key,_) = pair?;
+            headers.push(key);
+        }
+
+        writer.write_record(&headers).into_lua_err()?;
+
+        for row in tab.sequence_values::<mlua::Table>() {
+            let row = row?;
+            let mut record = Vec::new();
+
+            for header in &headers {
+                let value: mlua::Value = row.get(header.as_str())?;
+
+                let value_string = match value {
+                    _ => value.to_string()?
+                };
+
+                record.push(value_string)
+            }
+
+            writer.write_record(&record).into_lua_err()?;
+        }
+
+        writer.flush().into_lua_err()?;
+    }
+    
+    context.create_buffer(result)
 }
 
 
