@@ -46,6 +46,11 @@ fn encode_yaml(context: &mlua::Lua,value: mlua::Value) -> mlua::Result<mlua::Buf
     context.create_buffer(bytes)
 }
 
+fn encode_csv(context: &mlua::Lua,value: mlua::Value) -> mlua::Result<mlua::Buffer>{
+    unimplemented!()
+}
+
+
 // decode
 fn decode_json(context: &mlua::Lua,value: mlua::Buffer) -> mlua::Result<mlua::Value>{
     let bytes = &value.to_vec();
@@ -71,6 +76,12 @@ fn decode_yaml(context: &mlua::Lua,value: mlua::Buffer) -> mlua::Result<mlua::Va
     context.to_value_with(&serialised, LUAU_SERIALISE_OPTION)
 }
 
+fn decode_csv(context: &mlua::Lua,value: mlua::Buffer) -> mlua::Result<mlua::Value>{
+    let bytes = &value.to_vec();
+    unimplemented!()
+}
+
+
 pub fn get_module(context: &mlua::Lua) -> mlua::Result<mlua::Table> {
 
     let json_table = TableBuilder::new(context.clone())?
@@ -88,9 +99,15 @@ pub fn get_module(context: &mlua::Lua) -> mlua::Result<mlua::Table> {
         .add_function("Decode", decode_yaml)?
         .build_readonly()?;
 
+    let csv_table = TableBuilder::new(context.clone())?
+        .add_function("Encode", encode_csv)?
+        .add_function("Decode", decode_csv)?
+        .build_readonly()?;
+
     TableBuilder::new(context.clone())?
         .add_value("Json", json_table)?
         .add_value("Toml", toml_table)?
         .add_value("Yaml", yaml_table)?
+        .add_value("Csv", csv_table)?
         .build_readonly()
 }

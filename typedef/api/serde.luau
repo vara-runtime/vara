@@ -108,4 +108,35 @@ module.Yaml = {
 	end
 }
 
+--[=[
+	@class serdeCsv
+	serde namespace for CSV encoding and decoding
+]=]
+module.Csv = {
+	--[=[
+		@within serde
+		@method Encode
+		@param data The data being encoded.
+		@tag must_use
+		@return buffer
+		
+		Encodes the data provided into CSV.
+	]=]
+	Encode = function(data: unknown): buffer
+		return nil :: unknown
+	end,
+	--[=[
+		@within serde
+		@method Decode
+		@param data The data being decoded.
+		@tag must_use
+		@return unknown
+		
+		Decode the data provided from CSV into luau values.
+	]=]
+	Decode = function(data: buffer): unknown
+		return nil :: unknown
+	end
+}
+
 return module

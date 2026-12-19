@@ -87,5 +87,14 @@ function module.YamlEmpty()
     unit.AssertTableEquals(serde.Yaml.Decode(buffer.fromstring(encoded)), decoded)
 end
 
-return module
+--// CSV
+function module.CsvHeaders()
+    local encoded = "a,b,123\nc,d,456"
+    local decoded = {{"a","b",123},{"c","d",456}}
 
+    unit.AssertEquals(buffer.tostring(serde.Csv.Encode(decoded)), encoded)
+    unit.AssertTableEquals(serde.Csv.Decode(buffer.fromstring(encoded)), decoded)
+end
+
+
+return module
