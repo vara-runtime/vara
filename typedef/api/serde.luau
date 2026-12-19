@@ -122,7 +122,7 @@ module.Csv = {
 		
 		Encodes the data provided into CSV.
 	]=]
-	Encode = function(data: unknown): buffer
+	Encode = function(data: {{string} | {[string]: string}}): buffer
 		return nil :: unknown
 	end,
 	--[=[
@@ -134,7 +134,7 @@ module.Csv = {
 		
 		Decode the data provided from CSV into luau values.
 	]=]
-	Decode = function(data: buffer): unknown
+	Decode = function(data: buffer,has_headers: boolean?): {{string} | {[string]: string}}
 		return nil :: unknown
 	end
 }

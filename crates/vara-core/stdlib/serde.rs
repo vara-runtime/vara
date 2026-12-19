@@ -76,9 +76,36 @@ fn decode_yaml(context: &mlua::Lua,value: mlua::Buffer) -> mlua::Result<mlua::Va
     context.to_value_with(&serialised, LUAU_SERIALISE_OPTION)
 }
 
-fn decode_csv(context: &mlua::Lua,value: mlua::Buffer) -> mlua::Result<mlua::Value>{
-    let bytes = &value.to_vec();
-    unimplemented!()
+fn decode_csv(context: &mlua::Lua,(data,has_headers): (mlua::Buffer,Option<bool>)) -> mlua::Result<mlua::Table>{
+
+    let has_headers = has_headers.unwrap_or(false);
+
+    let mut reader = csv::ReaderBuilder::new()
+        .has_headers(has_headers)
+        .from_reader(data.cursor());
+
+    let result = context.create_table()?;
+    
+    let headers = reader.headers().into_lua_err()?.clone();
+    
+    for(row_index, record) in reader.records().enumerate() {
+        let record = record.into_lua_err()?;
+        let row = context.create_table()?;
+
+        if has_headers {
+            for(header,value) in headers.iter().zip(record.iter()) {
+                row.set(header,value)?;
+            }
+        } else {
+            for value in record.iter() {
+                row.push(value)?;
+            }
+        }
+
+        result.set(row_index + 1, row)?;
+    }
+
+    Ok(result)
 }
 
 
