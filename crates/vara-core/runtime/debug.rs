@@ -74,7 +74,10 @@ fn print_table_recursive(table: &mlua::Table,visited: &mut HashSet<*const std::f
                     result.push_str(&format!("{},\n",print_table_recursive(&tab,visited,depth + 1)?));
                     visited.remove(&ptr);
                 }
-            }
+            },
+            mlua::Value::String(value) => result.push_str(&format!("\x1b[32m\"{}\"\x1b[0m\n",value.display())),
+            mlua::Value::Number(num) => result.push_str(&format!("\x1b[36m{}\x1b[0m\n",num)),
+            mlua::Value::Integer(num) => result.push_str(&format!("\x1b[36m{}\x1b[0m\n",num)),
 
             _ => result.push_str(&format!("{},\n",value.to_string()?)),
         }
