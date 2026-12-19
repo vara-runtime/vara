@@ -16,66 +16,7 @@ const LUAU_DESERIALISE_OPTION: DeserializeOptions = DeserializeOptions::new()
     .deny_recursive_tables(false)
     .deny_unsupported_types(true);
 
-#[derive(Debug, Clone, Copy)]
-pub enum SerdeFormat {
-    JSON,
-    TOML,
-    YAML,
-}
-
-impl mlua::FromLua for SerdeFormat {
-    fn from_lua(value: mlua::Value, _: &mlua::Lua) -> mlua::prelude::LuaResult<Self> {
-        let mlua::Value::String(s) = &value else {
-            return Err(mlua::Error::FromLuaConversionError {
-                from: value.type_name(),
-                to: "SerdeFormat".to_string(),
-                message: None,
-            });
-        };
-
-        match s.to_string_lossy().to_ascii_uppercase().trim() {
-            "JSON" => Ok(SerdeFormat::JSON),
-            "TOML" => Ok(SerdeFormat::TOML),
-            "YAML" => Ok(SerdeFormat::YAML),
-            _ => Err(mlua::Error::FromLuaConversionError {
-                from: value.type_name(),
-                to: "SerdeFormat".to_string(),
-                message: Some("Invalid format".to_string()),
-            }),
-        }
-    }
-}
-
-fn decode(
-    context: &mlua::Lua,
-    (format, value): (SerdeFormat, mlua::LuaString),
-) -> mlua::Result<mlua::Value> {
-    let bytes = &value.as_bytes();
-
-    match format {
-        SerdeFormat::JSON => {
-            let serialised: serde_json::Value = serde_json::from_slice(bytes).into_lua_err()?;
-
-            context.to_value_with(&serialised, LUAU_SERIALISE_OPTION)
-        }
-
-        SerdeFormat::TOML => {
-            let Ok(s) = String::from_utf8(bytes.to_vec()) else {
-                return Err("TOML must be valid utf8".into_lua_err());
-            };
-
-            let serialised: toml::Value = toml::from_str(&s).into_lua_err()?;
-
-            context.to_value_with(&serialised, LUAU_SERIALISE_OPTION)
-        }
-
-        SerdeFormat::YAML => {
-            let serialised: serde_json::Value = serde_saphyr::from_slice(bytes).into_lua_err()?;
-
-            context.to_value_with(&serialised, LUAU_SERIALISE_OPTION)
-        }
-    }
-}
+// encode
 
 fn encode_json(context: &mlua::Lua,value: mlua::Value) -> mlua::Result<mlua::Buffer>{
     let serialised: serde_json::Value = context.from_value_with(value, LUAU_DESERIALISE_OPTION)?;
@@ -105,18 +46,46 @@ fn encode_yaml(context: &mlua::Lua,value: mlua::Value) -> mlua::Result<mlua::Buf
     context.create_buffer(bytes)
 }
 
+// decode
+fn decode_json(context: &mlua::Lua,value: mlua::Buffer) -> mlua::Result<mlua::Value>{
+    let bytes = &value.to_vec();
+    let serialised: serde_json::Value = serde_json::from_slice(bytes).into_lua_err()?;
+    context.to_value_with(&serialised, LUAU_SERIALISE_OPTION)
+}
+
+fn decode_toml(context: &mlua::Lua,value: mlua::Buffer) -> mlua::Result<mlua::Value>{
+    let bytes = &value.to_vec();
+    let Ok(s) = String::from_utf8(bytes.to_vec()) else {
+        return Err("TOML must be valid utf8".into_lua_err());
+    };
+
+    let serialised: toml::Value = toml::from_str(&s).into_lua_err()?;
+
+    context.to_value_with(&serialised, LUAU_SERIALISE_OPTION)
+}
+
+fn decode_yaml(context: &mlua::Lua,value: mlua::Buffer) -> mlua::Result<mlua::Value>{
+    let bytes = &value.to_vec();
+    let serialised: serde_json::Value = serde_saphyr::from_slice(bytes).into_lua_err()?;
+
+    context.to_value_with(&serialised, LUAU_SERIALISE_OPTION)
+}
+
 pub fn get_module(context: &mlua::Lua) -> mlua::Result<mlua::Table> {
 
     let json_table = TableBuilder::new(context.clone())?
         .add_function("Encode", encode_json)?
+        .add_function("Decode", decode_json)?
         .build_readonly()?;
 
     let toml_table = TableBuilder::new(context.clone())?
         .add_function("Encode", encode_toml)?
+        .add_function("Decode", decode_toml)?
         .build_readonly()?;
 
     let yaml_table = TableBuilder::new(context.clone())?
         .add_function("Encode", encode_yaml)?
+        .add_function("Decode", decode_yaml)?
         .build_readonly()?;
 
     TableBuilder::new(context.clone())?
