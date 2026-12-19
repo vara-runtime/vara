@@ -110,7 +110,7 @@ fn assert_table_eq(_: &mlua::Lua,(expected,actual) : (mlua::Table,mlua::Table)) 
         let mut assert_mutex = ASSERTION_GLOBAL.lock().map_err(|_| "poisioned assertion engine mutex".into_lua_err())?;
 
         assert_mutex.record_assert(AssertRecord {
-            message: format!("{} is equal to {}",expected.to_string()?,actual.to_string()?),
+            message: format!("{} is not equal to {}",expected.to_string()?,actual.to_string()?),
         });
     }
 
