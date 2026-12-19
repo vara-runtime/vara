@@ -6,21 +6,25 @@
         - [x] application builder
         - [x] application
             - [x] logging
-            - [] UI
-                - [x] box drawing
-                - [x] squircles
-                - [ ] ui tree
-                - [ ] taffy layouts
-                - [ ] text
-                - [ ] images
+    - [ ] serde rework
+        - [ ] CSV
+        - [ ] parquet
+        - [ ] compression
+            - [ ] zlib
+            - [ ] gz
+    - [ ] cryptography
+        - [ ] OAuth
+    - [ ] official extensions
+        - [ ] qt qml bridge
+- [ ] configuration
+    - [ ] build folder
+
+### v0.6.0
+- [ ] standard library
     - [ ] networking
         - [ ] websockets
         - [ ] UDP
-    - [ ] serde rework
-        - [ ] cryptography
-        - [ ] OAuth
-        - [ ] CSV
-        - [ ] parquet
+
 
 ### do at a later veresion
 - [ ] standard library
