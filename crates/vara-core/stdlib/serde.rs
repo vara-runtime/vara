@@ -6,6 +6,8 @@ use mlua::serde::SerializeOptions;
 
 use vara_util::table_builder::TableBuilder;
 
+use crate::stdlib::xml;
+
 const LUAU_SERIALISE_OPTION: SerializeOptions = SerializeOptions::new()
     .set_array_metatable(false)
     .serialize_none_to_null(false)
@@ -174,8 +176,13 @@ fn decode_csv(context: &mlua::Lua,(data,has_headers): (mlua::Buffer,Option<bool>
     Ok(result)
 }
 
-fn decode_xml(context: &mlua::Lua,value: mlua::Buffer) -> mlua::Result<mlua::Table> {
-    unimplemented!()
+fn decode_xml(context: &mlua::Lua,value: mlua::Buffer) -> mlua::Result<mlua::Value> {
+    let element = xml::decode_element(value).map_err(|e| mlua::Error::external(e.to_string()))?;
+    let root = context.create_table()?;
+
+    root.set(element.name.clone(), element.to_luau(context)?)?;
+
+    Ok(mlua::Value::Table(root))
 }
 
 

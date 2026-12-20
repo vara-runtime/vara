@@ -1,14 +1,10 @@
-use std::io::Cursor;
-
 use quick_xml::events::Event;
 use quick_xml::Reader;
-use quick_xml::escape::unescape;
-
 
 #[derive(Debug)]
 pub struct XmlElement{
     pub name: String,
-    pub attribuites: Vec<(String,String)>,
+    pub attributes: Vec<(String,String)>,
     pub content: Vec<XmlContent>
 }
 
@@ -30,7 +26,7 @@ fn xml_error(message: &str) -> Box<dyn std::error::Error + Send + Sync> {
 fn make_element(event: &quick_xml::events::BytesStart<'_>) -> XmlResult<XmlElement> {
     let mut element = XmlElement {
         name: event.name().as_ref().to_owned(),
-        attribuites: Vec::new(),
+        attributes: Vec::new(),
         content: Vec::new()
     };
 
@@ -40,7 +36,7 @@ fn make_element(event: &quick_xml::events::BytesStart<'_>) -> XmlResult<XmlEleme
         let key = attribuite.key.as_ref().to_owned();
         let value = attribuite.normalized_value(quick_xml::XmlVersion::Implicit1_0)?.into_owned();
         
-        element.attribuites.push((key,value));
+        element.attributes.push((key,value));
     }
 
     Ok(element)
@@ -75,7 +71,6 @@ fn resolve_reference(reference: &quick_xml::events::BytesRef<'_>) -> XmlResult<S
     Ok(value.to_owned())
 }
 
-
 pub fn decode_element(data: mlua::Buffer) -> XmlResult<XmlElement> {
     const MAX_DEPTH: usize = 256;
     
@@ -88,8 +83,8 @@ pub fn decode_element(data: mlua::Buffer) -> XmlResult<XmlElement> {
     let mut buf = Vec::new();
 
     loop {
-        let event = reader.read_event_into(&mut buf);
-        match reader.read_event()? {
+        let event = reader.read_event_into(&mut buf)?;
+        match event {
             Event::Start(event) => {
                 if stack.len() >= MAX_DEPTH {
                     return Err(xml_error("Max xml depth exceeded"))
@@ -139,4 +134,67 @@ pub fn decode_element(data: mlua::Buffer) -> XmlResult<XmlElement> {
     }
 
     root.ok_or_else(|| xml_error("No root element found"))
+}
+
+impl XmlElement {
+    pub fn to_luau(&self,context: &mlua::Lua) -> mlua::Result<mlua::Value> {
+        let has_children = self.content.iter().any(
+            |content| matches!(content,XmlContent::Element(_))
+        );
+
+        if self.attributes.is_empty() && !has_children {
+            let text = self.content.iter()
+            .filter_map(|content| match content {
+                XmlContent::Text(text) => Some(text.as_str()),
+                _ => None
+            })
+            .collect::<String>();
+
+            return Ok(mlua::Value::String(context.create_string(text)?))
+        }
+
+        let table = context.create_table()?;
+
+        for (name,value) in &self.attributes {
+            table.set(format!("@{name}"),value.as_str())?
+        }
+
+        for content in &self.content {
+            match content {
+                XmlContent::Text(text) => {
+                    if !has_children || !text.trim().is_empty() {
+                        let existing: Option<String> = table.get("#text")?;
+                        let combined =  existing.unwrap_or_default() + text;
+
+                        table.set("#text", combined)?;
+                    }
+                }
+
+                XmlContent::Element(child) => {
+                    let value = child.to_luau(context)?;
+
+                    match table.get::<mlua::Value>(child.name.as_str())? {
+                        mlua::Value::Nil => {
+                            table.set(child.name.as_str(),value)?
+                        },
+                        mlua::Value::Table(existing) => {
+                            let index = existing.raw_len() + 1;
+                            existing.raw_set(index, value)?;
+                        }
+
+                        existing => {
+                            let array = context.create_table()?;
+
+                            array.raw_set(1, existing)?;
+                            array.raw_set(2, value)?;
+
+                            table.set(child.name.as_str(), array)?;
+                        }
+                    }
+                }
+            }
+        }
+
+        Ok(mlua::Value::Table(table))
+    }
 }
