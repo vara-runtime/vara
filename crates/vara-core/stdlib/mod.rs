@@ -5,6 +5,7 @@ pub mod stdio;
 pub mod task;
 pub mod path;
 pub mod terminal;
+mod xml;
 
 pub fn register_libaries(runtime: &Runtime) -> mlua::Result<()>{
     let io_lib = stdio::get_module(&runtime.vm)?;
