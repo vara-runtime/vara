@@ -40,6 +40,546 @@
   "@vara/global/warn/param/0": {
     "documentation": "The message"
   },
+  "@vara/globaltype/Audio": {
+    "code_sample": "",
+    "documentation": "An Object representing an audio.",
+    "keys": {
+      "Amplify": "@vara/globaltype/Audio.Amplify",
+      "Append": "@vara/globaltype/Audio.Append",
+      "Channels": "@vara/globaltype/Audio.Channels",
+      "Clone": "@vara/globaltype/Audio.Clone",
+      "Compress": "@vara/globaltype/Audio.Compress",
+      "Data": "@vara/globaltype/Audio.Data",
+      "Duration": "@vara/globaltype/Audio.Duration",
+      "Encode": "@vara/globaltype/Audio.Encode",
+      "FadeIn": "@vara/globaltype/Audio.FadeIn",
+      "FadeOut": "@vara/globaltype/Audio.FadeOut",
+      "Frames": "@vara/globaltype/Audio.Frames",
+      "HardClip": "@vara/globaltype/Audio.HardClip",
+      "Highpass": "@vara/globaltype/Audio.Highpass",
+      "Lowpass": "@vara/globaltype/Audio.Lowpass",
+      "MonoToStereo": "@vara/globaltype/Audio.MonoToStereo",
+      "Normalise": "@vara/globaltype/Audio.Normalise",
+      "Notch": "@vara/globaltype/Audio.Notch",
+      "Overlay": "@vara/globaltype/Audio.Overlay",
+      "Resample": "@vara/globaltype/Audio.Resample",
+      "Reverse": "@vara/globaltype/Audio.Reverse",
+      "SampleRate": "@vara/globaltype/Audio.SampleRate",
+      "Saturate": "@vara/globaltype/Audio.Saturate",
+      "SoftClip": "@vara/globaltype/Audio.SoftClip",
+      "Trim": "@vara/globaltype/Audio.Trim"
+    }
+  },
+  "@vara/globaltype/Audio.Amplify": {
+    "code_sample": "",
+    "documentation": "Increases the volume by a set gain.",
+    "params": [
+      {
+        "documentation": "@vara/globaltype/Audio.Amplify/param/0",
+        "name": "self"
+      },
+      {
+        "documentation": "@vara/globaltype/Audio.Amplify/param/1",
+        "name": "decibel"
+      }
+    ],
+    "returns": [
+      "@vara/globaltype/Audio.Amplify/return/0"
+    ]
+  },
+  "@vara/globaltype/Audio.Amplify/param/1": {
+    "documentation": "The ammount of gain in decibels."
+  },
+  "@vara/globaltype/Audio.Amplify/return/0": {
+    "documentation": "Itself."
+  },
+  "@vara/globaltype/Audio.Append": {
+    "code_sample": "",
+    "documentation": "Appends another audio file to the end of this audio file.",
+    "params": [
+      {
+        "documentation": "@vara/globaltype/Audio.Append/param/0",
+        "name": "self"
+      },
+      {
+        "documentation": "@vara/globaltype/Audio.Append/param/1",
+        "name": "other"
+      },
+      {
+        "documentation": "@vara/globaltype/Audio.Append/param/2",
+        "name": "start"
+      },
+      {
+        "documentation": "@vara/globaltype/Audio.Append/param/3",
+        "name": "stop"
+      },
+      {
+        "documentation": "@vara/globaltype/Audio.Append/param/4",
+        "name": "crossfade"
+      }
+    ],
+    "returns": [
+      "@vara/globaltype/Audio.Append/return/0"
+    ]
+  },
+  "@vara/globaltype/Audio.Append/param/1": {
+    "documentation": "The audio file being appended."
+  },
+  "@vara/globaltype/Audio.Append/param/2": {
+    "documentation": "Start time (in seconds) to begin slicing the other audio file."
+  },
+  "@vara/globaltype/Audio.Append/param/3": {
+    "documentation": "Stop time (in seconds) to stop slicing the other audio file."
+  },
+  "@vara/globaltype/Audio.Append/param/4": {
+    "documentation": "How long should the audios overlap."
+  },
+  "@vara/globaltype/Audio.Append/return/0": {
+    "documentation": "Itself."
+  },
+  "@vara/globaltype/Audio.Channels": {
+    "code_sample": "",
+    "documentation": "The ammount of audio channels in the audio."
+  },
+  "@vara/globaltype/Audio.Clone": {
+    "code_sample": "",
+    "documentation": "Clones your audio.",
+    "params": [
+      {
+        "documentation": "@vara/globaltype/Audio.Clone/param/0",
+        "name": "self"
+      }
+    ],
+    "returns": [
+      "@vara/globaltype/Audio.Clone/return/0"
+    ]
+  },
+  "@vara/globaltype/Audio.Clone/return/0": {
+    "documentation": "A clone of your audio."
+  },
+  "@vara/globaltype/Audio.Compress": {
+    "code_sample": "",
+    "documentation": "Compresses the dynamic range of the audio, making quiet sounds louder and loud sounds quieter.",
+    "params": [
+      {
+        "documentation": "@vara/globaltype/Audio.Compress/param/0",
+        "name": "self"
+      },
+      {
+        "documentation": "@vara/globaltype/Audio.Compress/param/1",
+        "name": "config"
+      }
+    ],
+    "returns": [
+      "@vara/globaltype/Audio.Compress/return/0"
+    ]
+  },
+  "@vara/globaltype/Audio.Compress/return/0": {
+    "documentation": "Itself."
+  },
+  "@vara/globaltype/Audio.Data": {
+    "code_sample": "",
+    "documentation": "The data represented as a table of 32bit float buffers.\nEach buffer represents 1 audio channel."
+  },
+  "@vara/globaltype/Audio.Duration": {
+    "code_sample": "",
+    "documentation": "The duration of the audio in seconds."
+  },
+  "@vara/globaltype/Audio.Encode": {
+    "code_sample": "",
+    "documentation": "Encodes the audio into a certain audio format.",
+    "params": [
+      {
+        "documentation": "@vara/globaltype/Audio.Encode/param/0",
+        "name": "self"
+      },
+      {
+        "documentation": "@vara/globaltype/Audio.Encode/param/1",
+        "name": "format"
+      }
+    ],
+    "returns": [
+      "@vara/globaltype/Audio.Encode/return/0"
+    ]
+  },
+  "@vara/globaltype/Audio.Encode/param/1": {
+    "documentation": "The audio format to encode to"
+  },
+  "@vara/globaltype/Audio.Encode/return/0": {
+    "documentation": "the encoded audio data as a buffer."
+  },
+  "@vara/globaltype/Audio.FadeIn": {
+    "code_sample": "",
+    "documentation": "Adds a linear fade in that lasts for the given duration.",
+    "params": [
+      {
+        "documentation": "@vara/globaltype/Audio.FadeIn/param/0",
+        "name": "self"
+      },
+      {
+        "documentation": "@vara/globaltype/Audio.FadeIn/param/1",
+        "name": "duration"
+      }
+    ],
+    "returns": [
+      "@vara/globaltype/Audio.FadeIn/return/0"
+    ]
+  },
+  "@vara/globaltype/Audio.FadeIn/param/1": {
+    "documentation": "The duration of the fade in seconds."
+  },
+  "@vara/globaltype/Audio.FadeIn/return/0": {
+    "documentation": "Itself."
+  },
+  "@vara/globaltype/Audio.FadeOut": {
+    "code_sample": "",
+    "documentation": "Adds a linear fade out at the end of the audio that lasts for the given duration.",
+    "params": [
+      {
+        "documentation": "@vara/globaltype/Audio.FadeOut/param/0",
+        "name": "self"
+      },
+      {
+        "documentation": "@vara/globaltype/Audio.FadeOut/param/1",
+        "name": "duration"
+      }
+    ],
+    "returns": [
+      "@vara/globaltype/Audio.FadeOut/return/0"
+    ]
+  },
+  "@vara/globaltype/Audio.FadeOut/param/1": {
+    "documentation": "The duration of the fade in seconds."
+  },
+  "@vara/globaltype/Audio.FadeOut/return/0": {
+    "documentation": "Itself."
+  },
+  "@vara/globaltype/Audio.Frames": {
+    "code_sample": "",
+    "documentation": "The ammount of frames per channel."
+  },
+  "@vara/globaltype/Audio.HardClip": {
+    "code_sample": "",
+    "documentation": "Strictly clamps the audio to below the threshold.",
+    "params": [
+      {
+        "documentation": "@vara/globaltype/Audio.HardClip/param/0",
+        "name": "self"
+      },
+      {
+        "documentation": "@vara/globaltype/Audio.HardClip/param/1",
+        "name": "threshold"
+      }
+    ],
+    "returns": [
+      "@vara/globaltype/Audio.HardClip/return/0"
+    ]
+  },
+  "@vara/globaltype/Audio.HardClip/param/1": {
+    "documentation": "The max dBFS threshold."
+  },
+  "@vara/globaltype/Audio.HardClip/return/0": {
+    "documentation": "Itself."
+  },
+  "@vara/globaltype/Audio.Highpass": {
+    "code_sample": "",
+    "documentation": "Applies a highpass filter over the audio.",
+    "params": [
+      {
+        "documentation": "@vara/globaltype/Audio.Highpass/param/0",
+        "name": "self"
+      },
+      {
+        "documentation": "@vara/globaltype/Audio.Highpass/param/1",
+        "name": "frequency"
+      },
+      {
+        "documentation": "@vara/globaltype/Audio.Highpass/param/2",
+        "name": "q"
+      }
+    ],
+    "returns": [
+      "@vara/globaltype/Audio.Highpass/return/0"
+    ]
+  },
+  "@vara/globaltype/Audio.Highpass/param/1": {
+    "documentation": "The cutoff frequency of the filter."
+  },
+  "@vara/globaltype/Audio.Highpass/param/2": {
+    "documentation": "The Q factor (or 'resonance') that controls the pointiness of the cutoff frequency being boosted."
+  },
+  "@vara/globaltype/Audio.Highpass/return/0": {
+    "documentation": "Itself."
+  },
+  "@vara/globaltype/Audio.Lowpass": {
+    "code_sample": "",
+    "documentation": "Applies a lowpass filter over the audio.",
+    "params": [
+      {
+        "documentation": "@vara/globaltype/Audio.Lowpass/param/0",
+        "name": "self"
+      },
+      {
+        "documentation": "@vara/globaltype/Audio.Lowpass/param/1",
+        "name": "frequency"
+      },
+      {
+        "documentation": "@vara/globaltype/Audio.Lowpass/param/2",
+        "name": "q"
+      }
+    ],
+    "returns": [
+      "@vara/globaltype/Audio.Lowpass/return/0"
+    ]
+  },
+  "@vara/globaltype/Audio.Lowpass/param/1": {
+    "documentation": "The cutoff frequency of the filter."
+  },
+  "@vara/globaltype/Audio.Lowpass/param/2": {
+    "documentation": "The Q factor (or 'resonance') that controls the pointiness of the cutoff frequency being boosted."
+  },
+  "@vara/globaltype/Audio.Lowpass/return/0": {
+    "documentation": "Itself."
+  },
+  "@vara/globaltype/Audio.MonoToStereo": {
+    "code_sample": "",
+    "documentation": "Converts the audio from mono (channels = 1) to stereo (channels = 2). Will error if the audio is not mono.",
+    "params": [
+      {
+        "documentation": "@vara/globaltype/Audio.MonoToStereo/param/0",
+        "name": "self"
+      }
+    ],
+    "returns": [
+      "@vara/globaltype/Audio.MonoToStereo/return/0"
+    ]
+  },
+  "@vara/globaltype/Audio.MonoToStereo/return/0": {
+    "documentation": "Itself."
+  },
+  "@vara/globaltype/Audio.Normalise": {
+    "code_sample": "",
+    "documentation": "Does a peak normalisation targetting the provided decibel level.\nIf no target was provided then it will target 0 dBFS.",
+    "params": [
+      {
+        "documentation": "@vara/globaltype/Audio.Normalise/param/0",
+        "name": "self"
+      },
+      {
+        "documentation": "@vara/globaltype/Audio.Normalise/param/1",
+        "name": "decibel"
+      }
+    ],
+    "returns": [
+      "@vara/globaltype/Audio.Normalise/return/0"
+    ]
+  },
+  "@vara/globaltype/Audio.Normalise/param/1": {
+    "documentation": "The target dBFS of the normalisation."
+  },
+  "@vara/globaltype/Audio.Normalise/return/0": {
+    "documentation": "Itself."
+  },
+  "@vara/globaltype/Audio.Notch": {
+    "code_sample": "",
+    "documentation": "Applies a notch filter over the audio.",
+    "params": [
+      {
+        "documentation": "@vara/globaltype/Audio.Notch/param/0",
+        "name": "self"
+      },
+      {
+        "documentation": "@vara/globaltype/Audio.Notch/param/1",
+        "name": "frequency"
+      },
+      {
+        "documentation": "@vara/globaltype/Audio.Notch/param/2",
+        "name": "q"
+      }
+    ],
+    "returns": [
+      "@vara/globaltype/Audio.Notch/return/0"
+    ]
+  },
+  "@vara/globaltype/Audio.Notch/param/1": {
+    "documentation": "The center frequency of the filter."
+  },
+  "@vara/globaltype/Audio.Notch/param/2": {
+    "documentation": "The Q factor (or 'resonance') that controls the pointiness of the cutoff\n        frequency being boosted."
+  },
+  "@vara/globaltype/Audio.Notch/return/0": {
+    "documentation": "Itself."
+  },
+  "@vara/globaltype/Audio.Overlay": {
+    "code_sample": "",
+    "documentation": "overlays two audio files together.",
+    "params": [
+      {
+        "documentation": "@vara/globaltype/Audio.Overlay/param/0",
+        "name": "self"
+      },
+      {
+        "documentation": "@vara/globaltype/Audio.Overlay/param/1",
+        "name": "other"
+      },
+      {
+        "documentation": "@vara/globaltype/Audio.Overlay/param/2",
+        "name": "position"
+      },
+      {
+        "documentation": "@vara/globaltype/Audio.Overlay/param/3",
+        "name": "loop"
+      }
+    ],
+    "returns": [
+      "@vara/globaltype/Audio.Overlay/return/0"
+    ]
+  },
+  "@vara/globaltype/Audio.Overlay/param/1": {
+    "documentation": "The audio file being overlayed."
+  },
+  "@vara/globaltype/Audio.Overlay/param/2": {
+    "documentation": "Offset to where the other audio is placed."
+  },
+  "@vara/globaltype/Audio.Overlay/param/3": {
+    "documentation": "Determines if the other audio should be looped if it stops before the base audio ends."
+  },
+  "@vara/globaltype/Audio.Overlay/return/0": {
+    "documentation": "Itself."
+  },
+  "@vara/globaltype/Audio.Resample": {
+    "code_sample": "",
+    "documentation": "Resamples the audio to the provided sample rate;\nInterpolation filters supported:\n\n* HERMITE  - interpolates from 4 points and their gradients.\n* LINEAR   - linear interpolation between 2 points\n* LANCZOS3 - interpolation using 6 points",
+    "params": [
+      {
+        "documentation": "@vara/globaltype/Audio.Resample/param/0",
+        "name": "self"
+      },
+      {
+        "documentation": "@vara/globaltype/Audio.Resample/param/1",
+        "name": "sample_rate"
+      },
+      {
+        "documentation": "@vara/globaltype/Audio.Resample/param/2",
+        "name": "filter"
+      }
+    ],
+    "returns": [
+      "@vara/globaltype/Audio.Resample/return/0"
+    ]
+  },
+  "@vara/globaltype/Audio.Resample/param/1": {
+    "documentation": "The new sample count of the audio."
+  },
+  "@vara/globaltype/Audio.Resample/param/2": {
+    "documentation": "The The interpolation filter used when resampling."
+  },
+  "@vara/globaltype/Audio.Resample/return/0": {
+    "documentation": "Itself."
+  },
+  "@vara/globaltype/Audio.Reverse": {
+    "code_sample": "",
+    "documentation": "Reverses the audio data.",
+    "params": [
+      {
+        "documentation": "@vara/globaltype/Audio.Reverse/param/0",
+        "name": "self"
+      }
+    ],
+    "returns": [
+      "@vara/globaltype/Audio.Reverse/return/0"
+    ]
+  },
+  "@vara/globaltype/Audio.Reverse/return/0": {
+    "documentation": "Itself."
+  },
+  "@vara/globaltype/Audio.SampleRate": {
+    "code_sample": "",
+    "documentation": "The sample rate in hz."
+  },
+  "@vara/globaltype/Audio.Saturate": {
+    "code_sample": "",
+    "documentation": "Saturates the audio using a drive parameter.\nmodes supported:\n\n* TANH   - warmer and smoother saturations.\n* ARCTAN - more aggressive saturations.",
+    "params": [
+      {
+        "documentation": "@vara/globaltype/Audio.Saturate/param/0",
+        "name": "self"
+      },
+      {
+        "documentation": "@vara/globaltype/Audio.Saturate/param/1",
+        "name": "drive"
+      },
+      {
+        "documentation": "@vara/globaltype/Audio.Saturate/param/2",
+        "name": "mode"
+      }
+    ],
+    "returns": [
+      "@vara/globaltype/Audio.Saturate/return/0"
+    ]
+  },
+  "@vara/globaltype/Audio.Saturate/param/1": {
+    "documentation": "The ammount of gain in decibels applied before softclipping."
+  },
+  "@vara/globaltype/Audio.Saturate/param/2": {
+    "documentation": "The curve of the softclipper."
+  },
+  "@vara/globaltype/Audio.Saturate/return/0": {
+    "documentation": "Itself."
+  },
+  "@vara/globaltype/Audio.SoftClip": {
+    "code_sample": "",
+    "documentation": "Clamps the audio to below the threshold while preserving peaks.",
+    "params": [
+      {
+        "documentation": "@vara/globaltype/Audio.SoftClip/param/0",
+        "name": "self"
+      },
+      {
+        "documentation": "@vara/globaltype/Audio.SoftClip/param/1",
+        "name": "threshold"
+      }
+    ],
+    "returns": [
+      "@vara/globaltype/Audio.SoftClip/return/0"
+    ]
+  },
+  "@vara/globaltype/Audio.SoftClip/param/1": {
+    "documentation": "The max dBFS threshold."
+  },
+  "@vara/globaltype/Audio.SoftClip/return/0": {
+    "documentation": "Itself."
+  },
+  "@vara/globaltype/Audio.Trim": {
+    "code_sample": "",
+    "documentation": "Trims down the audio to be between a start and a optional stop time.",
+    "params": [
+      {
+        "documentation": "@vara/globaltype/Audio.Trim/param/0",
+        "name": "self"
+      },
+      {
+        "documentation": "@vara/globaltype/Audio.Trim/param/1",
+        "name": "start"
+      },
+      {
+        "documentation": "@vara/globaltype/Audio.Trim/param/2",
+        "name": "stop"
+      }
+    ],
+    "returns": [
+      "@vara/globaltype/Audio.Trim/return/0"
+    ]
+  },
+  "@vara/globaltype/Audio.Trim/param/1": {
+    "documentation": "The start time in seconds."
+  },
+  "@vara/globaltype/Audio.Trim/param/2": {
+    "documentation": "The stop time in seconds."
+  },
+  "@vara/globaltype/Audio.Trim/return/0": {
+    "documentation": "Itself."
+  },
   "@vara/globaltype/DateTime": {
     "code_sample": "local chrono = require(\"@vara/chrono\")\n\nlocal timestamp = chrono.FromUniversal({\n    Year = 2025,\n    Month = 9,\n    Day = 10,\n\n    Hour = 18,\n    Minute = 20,\n    Second = 0,\n    Millisecond = 0,\n})\n\nprint(timestamp)",
     "documentation": "An Object representing a date and time.",

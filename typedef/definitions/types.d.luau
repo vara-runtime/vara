@@ -134,195 +134,27 @@ declare extern type Audio with
     read Frames: number
     read Duration: number
     read Channels: number
-    --[=[
-        @within Audio
-        @method Encode
-        @param format The audio format to encode to
-        @return the encoded audio data as a buffer.
 
-        Encodes the audio into a certain audio format.
-    ]=]
     function Encode(self,format: AudioFormat): buffer
-    --[=[
-        @within Audio
-        @method Clone
-        @return A clone of your audio.
-
-        Clones your audio.
-    ]=]
     function Clone(self): Audio  
-    --[=[
-        @within Audio
-        @method Reverse
-        @return Itself
-
-        Reverses the audio data.
-    ]=]
     function Reverse(self): Audio  
-    --[=[
-        @within Audio
-        @method Amplify
-        @param decibel The ammount of gain in decibels
-        @return Itself
-
-        Increases the volume by a set gain.
-    ]=]
     function Amplify(self,decibel: number): Audio  
-    --[=[
-        @within Audio
-        @method Normalise
-        @param decibel The target dBFS of the normalisation.
-        @return Itself
-
-        Does a peak normalisation targetting the provided decibel level.
-        If no target was provided then it will target 0 dBFS.
-    ]=]
     function Normalise(self,decibel: number?): Audio  
-    --[=[
-        @within Audio
-        @method FadeIn
-        @param duration The duration of the fade in seconds.
-        @return Itself
-
-        Adds a linear fade in that lasts for the given duration.
-    ]=]
     function FadeIn(self,duration: number): Audio  
-    --[=[
-        @within Audio
-        @method FadeOut
-        @param duration The duration of the fade out seconds.
-        @return Itself
-
-        Adds a linear fade out at the end of the audio that lasts for the given duration.
-    ]=]
     function FadeOut(self,duration: number): Audio  
-    --[=[
-        @within Audio
-        @method Trim
-        @param start The start time in seconds .
-        @param stop The stop time in seconds.
-        @return Itself
-
-        Trims down the audio to be between a start and a optional stop time.
-    ]=]
     function Trim(self,start: number,stop: number?): Audio      
-    --[=[
-        @within Audio
-        @method Lowpass
-        @param frequency the cutoff frequency of the filter.
-        @param q the Q factor (or 'resonance') that controls the pointiness of the cutoff frequency being boosted.
-        @return Itself
-
-        Applies a lowpass filter over the audio.
-    ]=]
     function Lowpass(self,frequency: number,q: number?): Audio      
-    --[=[
-        @within Audio
-        @method Highpass
-        @param frequency the cutoff frequency of the filter.
-        @param q the Q factor (or 'resonance') that controls the pointiness of the cutoff frequency being boosted.
-        @return Itself
-
-        Applies a highpass filter over the audio.
-    ]=]
     function Highpass(self,frequency: number,q: number?): Audio      
-    --[=[
-        @within Audio
-        @method Notch
-        @param frequency the center frequency of the filter.
-        @param q the Q factor (or 'resonance') that controls the pointiness of the rejection band around the center frequency.
-        @return Itself
-
-        Applies a notch filter over the audio.
-    ]=]
     function Notch(self,center_hz: number,q: number?): Audio      
-    --[=[
-        @within Audio
-        @method Resample
-        @param sample_rate The new sample count of the audio.
-        @param filter The The interpolation filter used when resampling.
-        @return Itself
-
-        Resamples the audio to the provided sample rate;
-        Interpolation filters supported:
-
-        * HERMITE  - interpolates from 4 points and their gradients.
-        * LINEAR   - linear interpolation between 2 points
-        * LANCZOS3 - interpolation using 6 points
-    ]=]
     function Resample(self,sample_rate: number,filter: AudioResampleFilter): Audio      
-    --[=[
-        @within Audio
-        @method Append
-        @param other The audio file being appended.
-        @param start Start time (in seconds) to begin slicing the other audio file.
-        @param stop  Stop time (in seconds) to stop slicing the other audio file.
-        @param crossfade How long should the audios overlap.
-        @return Itself
-
-        Appends another audio file to the end of this audio file.
-    ]=]
     function Append(self,other: Audio,start: number?,stop: number?,crossfade: number?): Audio 
-    --[=[
-        @within Audio
-        @method Overlay
-        @param other The audio file being overlayed.
-        @param position Offset to where the other audio is placed.
-        @param loop Determines if the other audio should be looped if it stops before the base audio ends.
-        @return Itself
-
-        overlays two audio files together.
-    ]=]
     function Overlay(self,other: Audio,position: number?,loop : boolean?): Audio 
-    --[=[
-        @within Audio
-        @method HardClip
-        @param threshold The max dBFS threshold.
-        @return Itself
-
-        Strictly clamps the audio to below the threshold.
-    ]=]
     function HardClip(self,threshold: number): Audio 
-    --[=[
-        @within Audio
-        @method SoftClip
-        @param threshold The max dBFS threshold.
-        @return Itself
-
-        Clamps the audio to below the threshold while preserving peaks.
-    ]=]
     function SoftClip(self,threshold: number): Audio 
-    --[=[
-        @within Audio
-        @method Saturate
-        @param drive The ammount of gain in decibels applied before softclipping. 
-        @param mode The curve of the softclipper.
-        @return Itself
-
-        Saturates the audio using a drive parameter.
-        modes supported:
-
-        * TANH   - warmer and smoother saturations.
-        * ARCTAN - more aggressive saturations.
-    ]=]
     function Saturate(self,drive: number,mode : AudioSaturationMode?): Audio 
-    --[=[
-        @within Audio
-        @method Compress
-        @return Itself
-
-        Compresses the dynamic range of the audio, making quiet sounds louder and loud sounds quieter.
-    ]=]
     function Compress(self,config: AudioCompressConfig): Audio 
-    --[=[
-        @within Audio
-        @method MonoToStereo
-        @return Itself
-
-        Converts the audio from mono (channels = 1) to stereo (channels = 2).
-        Will error if the audio is not mono.
-    ]=]
     function MonoToStereo(self): Audio 
+
     function __tostring(self): string
 end
 
