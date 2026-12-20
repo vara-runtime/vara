@@ -33,12 +33,12 @@ end
 
 local function parse_returns(name: string,returns: {entry_returns},result: {[string]: json_entry}): {string}
     if typeof(returns) == "string" then
-        local param = returns :: entry_param
+        local param = returns :: string
             
         result[`{name}/return/0`] = {
-            documentation = param["#text"]
+            documentation = param
         }
-        
+
         return {`{name}/return/{0}`}
     end
 
