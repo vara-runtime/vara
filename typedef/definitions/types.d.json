@@ -580,6 +580,346 @@
   "@vara/globaltype/Audio.Trim/return/0": {
     "documentation": "Itself."
   },
+  "@vara/globaltype/Colour4": {
+    "code_sample": "",
+    "documentation": "An Object representing a linear rgba colour.\n        Colour4 supports HDR, allowing colours channels to be greater than 1.",
+    "keys": {
+      "Alpha": "@vara/globaltype/Colour4.Alpha",
+      "Blue": "@vara/globaltype/Colour4.Blue",
+      "Brighten": "@vara/globaltype/Colour4.Brighten",
+      "Clone": "@vara/globaltype/Colour4.Clone",
+      "Complement": "@vara/globaltype/Colour4.Complement",
+      "Darken": "@vara/globaltype/Colour4.Darken",
+      "Green": "@vara/globaltype/Colour4.Green",
+      "Greyscale": "@vara/globaltype/Colour4.Greyscale",
+      "HdrTonemap": "@vara/globaltype/Colour4.HdrTonemap",
+      "Luminance": "@vara/globaltype/Colour4.Luminance",
+      "Mix": "@vara/globaltype/Colour4.Mix",
+      "OKLCHMix": "@vara/globaltype/Colour4.OKLCHMix",
+      "Red": "@vara/globaltype/Colour4.Red",
+      "SplitComplement": "@vara/globaltype/Colour4.SplitComplement",
+      "ToAnsi": "@vara/globaltype/Colour4.ToAnsi",
+      "ToHSVA": "@vara/globaltype/Colour4.ToHSVA",
+      "ToHex": "@vara/globaltype/Colour4.ToHex",
+      "ToOKLCH": "@vara/globaltype/Colour4.ToOKLCH",
+      "ToSRGBA": "@vara/globaltype/Colour4.ToSRGBA",
+      "Triadic": "@vara/globaltype/Colour4.Triadic"
+    }
+  },
+  "@vara/globaltype/Colour4.Alpha": {
+    "code_sample": "",
+    "documentation": "The Alpha/Transparency channel of the colour."
+  },
+  "@vara/globaltype/Colour4.Blue": {
+    "code_sample": "",
+    "documentation": "The Blue channel of the colour."
+  },
+  "@vara/globaltype/Colour4.Brighten": {
+    "code_sample": "",
+    "documentation": "Brightens the colour4 using the OKLAB colour space.",
+    "params": [
+      {
+        "documentation": "@vara/globaltype/Colour4.Brighten/param/0",
+        "name": "self"
+      },
+      {
+        "documentation": "@vara/globaltype/Colour4.Brighten/param/1",
+        "name": "lightness"
+      }
+    ],
+    "returns": [
+      "@vara/globaltype/Colour4.Brighten/return/0"
+    ]
+  },
+  "@vara/globaltype/Colour4.Brighten/param/1": {
+    "documentation": "The ammount to brighten the colour4 by perceptually."
+  },
+  "@vara/globaltype/Colour4.Brighten/return/0": {
+    "documentation": "Itself."
+  },
+  "@vara/globaltype/Colour4.Clone": {
+    "code_sample": "",
+    "documentation": "Creates a copy of the existing colour4 object.",
+    "params": [
+      {
+        "documentation": "@vara/globaltype/Colour4.Clone/param/0",
+        "name": "self"
+      }
+    ],
+    "returns": [
+      "@vara/globaltype/Colour4.Clone/return/0"
+    ]
+  },
+  "@vara/globaltype/Colour4.Clone/return/0": {
+    "documentation": "A copy of the Colour4."
+  },
+  "@vara/globaltype/Colour4.Complement": {
+    "code_sample": "",
+    "documentation": "Finds the colour directly opposite to the base colour on the colour circle.",
+    "params": [
+      {
+        "documentation": "@vara/globaltype/Colour4.Complement/param/0",
+        "name": "self"
+      }
+    ],
+    "returns": [
+      "@vara/globaltype/Colour4.Complement/return/0"
+    ]
+  },
+  "@vara/globaltype/Colour4.Complement/return/0": {
+    "documentation": "The complementary colour."
+  },
+  "@vara/globaltype/Colour4.Darken": {
+    "code_sample": "",
+    "documentation": "Darkens the colour4 using the OKLAB colour space.",
+    "params": [
+      {
+        "documentation": "@vara/globaltype/Colour4.Darken/param/0",
+        "name": "self"
+      },
+      {
+        "documentation": "@vara/globaltype/Colour4.Darken/param/1",
+        "name": "lightness"
+      }
+    ],
+    "returns": [
+      "@vara/globaltype/Colour4.Darken/return/0"
+    ]
+  },
+  "@vara/globaltype/Colour4.Darken/param/1": {
+    "documentation": "The ammount to darken the colour4 by perceptually."
+  },
+  "@vara/globaltype/Colour4.Darken/return/0": {
+    "documentation": "Itself."
+  },
+  "@vara/globaltype/Colour4.Green": {
+    "code_sample": "",
+    "documentation": "The Green channel of the colour."
+  },
+  "@vara/globaltype/Colour4.Greyscale": {
+    "code_sample": "",
+    "documentation": "Converts the colour to greyscale using luminance.",
+    "params": [
+      {
+        "documentation": "@vara/globaltype/Colour4.Greyscale/param/0",
+        "name": "self"
+      }
+    ],
+    "returns": [
+      "@vara/globaltype/Colour4.Greyscale/return/0"
+    ]
+  },
+  "@vara/globaltype/Colour4.Greyscale/return/0": {
+    "documentation": "Itself."
+  },
+  "@vara/globaltype/Colour4.HdrTonemap": {
+    "code_sample": "",
+    "documentation": "Applies a reinhard HDR tonemap filter to normalise colour channels to 0 -> 1.",
+    "params": [
+      {
+        "documentation": "@vara/globaltype/Colour4.HdrTonemap/param/0",
+        "name": "self"
+      }
+    ],
+    "returns": [
+      "@vara/globaltype/Colour4.HdrTonemap/return/0"
+    ]
+  },
+  "@vara/globaltype/Colour4.HdrTonemap/return/0": {
+    "documentation": "Itself."
+  },
+  "@vara/globaltype/Colour4.Luminance": {
+    "code_sample": "",
+    "documentation": "Returns the colour as a tuple of OKLCH values",
+    "params": [
+      {
+        "documentation": "@vara/globaltype/Colour4.Luminance/param/0",
+        "name": "self"
+      }
+    ],
+    "returns": [
+      "@vara/globaltype/Colour4.Luminance/return/0"
+    ]
+  },
+  "@vara/globaltype/Colour4.Luminance/return/0": {
+    "documentation": "The luminance of the colour."
+  },
+  "@vara/globaltype/Colour4.Mix": {
+    "code_sample": "",
+    "documentation": "Mixes the colour with a target implace, returning itself.",
+    "params": [
+      {
+        "documentation": "@vara/globaltype/Colour4.Mix/param/0",
+        "name": "self"
+      },
+      {
+        "documentation": "@vara/globaltype/Colour4.Mix/param/1",
+        "name": "other"
+      },
+      {
+        "documentation": "@vara/globaltype/Colour4.Mix/param/2",
+        "name": "t"
+      }
+    ],
+    "returns": [
+      "@vara/globaltype/Colour4.Mix/return/0"
+    ]
+  },
+  "@vara/globaltype/Colour4.Mix/param/1": {
+    "documentation": "The colour being mixed in."
+  },
+  "@vara/globaltype/Colour4.Mix/param/2": {
+    "documentation": "The mix factor"
+  },
+  "@vara/globaltype/Colour4.Mix/return/0": {
+    "documentation": "Itself."
+  },
+  "@vara/globaltype/Colour4.OKLCHMix": {
+    "code_sample": "",
+    "documentation": "Mixes the colour with a target implace within the OKLCH colour space, returning itself.",
+    "params": [
+      {
+        "documentation": "@vara/globaltype/Colour4.OKLCHMix/param/0",
+        "name": "self"
+      },
+      {
+        "documentation": "@vara/globaltype/Colour4.OKLCHMix/param/1",
+        "name": "other"
+      },
+      {
+        "documentation": "@vara/globaltype/Colour4.OKLCHMix/param/2",
+        "name": "t"
+      }
+    ],
+    "returns": [
+      "@vara/globaltype/Colour4.OKLCHMix/return/0"
+    ]
+  },
+  "@vara/globaltype/Colour4.OKLCHMix/param/1": {
+    "documentation": "The colour being mixed in."
+  },
+  "@vara/globaltype/Colour4.OKLCHMix/param/2": {
+    "documentation": "The mix factor"
+  },
+  "@vara/globaltype/Colour4.OKLCHMix/return/0": {
+    "documentation": "Itself."
+  },
+  "@vara/globaltype/Colour4.Red": {
+    "code_sample": "",
+    "documentation": "The Red channel of the colour."
+  },
+  "@vara/globaltype/Colour4.SplitComplement": {
+    "code_sample": "",
+    "documentation": "Finds the colours adjacent to the base colour's complement",
+    "params": [
+      {
+        "documentation": "@vara/globaltype/Colour4.SplitComplement/param/0",
+        "name": "self"
+      }
+    ],
+    "returns": [
+      "@vara/globaltype/Colour4.SplitComplement/return/0"
+    ]
+  },
+  "@vara/globaltype/Colour4.SplitComplement/return/0": {
+    "documentation": "The other 2 split complementary colours."
+  },
+  "@vara/globaltype/Colour4.ToAnsi": {
+    "code_sample": "",
+    "documentation": "Returns the true colour ansi code for the corressponding rgb colour.\nthe ansi code will be normalised to 0 -> 255.",
+    "params": [
+      {
+        "documentation": "@vara/globaltype/Colour4.ToAnsi/param/0",
+        "name": "self"
+      }
+    ],
+    "returns": [
+      "@vara/globaltype/Colour4.ToAnsi/return/0"
+    ]
+  },
+  "@vara/globaltype/Colour4.ToAnsi/return/0": {
+    "documentation": "ANSI code."
+  },
+  "@vara/globaltype/Colour4.ToHSVA": {
+    "code_sample": "",
+    "documentation": "Returns the colour as a tuple of HSVA values",
+    "params": [
+      {
+        "documentation": "@vara/globaltype/Colour4.ToHSVA/param/0",
+        "name": "self"
+      }
+    ],
+    "returns": [
+      "@vara/globaltype/Colour4.ToHSVA/return/0"
+    ]
+  },
+  "@vara/globaltype/Colour4.ToHSVA/return/0": {
+    "documentation": "HSVA tuple."
+  },
+  "@vara/globaltype/Colour4.ToHex": {
+    "code_sample": "",
+    "documentation": "Returns the colour as a hex string",
+    "params": [
+      {
+        "documentation": "@vara/globaltype/Colour4.ToHex/param/0",
+        "name": "self"
+      }
+    ],
+    "returns": [
+      "@vara/globaltype/Colour4.ToHex/return/0"
+    ]
+  },
+  "@vara/globaltype/Colour4.ToHex/return/0": {
+    "documentation": "Hex string."
+  },
+  "@vara/globaltype/Colour4.ToOKLCH": {
+    "code_sample": "",
+    "documentation": "Returns the colour as a tuple of OKLCH values",
+    "params": [
+      {
+        "documentation": "@vara/globaltype/Colour4.ToOKLCH/param/0",
+        "name": "self"
+      }
+    ],
+    "returns": [
+      "@vara/globaltype/Colour4.ToOKLCH/return/0"
+    ]
+  },
+  "@vara/globaltype/Colour4.ToOKLCH/return/0": {
+    "documentation": "OKLCH tuple."
+  },
+  "@vara/globaltype/Colour4.ToSRGBA": {
+    "code_sample": "",
+    "documentation": "Returns the colour as a tuple of SRGBA values",
+    "params": [
+      {
+        "documentation": "@vara/globaltype/Colour4.ToSRGBA/param/0",
+        "name": "self"
+      }
+    ],
+    "returns": [
+      "@vara/globaltype/Colour4.ToSRGBA/return/0"
+    ]
+  },
+  "@vara/globaltype/Colour4.ToSRGBA/return/0": {
+    "documentation": "SRGBA tuple."
+  },
+  "@vara/globaltype/Colour4.Triadic": {
+    "code_sample": "",
+    "documentation": "Finds the exact colours which form a equilateral triangle with the base colour on the colour circle.",
+    "params": [
+      {
+        "documentation": "@vara/globaltype/Colour4.Triadic/param/0",
+        "name": "self"
+      }
+    ],
+    "returns": [
+      "@vara/globaltype/Colour4.Triadic/return/0"
+    ]
+  },
+  "@vara/globaltype/Colour4.Triadic/return/0": {
+    "documentation": "The other 2 triadic colours."
+  },
   "@vara/globaltype/DateTime": {
     "code_sample": "local chrono = require(\"@vara/chrono\")\n\nlocal timestamp = chrono.FromUniversal({\n    Year = 2025,\n    Month = 9,\n    Day = 10,\n\n    Hour = 18,\n    Minute = 20,\n    Second = 0,\n    Millisecond = 0,\n})\n\nprint(timestamp)",
     "documentation": "An Object representing a date and time.",

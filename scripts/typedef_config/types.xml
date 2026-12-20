@@ -334,4 +334,104 @@ modes supported:
 
 
     </userdata>
+
+    <userdata name = "Colour4">An Object representing a linear rgba colour.
+        Colour4 supports HDR, allowing colours channels to be greater than 1.
+
+        <key name="Red">The Red channel of the colour.</key>
+        <key name="Green">The Green channel of the colour.</key>
+        <key name="Blue">The Blue channel of the colour.</key>
+        <key name="Alpha">The Alpha/Transparency channel of the colour.</key>
+
+        <key name="ToAnsi">Returns the true colour ansi code for the corressponding rgb colour.
+the ansi code will be normalised to 0 -&gt; 255.
+            <param name="self"/>
+            <returns>ANSI code.</returns>
+        </key>
+
+        <key name="ToSRGBA">Returns the colour as a tuple of SRGBA values
+            <param name="self"/>
+            <returns>SRGBA tuple.</returns>
+        </key>
+
+        <key name="ToHex">Returns the colour as a hex string
+            <param name="self"/>
+            <returns>Hex string.</returns>
+        </key>
+
+        <key name="ToHSVA">Returns the colour as a tuple of HSVA values
+            <param name="self"/>
+            <returns>HSVA tuple.</returns>
+        </key>
+
+        <key name="ToOKLCH">Returns the colour as a tuple of OKLCH values
+            <param name="self"/>
+            <returns>OKLCH tuple.</returns>
+        </key>
+
+        <key name="Luminance">Returns the colour as a tuple of OKLCH values
+            <param name="self"/>
+            <returns>The luminance of the colour.</returns>
+        </key>
+
+        <key name="Greyscale">Converts the colour to greyscale using luminance.
+            <param name="self"/>
+            <returns>Itself.</returns>
+        </key>
+
+        <key name="Clone">Creates a copy of the existing colour4 object.
+            <param name="self"/>
+            <returns>A copy of the Colour4.</returns>
+        </key>
+
+        <key name="Brighten">Brightens the colour4 using the OKLAB colour space.
+            <param name="self"/>
+            <param name="lightness">The ammount to brighten the colour4 by perceptually.</param>
+            <returns>Itself.</returns>
+        </key>
+
+        <key name="Darken">Darkens the colour4 using the OKLAB colour space.
+            <param name="self"/>
+            <param name="lightness">The ammount to darken the colour4 by perceptually.</param>
+            <returns>Itself.</returns>
+        </key>
+
+        <key name="Complement">Finds the colour directly opposite to the base colour on the colour circle.
+            <param name="self"/>
+            <returns>The complementary colour.</returns>
+        </key>
+
+        <key name="Triadic">Finds the exact colours which form a equilateral triangle with the base colour on the colour circle.
+            <param name="self"/>
+            <returns>The other 2 triadic colours.</returns>
+        </key>
+
+        <key name="SplitComplement">Finds the colours adjacent to the base colour's complement
+            <param name="self"/>
+            <returns>The other 2 split complementary colours.</returns>
+        </key>
+
+        <key name="HdrTonemap">Applies a reinhard HDR tonemap filter to normalise colour channels to 0 -&gt; 1.
+            <param name="self"/>
+            <returns>Itself.</returns>
+        </key>
+
+        <key name="Mix">Mixes the colour with a target implace, returning itself.
+            <param name="self"/>
+            <param name="other">The colour being mixed in.</param>
+            <param name="t">The mix factor</param>
+            <returns>Itself.</returns>
+        </key>
+
+        <key name="OKLCHMix">Mixes the colour with a target implace within the OKLCH colour space, returning itself.
+            <param name="self"/>
+            <param name="other">The colour being mixed in.</param>
+            <param name="t">The mix factor</param>
+            <returns>Itself.</returns>
+        </key>
+
+
+
+    </userdata>
+
 </config>

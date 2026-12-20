@@ -170,139 +170,23 @@ declare extern type Colour4 with
     Blue: number
     Alpha: number
 
-    --[=[
-        @within Colour4
-        @method ToAnsi
-        @return ansi code.
-
-        Returns the true colour ansi code for the corressponding rgb colour.
-        the ansi code will be normalised to 0 -> 255.
-    ]=]
     function ToAnsi(self): string
-    --[=[
-        @within Colour4
-        @method ToSRGBA
-        @return srgba tuple.
-
-        Returns the colour as a tuple of SRGBA values
-    ]=]
     function ToSRGBA(self): (number,number,number,number)
-    --[=[
-        @within Colour4
-        @method ToHex
-        @return hex string.
-
-        Returns the colour as a hex string
-    ]=]
     function ToHex(self): string
-    --[=[
-        @within Colour4
-        @method ToHSVA
-        @return hsva tuple.
-
-        Returns the colour as a tuple of HSVA values
-    ]=]
     function ToHSVA(self): (number,number,number,number)
-    --[=[
-        @within Colour4
-        @method ToOKLCH
-        @return oklch tuple.
-
-        Returns the colour as a tuple of OKLCH values
-    ]=]
     function ToOKLCH(self): (number,number,number,number)
-    --[=[
-        @within Colour4
-        @method Luminance
-        @return The luminance of the colour.
-
-        Returns the colour as a tuple of OKLCH values
-    ]=]
     function Luminance(self): number
-    --[=[
-        @within Colour4
-        @method Greyscale
-        @return Itself.
-
-        Converts the colour to greyscale using luminance.
-    ]=]
     function Greyscale(self): Colour4
-    --[=[
-        @within Colour4
-        @method Clone
-        @return A copy of the Colour4.
-
-        Creates a copy of the existing colour4 object.
-    ]=]
     function Clone(self): Colour4
-    --[=[
-        @within Colour4
-        @method Brighten
-        @param lightness The ammount to brighten the colour4 by perceptually.
-        @return Itself.
-
-        Brightens the colour4 using the OKLAB colour space.
-    ]=]
     function Brighten(self,lightness: number): Colour4
-    --[=[
-        @within Colour4
-        @method Darken
-        @param lightness The ammount to darken the colour4 by perceptually.
-        @return Itself.
-
-        Darkens the colour4 using the OKLAB colour space.
-    ]=]
     function Darken(self,lightness: number): Colour4
-    --[=[
-        @within Colour4
-        @method Complement
-        @return The complementary colour.
-
-        Finds the colour directly opposite to the base colour on the colour circle.
-    ]=]
     function Complement(self): Colour4
-    --[=[
-        @within Colour4
-        @method Triadic
-        @return The other 2 triadic colours.
-
-        Finds the exact colours which form a equilateral triangle with the base colour on the colour circle.
-    ]=]
     function Triadic(self): (Colour4,Colour4)
-    --[=[
-        @within Colour4
-        @method SplitComplement
-        @return The other 2 split complementary colours.
-
-        Finds the colours adjacent to the base colour's complement
-    ]=]
     function SplitComplement(self): (Colour4,Colour4)
-    --[=[
-        @within Colour4
-        @method HdrTonemap
-        @return Itself.
-
-        Applies a reinhard HDR tonemap filter to normalise colour channels to 0 -> 1.
-    ]=]
     function HdrTonemap(self): Colour4
-    --[=[
-        @within Colour4
-        @method Mix
-        @param other The colour being mixed in.
-        @return Itself.
-
-        Mixes the colour with a target implace, returning itself.
-    ]=]
     function Mix(self,other:Colour4,t: number): Colour4
-     --[=[
-        @within Colour4
-        @method OKLCHMix
-        @param other The colour being mixed in.
-        @return Itself.
-
-        Mixes the colour with a target implace within the OKLCH colour space, returning itself.
-    ]=]
     function OKLCHMix(self,other:Colour4,t: number): Colour4
+
     function __tostring(self): string
     function __add(self,other: Colour4): Colour4
     function __sub(self,other: Colour4): Colour4
