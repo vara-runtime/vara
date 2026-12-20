@@ -1,3 +1,5 @@
+use std::collections::HashMap;
+
 use mlua::ExternalError;
 use quick_xml::events::{BytesEnd, BytesStart, BytesText, Event};
 use quick_xml::Reader;
@@ -167,6 +169,8 @@ impl XmlElement {
             table.set(format!("@{name}"),value.as_str())?
         }
 
+        let mut children: HashMap::<String,Vec<mlua::Value>> = HashMap::new();
+        
         for content in &self.content {
             match content {
                 XmlContent::Text(text) => {
@@ -181,27 +185,26 @@ impl XmlElement {
                 XmlContent::Element(child) => {
                     let value = child.to_luau(context)?;
 
-                    match table.get::<mlua::Value>(child.name.as_str())? {
-                        mlua::Value::Nil => {
-                            table.set(child.name.as_str(),value)?
-                        },
-                        mlua::Value::Table(existing) => {
-                            let index = existing.raw_len() + 1;
-                            existing.raw_set(index, value)?;
-                        }
-
-                        existing => {
-                            let array = context.create_table()?;
-
-                            array.raw_set(1, existing)?;
-                            array.raw_set(2, value)?;
-
-                            table.set(child.name.as_str(), array)?;
-                        }
-                    }
+                    children.entry(child.name.clone())
+                            .or_default()
+                            .push(value);
                 }
             }
         }
+
+        for (name,mut values) in children {
+            if values.len() == 1 {
+                table.set(name,values.remove(0))?;
+            } else {
+                let array = context.create_table()?;
+                for value in values {
+                    array.push(value)?;
+                }
+
+                table.set(name, array)?;
+            }
+        }
+
 
         Ok(mlua::Value::Table(table))
     }
