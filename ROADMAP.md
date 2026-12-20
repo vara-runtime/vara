@@ -2,7 +2,9 @@
 
 ### v0.5.0
 - [ ] tooling
-    - [ ] .d.json documentation files
+    - [ ] .d.json documentation file automation
+    - [ ] .d.luau definition file automation
+    - [ ] doc page automation
 - [ ] standard library
     - [ ] host
         - [x] application builder
