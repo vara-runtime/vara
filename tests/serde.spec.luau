@@ -120,8 +120,7 @@ function module.XML()
     local encoded_A = [[<testing>
   <foo>hello</foo>
   <bar>world</bar>
-</testing>
-]]
+</testing>]]
 
     local decoded_A = {
         testing = {
@@ -130,14 +129,12 @@ function module.XML()
         }
     }
 
-    -- unit.AssertEquals(buffer.tostring(serde.Xml.Encode(decoded_A)), encoded_A)
     unit.AssertTableEquals(serde.Xml.Decode(buffer.fromstring(encoded_A)), decoded_A)
 
     local encoded_B = [[<testing>
   <foo>hello</foo>
   <foo>world</foo>
-</testing>
-]]
+</testing>]]
 
     local decoded_B = {
         testing = {
@@ -147,11 +144,25 @@ function module.XML()
             },
         }
     }
-    print(serde.Xml.Decode(buffer.fromstring(encoded_B)), decoded_B)
 
-    -- unit.AssertEquals(buffer.tostring(serde.Xml.Encode(decoded_B)), encoded_B)
     unit.AssertTableEquals(serde.Xml.Decode(buffer.fromstring(encoded_B)), decoded_B)
-   
+end
+
+function module.XMLAttribuites()
+    local encoded = [[<player id="123" active="true">
+  <name>Testing</name>
+  <level>15</level>
+</player>]]
+    local decoded = {
+        player = {
+            ["@id"] = "123",
+            ["@active"] = "true",
+            name = "Testing",
+            level = "15"
+        }
+    }
+
+    unit.AssertTableEquals(serde.Xml.Decode(buffer.fromstring(encoded)), decoded)
 end
 
 

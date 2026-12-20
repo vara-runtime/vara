@@ -1,5 +1,5 @@
 use mlua::ExternalError;
-use quick_xml::events::Event;
+use quick_xml::events::{BytesEnd, BytesStart, BytesText, Event};
 use quick_xml::Reader;
 
 #[derive(Debug)]
@@ -24,7 +24,7 @@ fn xml_error(message: &str) -> Box<dyn std::error::Error + Send + Sync> {
     ))
 }
 
-fn make_element(event: &quick_xml::events::BytesStart<'_>) -> XmlResult<XmlElement> {
+fn make_element(event: &BytesStart<'_>) -> XmlResult<XmlElement> {
     let mut element = XmlElement {
         name: event.name().as_ref().to_owned(),
         attributes: Vec::new(),
@@ -137,26 +137,8 @@ pub fn decode_element(data: mlua::Buffer) -> XmlResult<XmlElement> {
     root.ok_or_else(|| xml_error("No root element found"))
 }
 
-pub fn encode_xml(context: &mlua::Lua, table: mlua::Table) -> mlua::Result<mlua::Buffer> {
-    let mut root_element: Option<XmlElement> = None;
-
-    for pair in table.pairs() {
-        let (key,value) = pair?;
-
-        if root_element.is_some() {
-            return Err("XML must have exactly one root element".into_lua_err())
-        }
-
-        root_element = Some(XmlElement::from_luau(key, value)?);
-    }
-
-    let element = root_element.ok_or_else(|| "Missing XML root element".into_lua_err())?;
-    let bytes = encode_element(&element).map_err(|e| mlua::Error::external(e.to_string()))?;
-    context.create_buffer(&bytes)
-}   
-
-fn encode_element(element: &XmlElement) -> XmlResult<Vec<u8>> {
-    let mut writer = quick_xml::Writer::new(Vec::new());
+pub fn encode_element(element: &XmlElement) -> XmlResult<Vec<u8>> {
+    let mut writer = quick_xml::Writer::new_with_indent(Vec::new(),b' ',2);
     element.encode(&mut writer)?;
 
     Ok(writer.into_inner())
@@ -309,8 +291,28 @@ impl XmlElement {
     }
 
     pub fn encode(&self,writer: &mut quick_xml::Writer<Vec<u8>>) -> XmlResult<()> {
-        let start = quick_xml::events::BytesStart::new(self.name.as_str());
+        let mut start = BytesStart::new(self.name.as_str());
 
-        unimplemented!()
+        for (name,value) in &self.attributes {
+            start.push_attribute((name.as_str(),value.as_str()));
+        }
+
+        if self.content.is_empty() {
+            writer.write_event(Event::Empty(start))?;
+            return Ok(());
+        }
+
+        writer.write_event(Event::Start(start))?;
+
+        for content in &self.content {
+            match content {
+                XmlContent::Text(text) => writer.write_event(Event::Text(BytesText::new(text)))?,
+                XmlContent::Element(element) => element.encode(writer)?
+            };
+        }
+
+        writer.write_event(Event::End(BytesEnd::new(self.name.as_str())))?;
+
+        Ok(())
     }
 }

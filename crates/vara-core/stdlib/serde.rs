@@ -115,9 +115,23 @@ fn encode_csv(context: &mlua::Lua,(tab,has_headers): (mlua::Table,Option<bool>))
     context.create_buffer(result)
 }
 
-fn encode_xml(context: &mlua::Lua,tab: mlua::Table) -> mlua::Result<mlua::Buffer> {
-    unimplemented!()
-}
+pub fn encode_xml(context: &mlua::Lua, table: mlua::Table) -> mlua::Result<mlua::Buffer> {
+    let mut root_element: Option<xml::XmlElement> = None;
+
+    for pair in table.pairs() {
+        let (key,value) = pair?;
+
+        if root_element.is_some() {
+            return Err("XML must have exactly one root element".into_lua_err())
+        }
+
+        root_element = Some(xml::XmlElement::from_luau(key, value)?);
+    }
+
+    let element = root_element.ok_or_else(|| "Missing XML root element".into_lua_err())?;
+    let bytes = xml::encode_element(&element).map_err(|e| mlua::Error::external(e.to_string()))?;
+    context.create_buffer(&bytes)
+}   
 
 // decode
 fn decode_json(context: &mlua::Lua,value: mlua::Buffer) -> mlua::Result<mlua::Value>{
