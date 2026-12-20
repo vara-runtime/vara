@@ -25,12 +25,13 @@ module.Json = {
 		@within serde
 		@method Encode
 		@param data The data being encoded.
+		@param pretty Whether the output should be pretty.
 		@tag must_use
 		@return buffer
 		
 		Encodes the data provided into JSON.
 	]=]
-	Encode = function(data: unknown): buffer
+	Encode = function(data: unknown,pretty: boolean?): buffer
 		return nil :: unknown
 	end,
 	--[=[

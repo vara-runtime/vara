@@ -20,9 +20,15 @@ const LUAU_DESERIALISE_OPTION: DeserializeOptions = DeserializeOptions::new()
 
 // encode
 
-fn encode_json(context: &mlua::Lua,value: mlua::Value) -> mlua::Result<mlua::Buffer>{
+fn encode_json(context: &mlua::Lua,(value,pretty): (mlua::Value,Option<bool>)) -> mlua::Result<mlua::Buffer>{
+    let pretty = pretty.unwrap_or(false);
     let serialised: serde_json::Value = context.from_value_with(value, LUAU_DESERIALISE_OPTION)?;
-    let bytes = serde_json::to_vec(&serialised).into_lua_err()?;
+
+    let bytes = if pretty {
+        serde_json::to_vec_pretty(&serialised).into_lua_err()?
+    } else {
+        serde_json::to_vec(&serialised).into_lua_err()?
+    };
 
     context.create_buffer(bytes)
 }
