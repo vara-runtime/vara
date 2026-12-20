@@ -41,5 +41,29 @@ print(timestamp)]]>
         <key name="Second">The ammount of Seconds.</key>
         <key name="Millisecond">The ammount of Milliseconds.</key>
 
+        <key name="ToISO8601">Formats the datetime according to the ISO8601 standard.
+            <param name="self"/>
+            <returns>The formatted datetime as a string</returns>
+        </key>
+
+        <key name="ToRFC2822">Formats the datetime according to the RFC2822 standard.
+            <param name="self"/>
+            <returns>The formatted datetime as a string</returns>
+        </key>
+
+        <key name="Humanise">Formats the datetime so thats its human readable.
+            <param name="self"/>
+            <returns>The formatted datetime as a human readable string</returns>
+        </key>
+
+        <key name="ToZH">Formats the datetime so that its human readable in mandarin.
+            <param name="self"/>
+            <returns>The formatted datetime as a human readable string in mandarin</returns>
+        </key>
+
+        <key name="ToApacheLog">Formats the datetime as an Apache Log timestamp.
+            <param name="self"/>
+            <returns>The formatted datetime as a log string</returns>
+        </key>
     </userdata>
 </config>

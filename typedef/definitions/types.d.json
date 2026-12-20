@@ -1,28 +1,34 @@
 {
   "@vara/global/_RUNTIME": {
+    "code_sample": "",
     "documentation": "_RUNTIME global to follow the [_RUNTIME](https://gist.github.com/Bottersnike/001470cbbb0cd63d9790a542ed5be1bf) spec.",
     "keys": {
-      "@vara/global/_RUNTIME.name": "@vara/global/_RUNTIME.name",
-      "@vara/global/_RUNTIME.url": "@vara/global/_RUNTIME.url",
-      "@vara/global/_RUNTIME.version": "@vara/global/_RUNTIME.version"
+      "name": "@vara/global/_RUNTIME.name",
+      "url": "@vara/global/_RUNTIME.url",
+      "version": "@vara/global/_RUNTIME.version"
     }
   },
   "@vara/global/_RUNTIME.name": {
+    "code_sample": "",
     "documentation": "The name of the runtime, vara"
   },
   "@vara/global/_RUNTIME.url": {
+    "code_sample": "",
     "documentation": "The name of the runtime, The github repository for vara."
   },
   "@vara/global/_RUNTIME.version": {
+    "code_sample": "",
     "documentation": "Version information",
     "keys": {
-      "@vara/global/_RUNTIME.version.display": "@vara/global/_RUNTIME.version.display"
+      "display": "@vara/global/_RUNTIME.version.display"
     }
   },
   "@vara/global/_RUNTIME.version.display": {
+    "code_sample": "",
     "documentation": "The display version of the runtime version"
   },
   "@vara/global/warn": {
+    "code_sample": "",
     "documentation": "prints out a message as a warning.",
     "params": [
       {
@@ -34,42 +40,125 @@
   "@vara/global/warn/param/0": {
     "documentation": "The message"
   },
-  "@vara/userdata/DateTime": {
+  "@vara/globaltype/DateTime": {
     "code_sample": "local chrono = require(\"@vara/chrono\")\n\nlocal timestamp = chrono.FromUniversal({\n    Year = 2025,\n    Month = 9,\n    Day = 10,\n\n    Hour = 18,\n    Minute = 20,\n    Second = 0,\n    Millisecond = 0,\n})\n\nprint(timestamp)",
     "documentation": "An Object representing a date and time.",
     "keys": {
-      "@vara/userdata/DateTime.Day": "@vara/userdata/DateTime.Day",
-      "@vara/userdata/DateTime.Hour": "@vara/userdata/DateTime.Hour",
-      "@vara/userdata/DateTime.Millisecond": "@vara/userdata/DateTime.Millisecond",
-      "@vara/userdata/DateTime.Minute": "@vara/userdata/DateTime.Minute",
-      "@vara/userdata/DateTime.Month": "@vara/userdata/DateTime.Month",
-      "@vara/userdata/DateTime.Second": "@vara/userdata/DateTime.Second",
-      "@vara/userdata/DateTime.TimeOffset": "@vara/userdata/DateTime.TimeOffset",
-      "@vara/userdata/DateTime.Year": "@vara/userdata/DateTime.Year"
+      "Day": "@vara/globaltype/DateTime.Day",
+      "Hour": "@vara/globaltype/DateTime.Hour",
+      "Humanise": "@vara/globaltype/DateTime.Humanise",
+      "Millisecond": "@vara/globaltype/DateTime.Millisecond",
+      "Minute": "@vara/globaltype/DateTime.Minute",
+      "Month": "@vara/globaltype/DateTime.Month",
+      "Second": "@vara/globaltype/DateTime.Second",
+      "TimeOffset": "@vara/globaltype/DateTime.TimeOffset",
+      "ToApacheLog": "@vara/globaltype/DateTime.ToApacheLog",
+      "ToISO8601": "@vara/globaltype/DateTime.ToISO8601",
+      "ToRFC2822": "@vara/globaltype/DateTime.ToRFC2822",
+      "ToZH": "@vara/globaltype/DateTime.ToZH",
+      "Year": "@vara/globaltype/DateTime.Year"
     }
   },
-  "@vara/userdata/DateTime.Day": {
+  "@vara/globaltype/DateTime.Day": {
+    "code_sample": "",
     "documentation": "The ammount of Days."
   },
-  "@vara/userdata/DateTime.Hour": {
+  "@vara/globaltype/DateTime.Hour": {
+    "code_sample": "",
     "documentation": "The ammount of Hours."
   },
-  "@vara/userdata/DateTime.Millisecond": {
+  "@vara/globaltype/DateTime.Humanise": {
+    "code_sample": "",
+    "documentation": "Formats the datetime so thats its human readable.",
+    "params": [
+      {
+        "documentation": "@vara/globaltype/DateTime.Humanise/param/0",
+        "name": "self"
+      }
+    ],
+    "returns": [
+      "@vara/globaltype/DateTime.Humanise/return/0"
+    ]
+  },
+  "@vara/globaltype/DateTime.Humanise/return/0": {},
+  "@vara/globaltype/DateTime.Millisecond": {
+    "code_sample": "",
     "documentation": "The ammount of Milliseconds."
   },
-  "@vara/userdata/DateTime.Minute": {
+  "@vara/globaltype/DateTime.Minute": {
+    "code_sample": "",
     "documentation": "The ammount of Minutes."
   },
-  "@vara/userdata/DateTime.Month": {
+  "@vara/globaltype/DateTime.Month": {
+    "code_sample": "",
     "documentation": "The ammount of months."
   },
-  "@vara/userdata/DateTime.Second": {
+  "@vara/globaltype/DateTime.Second": {
+    "code_sample": "",
     "documentation": "The ammount of Seconds."
   },
-  "@vara/userdata/DateTime.TimeOffset": {
+  "@vara/globaltype/DateTime.TimeOffset": {
+    "code_sample": "",
     "documentation": "The UTC offset in hours."
   },
-  "@vara/userdata/DateTime.Year": {
+  "@vara/globaltype/DateTime.ToApacheLog": {
+    "code_sample": "",
+    "documentation": "Formats the datetime as an Apache Log timestamp.",
+    "params": [
+      {
+        "documentation": "@vara/globaltype/DateTime.ToApacheLog/param/0",
+        "name": "self"
+      }
+    ],
+    "returns": [
+      "@vara/globaltype/DateTime.ToApacheLog/return/0"
+    ]
+  },
+  "@vara/globaltype/DateTime.ToApacheLog/return/0": {},
+  "@vara/globaltype/DateTime.ToISO8601": {
+    "code_sample": "",
+    "documentation": "Formats the datetime according to the ISO8601 standard.",
+    "params": [
+      {
+        "documentation": "@vara/globaltype/DateTime.ToISO8601/param/0",
+        "name": "self"
+      }
+    ],
+    "returns": [
+      "@vara/globaltype/DateTime.ToISO8601/return/0"
+    ]
+  },
+  "@vara/globaltype/DateTime.ToISO8601/return/0": {},
+  "@vara/globaltype/DateTime.ToRFC2822": {
+    "code_sample": "",
+    "documentation": "Formats the datetime according to the RFC2822 standard.",
+    "params": [
+      {
+        "documentation": "@vara/globaltype/DateTime.ToRFC2822/param/0",
+        "name": "self"
+      }
+    ],
+    "returns": [
+      "@vara/globaltype/DateTime.ToRFC2822/return/0"
+    ]
+  },
+  "@vara/globaltype/DateTime.ToRFC2822/return/0": {},
+  "@vara/globaltype/DateTime.ToZH": {
+    "code_sample": "",
+    "documentation": "Formats the datetime so that its human readable in mandarin.",
+    "params": [
+      {
+        "documentation": "@vara/globaltype/DateTime.ToZH/param/0",
+        "name": "self"
+      }
+    ],
+    "returns": [
+      "@vara/globaltype/DateTime.ToZH/return/0"
+    ]
+  },
+  "@vara/globaltype/DateTime.ToZH/return/0": {},
+  "@vara/globaltype/DateTime.Year": {
+    "code_sample": "",
     "documentation": "The ammount of years."
   }
 }

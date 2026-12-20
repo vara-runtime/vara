@@ -1,5 +1,4 @@
 --!strict
-local chrono = require("@vara/chrono")
 local fs = require("@vara/fs")
 local path = require("@vara/path")
 local serde = require("@vara/serde")
@@ -9,8 +8,8 @@ type config = {
     userdata: {entry},
 }
 
-type entry_param = {["@name"]: string, ["#text"]: string}
-type entry_returns = {["@name"]: string, ["#text"]: string}
+type entry_param = {["@name"]: string,["#text"]: string}
+type entry_returns = {["#text"]: string}
 
 type entry = {
     ["@name"]: string,
@@ -32,15 +31,13 @@ local function trim(str: string): string
     return str:match("^%s*(.-)%s*$") :: string
 end
 
-local function parse_returns(name: string,returns: {entry_param},result: {[string]: json_entry}): {string}
-    if #returns == 0 then
+local function parse_returns(name: string,returns: {entry_returns},result: {[string]: json_entry}): {string}
+    if typeof(returns) == "string" then
         local param = returns :: entry_param
             
-        if param["#text"] ~= nil then
-            result[`{name}/return/0`] = {
-                documentation = param["#text"]
-            }
-        end
+        result[`{name}/return/0`] = {
+            documentation = param["#text"]
+        }
         
         return {`{name}/return/{0}`}
     end
@@ -103,7 +100,7 @@ end
 
 local function parse_entry(name: string, entry: entry, result: {[string]: json_entry})
     local data = {} :: json_entry
-    data.code_sample = if entry.code_sample ~= nil then trim(entry.code_sample) else nil
+    data.code_sample = if entry.code_sample ~= nil then trim(entry.code_sample) else ""
 
     data.documentation = trim(entry["#text"])
 
@@ -115,14 +112,14 @@ local function parse_entry(name: string, entry: entry, result: {[string]: json_e
             local key_name = key_entry["@name"]
             local index = `{name}.{key_name}`
 
-            keys[index] = index
+            keys[key_name] = index
             parse_entry(index, key_entry, result)
         else
             for i,key_entry in entry.key do
                 local key_name = key_entry["@name"]
                 local index = `{name}.{key_name}`
 
-                keys[index] = index
+                keys[key_name] = index
                 parse_entry(index, key_entry, result)
             end
         end
@@ -156,11 +153,11 @@ local function into_docfile(file: File)
     if source.config.userdata then
         if #source.config.userdata == 0 then 
             local entry = source.config.userdata :: entry
-            local name = `@vara/userdata/{entry["@name"]}`
+            local name = `@vara/globaltype/{entry["@name"]}`
             parse_entry(name, entry, result)
         else
             for _,entry in source.config.userdata do
-                local name = `@vara/userdata/{entry["@name"]}`
+                local name = `@vara/globaltype/{entry["@name"]}`
                 parse_entry(name, entry, result)
             end
         end

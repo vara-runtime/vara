@@ -1,3 +1,25 @@
+--[=[
+	@class DateTime
+
+    An Object representing a date and time.
+    code example:
+    ```luau
+    local chrono = require("@vara/chrono")
+
+    local timestamp = chrono.FromUniversal({
+        Year = 2025,
+        Month = 9,
+        Day = 10,
+
+        Hour = 18,
+        Minute = 20,
+        Second = 0,
+        Millisecond = 0,
+    })
+
+    print(timestamp)
+    ```
+]=]
 declare extern type DateTime with 
     --- The UTC offset in hours.
     TimeOffset: number
@@ -8,15 +30,41 @@ declare extern type DateTime with
     Minute: number
     Second: number
     Millisecond: number
+    --[=[
+		@within DateTime
+		@method ToISO8601
+        Formats the datetime according to the ISO8601 standard.
+    ]=]
     function ToISO8601(self): string
+    --[=[
+		@within DateTime
+		@method ToRFC2822
+        Formats the datetime according to the RFC2822 standard.
+    ]=]
     function ToRFC2822(self): string
+    --[=[
+		@within DateTime
+		@method Humanise
+        Formats the datetime so thats its human readable.
+    ]=]
     function Humanise(self): string
+    --[=[
+		@within DateTime
+		@method ToZH
+        Formats the datetime so that its human readable in mandarin.
+    ]=]
     function ToZH(self): string
+    --[=[
+		@within DateTime
+		@method ToApacheLog
+        Formats the datetime as an Apache Log timestamp.
+    ]=]
     function ToApacheLog(self): string
     function __tostring(self): string
     function __eq(self,other : DateTime): boolean
     function __le(self,other : DateTime): boolean
     function __lt(self,other : DateTime): boolean
+
 end
 
 type ImageFormat = "PNG" | "JPEG" | "WEBP" | "PNM" | "TIFF" | "BMP" | "QOI" | "HDR" | "EXR"
@@ -51,6 +99,11 @@ type ImageHdrConfig =
         WhitePoint: number?
     }
 
+--[=[
+	@class Image
+
+    An Object representing an image.
+]=]
 declare extern type Image with
     read Data: buffer
     read Width: number
@@ -659,6 +712,15 @@ declare extern type ForeignLibrary with
     function __index(self,name: string): unknown
 end
 
+--[=[
+    @class _RUNTIME
+
+    _RUNTIME global to follow the [_RUNTIME](https://gist.github.com/Bottersnike/001470cbbb0cd63d9790a542ed5be1bf) spec.
+
+    @prop name The name of the runtime, vara.
+    @prop version Version information
+    @prop url The github repository for vara.
+]=]
 declare _RUNTIME: {
     read name: "vara",
     read version: {
