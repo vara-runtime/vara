@@ -113,6 +113,9 @@ fn encode_csv(context: &mlua::Lua,(tab,has_headers): (mlua::Table,Option<bool>))
     context.create_buffer(result)
 }
 
+fn encode_xml(context: &mlua::Lua,tab: mlua::Table) -> mlua::Result<mlua::Buffer> {
+    unimplemented!()
+}
 
 // decode
 fn decode_json(context: &mlua::Lua,value: mlua::Buffer) -> mlua::Result<mlua::Value>{
@@ -171,6 +174,10 @@ fn decode_csv(context: &mlua::Lua,(data,has_headers): (mlua::Buffer,Option<bool>
     Ok(result)
 }
 
+fn decode_xml(context: &mlua::Lua,value: mlua::Buffer) -> mlua::Result<mlua::Table> {
+    unimplemented!()
+}
+
 
 pub fn get_module(context: &mlua::Lua) -> mlua::Result<mlua::Table> {
 
@@ -194,10 +201,17 @@ pub fn get_module(context: &mlua::Lua) -> mlua::Result<mlua::Table> {
         .add_function("Decode", decode_csv)?
         .build_readonly()?;
 
+    let xml_table = TableBuilder::new(context.clone())?
+        .add_function("Encode", encode_xml)?
+        .add_function("Decode", decode_xml)?
+        .build_readonly()?;
+
+
     TableBuilder::new(context.clone())?
         .add_value("Json", json_table)?
         .add_value("Toml", toml_table)?
         .add_value("Yaml", yaml_table)?
         .add_value("Csv", csv_table)?
+        .add_value("Xml", xml_table)?
         .build_readonly()
 }

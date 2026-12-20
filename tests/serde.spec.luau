@@ -114,5 +114,45 @@ function module.CsvHeaderless()
     unit.AssertTableEquals(serde.Csv.Decode(buffer.fromstring(encoded),false), decoded)
 end
 
+--// XML
+
+function module.XML()
+    local encoded_A = [[<testing>
+  <foo>hello</foo>
+  <bar>world</bar>
+</testing>
+]]
+
+    local decoded_A = {
+        testing = {
+            foo = {["#text"] = "hello"},
+            bar = {["#text"] = "world"}
+        }
+    }
+
+    unit.AssertEquals(buffer.tostring(serde.Xml.Encode(decoded_A)), encoded_A)
+    unit.AssertTableEquals(serde.Xml.Decode(buffer.fromstring(encoded_A)), decoded_A)
+
+    local encoded_B = [[<testing>
+  <foo>hello</foo>
+  <foo>world</foo>
+</testing>
+]]
+
+    local decoded_B = {
+        testing = {
+            foo = {
+                {["#text"] = "hello"},
+                {["#text"] = "world"}
+            },
+        }
+    }
+
+    unit.AssertEquals(buffer.tostring(serde.Xml.Encode(decoded_B)), encoded_B)
+    unit.AssertTableEquals(serde.Csv.Decode(buffer.fromstring(encoded_B)), decoded_B)
+
+end
+
+
 
 return module

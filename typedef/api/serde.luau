@@ -141,4 +141,35 @@ module.Csv = {
 	end
 }
 
+--[=[
+	@class serdeXml
+	serde namespace for XML encoding and decoding
+]=]
+module.Xml = {
+	--[=[
+		@within serde
+		@method Encode
+		@param data The data being encoded.
+		@tag must_use
+		@return buffer
+		
+		Encodes the data provided into XML.
+	]=]
+	Encode = function(data: unknown): buffer
+		return nil :: unknown
+	end,
+	--[=[
+		@within serde
+		@method Decode
+		@param data The data being decoded.
+		@tag must_use
+		@return unknown
+		
+		Decode the data provided from XML into luau values.
+	]=]
+	Decode = function(data: buffer): unknown
+		return nil :: unknown
+	end
+}
+
 return module
