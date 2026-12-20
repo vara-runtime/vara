@@ -1,3 +1,4 @@
+use mlua::ExternalError;
 use quick_xml::events::Event;
 use quick_xml::Reader;
 
@@ -136,6 +137,31 @@ pub fn decode_element(data: mlua::Buffer) -> XmlResult<XmlElement> {
     root.ok_or_else(|| xml_error("No root element found"))
 }
 
+pub fn encode_xml(context: &mlua::Lua, table: mlua::Table) -> mlua::Result<mlua::Buffer> {
+    let mut root_element: Option<XmlElement> = None;
+
+    for pair in table.pairs() {
+        let (key,value) = pair?;
+
+        if root_element.is_some() {
+            return Err("XML must have exactly one root element".into_lua_err())
+        }
+
+        root_element = Some(XmlElement::from_luau(key, value)?);
+    }
+
+    let element = root_element.ok_or_else(|| "Missing XML root element".into_lua_err())?;
+    let bytes = encode_element(&element).map_err(|e| mlua::Error::external(e.to_string()))?;
+    context.create_buffer(&bytes)
+}   
+
+fn encode_element(element: &XmlElement) -> XmlResult<Vec<u8>> {
+    let mut writer = quick_xml::Writer::new(Vec::new());
+    element.encode(&mut writer)?;
+
+    Ok(writer.into_inner())
+}
+
 impl XmlElement {
     pub fn to_luau(&self,context: &mlua::Lua) -> mlua::Result<mlua::Value> {
         let has_children = self.content.iter().any(
@@ -196,5 +222,95 @@ impl XmlElement {
         }
 
         Ok(mlua::Value::Table(table))
+    }
+
+    pub fn from_luau(name: String, value: mlua::Value) -> mlua::Result<Self> {
+        let mut element = Self {
+            name,
+            attributes: Vec::new(),
+            content: Vec::new()
+        };
+
+        match value {
+            mlua::Value::String(value) => {
+                element.content.push(XmlContent::Text(
+                    value.to_str()?.to_owned()
+                ));
+            },
+            mlua::Value::Integer(value) => {
+                element.content.push(XmlContent::Text(
+                    value.to_string()
+                ));
+            },
+            mlua::Value::Number(value) => {
+                element.content.push(XmlContent::Text(
+                    value.to_string()
+                ));
+            },
+            mlua::Value::Boolean(value) => {
+                element.content.push(XmlContent::Text(
+                    value.to_string()
+                ));
+            },
+            mlua::Value::Table(value) => {
+                Self::populate_from_luau(&mut element, &value)?;
+            },
+            mlua::Value::Nil => {},
+            _ => {
+                return Err("Unsupported XML value".into_lua_err());
+            }
+        }
+    
+        Ok(element)
+    }
+
+    fn populate_from_luau(element: &mut XmlElement,table: &mlua::Table) -> mlua::Result<()> {
+        for pair in table.pairs::<String,mlua::Value>() {
+            let (key,value) = pair?;
+
+            if let Some(attribuite) = key.strip_prefix('@') {
+                let value = match value {
+                    mlua::Value::String(v) => v.to_str()?.to_owned(),
+                    mlua::Value::Integer(v) => v.to_string(),
+                    mlua::Value::Number(v) => v.to_string(),
+                    mlua::Value::Boolean(v) => v.to_string(),
+                    _ => {
+                        return Err("Unsupported XML attribuite value".into_lua_err());
+                    }
+                };
+
+                element.attributes.push((attribuite.to_owned(),value));
+            } else if key == "#text" {
+                let mlua::Value::String(text) = value else {
+                    return Err("#text must be a string".into_lua_err());
+                };
+
+                element.content.push(XmlContent::Text(
+                    text.to_str()?.to_owned()
+                ));
+            } else {
+                match value {
+                    mlua::Value::Table(array) => {
+                        for value in array.sequence_values::<mlua::Value>() {
+                            let child = Self::from_luau(key.clone(), value?)?;
+                            element.content.push(XmlContent::Element(child));
+                        }
+                    },
+
+                    value => {
+                        let child = Self::from_luau(key,value)?;
+                        element.content.push(XmlContent::Element(child));
+                    }
+                }
+            }
+        }
+
+        Ok(())
+    }
+
+    pub fn encode(&self,writer: &mut quick_xml::Writer<Vec<u8>>) -> XmlResult<()> {
+        let start = quick_xml::events::BytesStart::new(self.name.as_str());
+
+        unimplemented!()
     }
 }
