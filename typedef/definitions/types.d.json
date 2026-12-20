@@ -1,0 +1,25 @@
+{
+  "@vara/global/_RUNTIME": {
+    "documentation": "_RUNTIME global to follow the [_RUNTIME](https://gist.github.com/Bottersnike/001470cbbb0cd63d9790a542ed5be1bf) spec.",
+    "keys": {
+      "name": "@vara/global/_RUNTIME.name",
+      "url": "@vara/global/_RUNTIME.url",
+      "version": "@vara/global/_RUNTIME.version"
+    }
+  },
+  "@vara/global/_RUNTIME.name": {
+    "documentation": "The name of the runtime, vara"
+  },
+  "@vara/global/_RUNTIME.url": {
+    "documentation": "The name of the runtime, The github repository for vara."
+  },
+  "@vara/global/_RUNTIME.version": {
+    "documentation": "Version information",
+    "keys": {
+      "display": "@vara/global/_RUNTIME.version.display"
+    }
+  },
+  "@vara/global/_RUNTIME.version.display": {
+    "documentation": "The display version of the runtime version"
+  }
+}

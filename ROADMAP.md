@@ -1,6 +1,8 @@
 ## todo
 
 ### v0.5.0
+- [ ] tooling
+    - [ ] .d.json documentation files
 - [ ] standard library
     - [ ] host
         - [x] application builder
@@ -8,7 +10,7 @@
             - [x] logging
     - [ ] serde rework
         - [x] CSV
-        - [ ] XML
+        - [x] XML
         - [ ] message pack
         - [ ] CBOR?
         - [ ] compression

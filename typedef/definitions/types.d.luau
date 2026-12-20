@@ -712,15 +712,6 @@ declare extern type ForeignLibrary with
     function __index(self,name: string): unknown
 end
 
---[=[
-    @class _RUNTIME
-
-    _RUNTIME global to follow the [_RUNTIME](https://gist.github.com/Bottersnike/001470cbbb0cd63d9790a542ed5be1bf) spec.
-
-    @prop name The name of the runtime, vara.
-    @prop version Version information
-    @prop url The github repository for vara.
-]=]
 declare _RUNTIME: {
     read name: "vara",
     read version: {

@@ -1,0 +1,8 @@
+[_RUNTIME]
+is_global = true
+documentation = "_RUNTIME global to follow the [_RUNTIME](https://gist.github.com/Bottersnike/001470cbbb0cd63d9790a542ed5be1bf) spec."
+
+version.documentation = "Version information"
+version.display.documentation = "The display version of the runtime version"
+name.documentation = "The name of the runtime, vara"
+url.documentation = "The name of the runtime, The github repository for vara."
