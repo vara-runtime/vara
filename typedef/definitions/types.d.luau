@@ -21,7 +21,6 @@
     ```
 ]=]
 declare extern type DateTime with 
-    --- The UTC offset in hours.
     TimeOffset: number
     Year: number
     Month: number
@@ -30,41 +29,16 @@ declare extern type DateTime with
     Minute: number
     Second: number
     Millisecond: number
-    --[=[
-		@within DateTime
-		@method ToISO8601
-        Formats the datetime according to the ISO8601 standard.
-    ]=]
     function ToISO8601(self): string
-    --[=[
-		@within DateTime
-		@method ToRFC2822
-        Formats the datetime according to the RFC2822 standard.
-    ]=]
     function ToRFC2822(self): string
-    --[=[
-		@within DateTime
-		@method Humanise
-        Formats the datetime so thats its human readable.
-    ]=]
     function Humanise(self): string
-    --[=[
-		@within DateTime
-		@method ToZH
-        Formats the datetime so that its human readable in mandarin.
-    ]=]
     function ToZH(self): string
-    --[=[
-		@within DateTime
-		@method ToApacheLog
-        Formats the datetime as an Apache Log timestamp.
-    ]=]
     function ToApacheLog(self): string
+
     function __tostring(self): string
     function __eq(self,other : DateTime): boolean
     function __le(self,other : DateTime): boolean
     function __lt(self,other : DateTime): boolean
-
 end
 
 type ImageFormat = "PNG" | "JPEG" | "WEBP" | "PNM" | "TIFF" | "BMP" | "QOI" | "HDR" | "EXR"
@@ -109,166 +83,21 @@ declare extern type Image with
     read Width: number
     read Height: number
     Channels: number
-    --[=[
-        @within Image
-        @method Encode
-        @param format The image format to encode to
-        @return the encoded image data as a buffer.
-
-        Encodes the image into a certain image format.
-    ]=]
     function Encode(self,format : ImageFormat) : buffer
-    --[=[
-        @within Image
-        @method Dimensions
-        @param width The image width.
-        @param height The image height.
-        @return itself
-
-        Sets the width and height of the image.
-    ]=]
     function Dimensions(self,width: number,height: number) : Image
-    --[=[
-        @within Image
-        @method Resize
-        @param width The new image width.
-        @param height The new image height.
-        @param filter The interpolation filter being ran.
-        @return itself
-
-        Resizes the image to a new width & height.
-        Interpolation filters supported:
-
-        * NEAREST  - nearest neighbour
-        * BILINEAR - bilinear interpolation between 4 points
-        * LANCZOS3 - LANCZOS interpolation using 36 points
-    ]=]
     function Resize(self,width: number,height: number,filter: ImageResizeFilter?) : Image
-    --[=[
-        @within Image
-        @method Flip
-        @param channel Optional parameter to only flip a single colour channel.
-        @return itself
-
-        Vertically mirrors the image.
-    ]=]
     function Flip(self,channel: number?) : Image
-     --[=[
-        @within Image
-        @method Flop
-        @param channel Optional parameter to only flip a single colour channel.
-        @return itself
-
-        Horizontally mirrors the image.
-    ]=]
     function Flop(self,channel: number?) : Image
-    --[=[
-        @within Image
-        @method Greyscale
-        @return itself
-
-        Converts the image into greyscale using luminance.
-    ]=]
     function Greyscale(self) : Image
-    --[=[
-        @within Image
-        @method Convolve
-        @param width The width of the kernel.
-        @param height The height of the kernel.
-        @param kernel The kernel applied during the convolution.
-        @return itself
-
-        Performs a convolution on the image using the provided kernel.
-    ]=]
     function Convolve(self,width : number,height : number,kernel : {number}) : Image
-    --[=[
-        @within Image
-        @method Clone
-        @return A clone of your image.
-
-        Clones your image.
-    ]=]
     function Clone(self) : Image    
-    --[=[
-        @within Image
-        @method GetPixel
-        @param x
-        @param y
-        @return The colour of the pixel
-
-        Gets the pixel colour at the position (x,y)
-    ]=]
     function GetPixel(self,x: number,y: number) : Colour4
-    --[=[
-        @within Image
-        @method SetPixel
-        @param x
-        @param y
-        @param colour The colour of the pixel.
-
-        Sets the pixel colour at the position (x,y) to the given colour.
-    ]=]
     function SetPixel(self,x: number,y: number,colour: Colour4)
-    --[=[
-        @within Image
-        @method HdrTonemap
-        @param config
-        @return Itself.
-
-        Performs a hdr tonemapping algorithm on the image.
-        This reduces the dynamic range from 0 - ∞ to 0 - 1.
-        
-        Filters supported:
-        * REINHARD - Map to a asymtopic curve.
-        * ACES - Map to a ACES filmic curve
-        * HABLE - Modelled after the response of analog film.
-        * UCHIMURA - Map to a piecewise curve.
-    ]=]
     function HdrTonemap(self,config: ImageHdrConfig) : Image
-    --[=[
-        @within Image
-        @method Add
-        @param Other The other image.
-        @return Itself.
-
-        Applies an addition between the image and another image.
-    ]=]
     function Add(self,other: Image): Image
-    --[=[
-        @within Image
-        @method Subtract
-        @param Other The other image.
-        @return Itself.
-
-        Applies a subtraction between the image and another image.
-    ]=]
     function Subtract(self,other: Image): Image
-    --[=[
-        @within Image
-        @method Multiply
-        @param Other The other image.
-        @return Itself.
-
-        Applies a Multiplication between the image and another image.
-    ]=]
     function Multiply(self,other: Image): Image
-    --[=[
-        @within Image
-        @method Divide
-        @param Other The other image.
-        @return Itself.
-
-        Applies a Division between the image and another image.
-    ]=]
     function Divide(self,other: Image): Image
-    --[=[
-        @within Image
-        @method Pow
-        @param Other The exponent.
-        @return Itself.
-
-        Raises the pixel data by a power of [other].
-    ]=]
     function Pow(self,other: number): Image
     function __tostring(self): string
 end

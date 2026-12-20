@@ -80,7 +80,9 @@
       "@vara/globaltype/DateTime.Humanise/return/0"
     ]
   },
-  "@vara/globaltype/DateTime.Humanise/return/0": {},
+  "@vara/globaltype/DateTime.Humanise/return/0": {
+    "documentation": "The formatted datetime as a human readable string"
+  },
   "@vara/globaltype/DateTime.Millisecond": {
     "code_sample": "",
     "documentation": "The ammount of Milliseconds."
@@ -114,7 +116,9 @@
       "@vara/globaltype/DateTime.ToApacheLog/return/0"
     ]
   },
-  "@vara/globaltype/DateTime.ToApacheLog/return/0": {},
+  "@vara/globaltype/DateTime.ToApacheLog/return/0": {
+    "documentation": "The formatted datetime as a log string"
+  },
   "@vara/globaltype/DateTime.ToISO8601": {
     "code_sample": "",
     "documentation": "Formats the datetime according to the ISO8601 standard.",
@@ -128,7 +132,9 @@
       "@vara/globaltype/DateTime.ToISO8601/return/0"
     ]
   },
-  "@vara/globaltype/DateTime.ToISO8601/return/0": {},
+  "@vara/globaltype/DateTime.ToISO8601/return/0": {
+    "documentation": "The formatted datetime as a string"
+  },
   "@vara/globaltype/DateTime.ToRFC2822": {
     "code_sample": "",
     "documentation": "Formats the datetime according to the RFC2822 standard.",
@@ -142,7 +148,9 @@
       "@vara/globaltype/DateTime.ToRFC2822/return/0"
     ]
   },
-  "@vara/globaltype/DateTime.ToRFC2822/return/0": {},
+  "@vara/globaltype/DateTime.ToRFC2822/return/0": {
+    "documentation": "The formatted datetime as a string"
+  },
   "@vara/globaltype/DateTime.ToZH": {
     "code_sample": "",
     "documentation": "Formats the datetime so that its human readable in mandarin.",
@@ -156,9 +164,449 @@
       "@vara/globaltype/DateTime.ToZH/return/0"
     ]
   },
-  "@vara/globaltype/DateTime.ToZH/return/0": {},
+  "@vara/globaltype/DateTime.ToZH/return/0": {
+    "documentation": "The formatted datetime as a human readable string in mandarin"
+  },
   "@vara/globaltype/DateTime.Year": {
     "code_sample": "",
     "documentation": "The ammount of years."
+  },
+  "@vara/globaltype/Image": {
+    "code_sample": "",
+    "documentation": "An Object representing an image.",
+    "keys": {
+      "Add": "@vara/globaltype/Image.Add",
+      "Channels": "@vara/globaltype/Image.Channels",
+      "Clone": "@vara/globaltype/Image.Clone",
+      "Convolve": "@vara/globaltype/Image.Convolve",
+      "Data": "@vara/globaltype/Image.Data",
+      "Dimensions": "@vara/globaltype/Image.Dimensions",
+      "Divide": "@vara/globaltype/Image.Divide",
+      "Encode": "@vara/globaltype/Image.Encode",
+      "Flip": "@vara/globaltype/Image.Flip",
+      "Flop": "@vara/globaltype/Image.Flop",
+      "GetPixel": "@vara/globaltype/Image.GetPixel",
+      "Greyscale": "@vara/globaltype/Image.Greyscale",
+      "HdrTonemap": "@vara/globaltype/Image.HdrTonemap",
+      "Height": "@vara/globaltype/Image.Height",
+      "Multiply": "@vara/globaltype/Image.Multiply",
+      "Pow": "@vara/globaltype/Image.Pow",
+      "Resize": "@vara/globaltype/Image.Resize",
+      "SetPixel": "@vara/globaltype/Image.SetPixel",
+      "Subtract": "@vara/globaltype/Image.Subtract",
+      "Width": "@vara/globaltype/Image.Width"
+    }
+  },
+  "@vara/globaltype/Image.Add": {
+    "code_sample": "",
+    "documentation": "Applies an addition between the image and another image.",
+    "params": [
+      {
+        "documentation": "@vara/globaltype/Image.Add/param/0",
+        "name": "self"
+      },
+      {
+        "documentation": "@vara/globaltype/Image.Add/param/1",
+        "name": "other"
+      }
+    ],
+    "returns": [
+      "@vara/globaltype/Image.Add/return/0"
+    ]
+  },
+  "@vara/globaltype/Image.Add/param/1": {
+    "documentation": "The other image."
+  },
+  "@vara/globaltype/Image.Add/return/0": {
+    "documentation": "Itself."
+  },
+  "@vara/globaltype/Image.Channels": {
+    "code_sample": "",
+    "documentation": "How many colour channels the image will be exported with."
+  },
+  "@vara/globaltype/Image.Clone": {
+    "code_sample": "",
+    "documentation": "Clones your image.",
+    "params": [
+      {
+        "documentation": "@vara/globaltype/Image.Clone/param/0",
+        "name": "self"
+      }
+    ],
+    "returns": [
+      "@vara/globaltype/Image.Clone/return/0"
+    ]
+  },
+  "@vara/globaltype/Image.Clone/return/0": {
+    "documentation": "A clone of your image."
+  },
+  "@vara/globaltype/Image.Convolve": {
+    "code_sample": "",
+    "documentation": "Performs a convolution on the image using the provided kernel.",
+    "params": [
+      {
+        "documentation": "@vara/globaltype/Image.Convolve/param/0",
+        "name": "self"
+      },
+      {
+        "documentation": "@vara/globaltype/Image.Convolve/param/1",
+        "name": "width"
+      },
+      {
+        "documentation": "@vara/globaltype/Image.Convolve/param/2",
+        "name": "height"
+      },
+      {
+        "documentation": "@vara/globaltype/Image.Convolve/param/3",
+        "name": "kernel"
+      }
+    ],
+    "returns": [
+      "@vara/globaltype/Image.Convolve/return/0"
+    ]
+  },
+  "@vara/globaltype/Image.Convolve/param/1": {
+    "documentation": "The width of the kernel."
+  },
+  "@vara/globaltype/Image.Convolve/param/2": {
+    "documentation": "The height of the kernel."
+  },
+  "@vara/globaltype/Image.Convolve/param/3": {
+    "documentation": "The kernel applied during the convolution."
+  },
+  "@vara/globaltype/Image.Convolve/return/0": {
+    "documentation": "Itself."
+  },
+  "@vara/globaltype/Image.Data": {
+    "code_sample": "",
+    "documentation": "The image data as a unsigned 32 bit float interleaved buffer."
+  },
+  "@vara/globaltype/Image.Dimensions": {
+    "code_sample": "",
+    "documentation": "Sets the width and height of the image.",
+    "params": [
+      {
+        "documentation": "@vara/globaltype/Image.Dimensions/param/0",
+        "name": "self"
+      },
+      {
+        "documentation": "@vara/globaltype/Image.Dimensions/param/1",
+        "name": "width"
+      },
+      {
+        "documentation": "@vara/globaltype/Image.Dimensions/param/2",
+        "name": "height"
+      }
+    ],
+    "returns": [
+      "@vara/globaltype/Image.Dimensions/return/0"
+    ]
+  },
+  "@vara/globaltype/Image.Dimensions/return/0": {
+    "documentation": "Itself."
+  },
+  "@vara/globaltype/Image.Divide": {
+    "code_sample": "",
+    "documentation": "Applies a Division between the image and another image.",
+    "params": [
+      {
+        "documentation": "@vara/globaltype/Image.Divide/param/0",
+        "name": "self"
+      },
+      {
+        "documentation": "@vara/globaltype/Image.Divide/param/1",
+        "name": "other"
+      }
+    ],
+    "returns": [
+      "@vara/globaltype/Image.Divide/return/0"
+    ]
+  },
+  "@vara/globaltype/Image.Divide/param/1": {
+    "documentation": "The other image."
+  },
+  "@vara/globaltype/Image.Divide/return/0": {
+    "documentation": "Itself."
+  },
+  "@vara/globaltype/Image.Encode": {
+    "code_sample": "",
+    "documentation": "Encodes the image into a certain image format.",
+    "params": [
+      {
+        "documentation": "@vara/globaltype/Image.Encode/param/0",
+        "name": "self"
+      },
+      {
+        "documentation": "@vara/globaltype/Image.Encode/param/1",
+        "name": "format"
+      }
+    ],
+    "returns": [
+      "@vara/globaltype/Image.Encode/return/0"
+    ]
+  },
+  "@vara/globaltype/Image.Encode/param/1": {
+    "documentation": "The image format to encode to"
+  },
+  "@vara/globaltype/Image.Encode/return/0": {
+    "documentation": "The encoded image data as a buffer."
+  },
+  "@vara/globaltype/Image.Flip": {
+    "code_sample": "",
+    "documentation": "Vertically mirrors the image.",
+    "params": [
+      {
+        "documentation": "@vara/globaltype/Image.Flip/param/0",
+        "name": "self"
+      },
+      {
+        "documentation": "@vara/globaltype/Image.Flip/param/1",
+        "name": "channel"
+      }
+    ],
+    "returns": [
+      "@vara/globaltype/Image.Flip/return/0"
+    ]
+  },
+  "@vara/globaltype/Image.Flip/param/1": {
+    "documentation": "Optional parameter to only flip a single colour channel."
+  },
+  "@vara/globaltype/Image.Flip/return/0": {
+    "documentation": "Itself."
+  },
+  "@vara/globaltype/Image.Flop": {
+    "code_sample": "",
+    "documentation": "Horizontally mirrors the image.",
+    "params": [
+      {
+        "documentation": "@vara/globaltype/Image.Flop/param/0",
+        "name": "self"
+      },
+      {
+        "documentation": "@vara/globaltype/Image.Flop/param/1",
+        "name": "channel"
+      }
+    ],
+    "returns": [
+      "@vara/globaltype/Image.Flop/return/0"
+    ]
+  },
+  "@vara/globaltype/Image.Flop/param/1": {
+    "documentation": "Optional parameter to only flip a single colour channel."
+  },
+  "@vara/globaltype/Image.Flop/return/0": {
+    "documentation": "Itself."
+  },
+  "@vara/globaltype/Image.GetPixel": {
+    "code_sample": "",
+    "documentation": "Gets the pixel colour at the position (x,y)",
+    "params": [
+      {
+        "documentation": "@vara/globaltype/Image.GetPixel/param/0",
+        "name": "self"
+      },
+      {
+        "documentation": "@vara/globaltype/Image.GetPixel/param/1",
+        "name": "x"
+      },
+      {
+        "documentation": "@vara/globaltype/Image.GetPixel/param/2",
+        "name": "y"
+      }
+    ],
+    "returns": [
+      "@vara/globaltype/Image.GetPixel/return/0"
+    ]
+  },
+  "@vara/globaltype/Image.GetPixel/return/0": {
+    "documentation": "Itself."
+  },
+  "@vara/globaltype/Image.Greyscale": {
+    "code_sample": "",
+    "documentation": "Converts the image into greyscale using luminance.",
+    "params": [
+      {
+        "documentation": "@vara/globaltype/Image.Greyscale/param/0",
+        "name": "self"
+      }
+    ],
+    "returns": [
+      "@vara/globaltype/Image.Greyscale/return/0"
+    ]
+  },
+  "@vara/globaltype/Image.Greyscale/return/0": {
+    "documentation": "Itself."
+  },
+  "@vara/globaltype/Image.HdrTonemap": {
+    "code_sample": "",
+    "documentation": "Performs a hdr tonemapping algorithm on the image.\nThis reduces the dynamic range from 0 - ∞ to 0 - 1.\n\nFilters supported:\n* REINHARD - Map to a asymtopic curve.\n* ACES - Map to a ACES filmic curve\n* HABLE - Modelled after the response of analog film.\n* UCHIMURA - Map to a piecewise curve.",
+    "params": [
+      {
+        "documentation": "@vara/globaltype/Image.HdrTonemap/param/0",
+        "name": "self"
+      },
+      {
+        "documentation": "@vara/globaltype/Image.HdrTonemap/param/1",
+        "name": "other"
+      },
+      {
+        "documentation": "@vara/globaltype/Image.HdrTonemap/param/2",
+        "name": "config"
+      }
+    ],
+    "returns": [
+      "@vara/globaltype/Image.HdrTonemap/return/0"
+    ]
+  },
+  "@vara/globaltype/Image.HdrTonemap/param/1": {
+    "documentation": "The other image."
+  },
+  "@vara/globaltype/Image.HdrTonemap/return/0": {
+    "documentation": "Itself."
+  },
+  "@vara/globaltype/Image.Height": {
+    "code_sample": "",
+    "documentation": "The height of the image in pixels."
+  },
+  "@vara/globaltype/Image.Multiply": {
+    "code_sample": "",
+    "documentation": "Applies a Multiplication between the image and another image.",
+    "params": [
+      {
+        "documentation": "@vara/globaltype/Image.Multiply/param/0",
+        "name": "self"
+      },
+      {
+        "documentation": "@vara/globaltype/Image.Multiply/param/1",
+        "name": "other"
+      }
+    ],
+    "returns": [
+      "@vara/globaltype/Image.Multiply/return/0"
+    ]
+  },
+  "@vara/globaltype/Image.Multiply/param/1": {
+    "documentation": "The other image."
+  },
+  "@vara/globaltype/Image.Multiply/return/0": {
+    "documentation": "Itself."
+  },
+  "@vara/globaltype/Image.Pow": {
+    "code_sample": "",
+    "documentation": "Raises the pixel data by a power of [other].",
+    "params": [
+      {
+        "documentation": "@vara/globaltype/Image.Pow/param/0",
+        "name": "self"
+      },
+      {
+        "documentation": "@vara/globaltype/Image.Pow/param/1",
+        "name": "other"
+      }
+    ],
+    "returns": [
+      "@vara/globaltype/Image.Pow/return/0"
+    ]
+  },
+  "@vara/globaltype/Image.Pow/param/1": {
+    "documentation": "The other image."
+  },
+  "@vara/globaltype/Image.Pow/return/0": {
+    "documentation": "Itself."
+  },
+  "@vara/globaltype/Image.Resize": {
+    "code_sample": "",
+    "documentation": "Resizes the image to a new width & height.\nInterpolation filters supported:\n\n* NEAREST  - nearest neighbour\n* BILINEAR - bilinear interpolation between 4 points\n* LANCZOS3 - LANCZOS interpolation using 36 points",
+    "params": [
+      {
+        "documentation": "@vara/globaltype/Image.Resize/param/0",
+        "name": "self"
+      },
+      {
+        "documentation": "@vara/globaltype/Image.Resize/param/1",
+        "name": "width"
+      },
+      {
+        "documentation": "@vara/globaltype/Image.Resize/param/2",
+        "name": "height"
+      },
+      {
+        "documentation": "@vara/globaltype/Image.Resize/param/3",
+        "name": "filter"
+      }
+    ],
+    "returns": [
+      "@vara/globaltype/Image.Resize/return/0"
+    ]
+  },
+  "@vara/globaltype/Image.Resize/param/1": {
+    "documentation": "The new image width."
+  },
+  "@vara/globaltype/Image.Resize/param/2": {
+    "documentation": "The new image height."
+  },
+  "@vara/globaltype/Image.Resize/param/3": {
+    "documentation": "The interpolation filter being ran."
+  },
+  "@vara/globaltype/Image.Resize/return/0": {
+    "documentation": "Itself."
+  },
+  "@vara/globaltype/Image.SetPixel": {
+    "code_sample": "",
+    "documentation": "Sets the pixel colour at the position (x,y) to the given colour.",
+    "params": [
+      {
+        "documentation": "@vara/globaltype/Image.SetPixel/param/0",
+        "name": "self"
+      },
+      {
+        "documentation": "@vara/globaltype/Image.SetPixel/param/1",
+        "name": "x"
+      },
+      {
+        "documentation": "@vara/globaltype/Image.SetPixel/param/2",
+        "name": "y"
+      },
+      {
+        "documentation": "@vara/globaltype/Image.SetPixel/param/3",
+        "name": "colour"
+      }
+    ],
+    "returns": [
+      "@vara/globaltype/Image.SetPixel/return/0"
+    ]
+  },
+  "@vara/globaltype/Image.SetPixel/param/3": {
+    "documentation": "The colour of the pixel."
+  },
+  "@vara/globaltype/Image.SetPixel/return/0": {
+    "documentation": "Itself."
+  },
+  "@vara/globaltype/Image.Subtract": {
+    "code_sample": "",
+    "documentation": "Applies a subtraction between the image and another image.",
+    "params": [
+      {
+        "documentation": "@vara/globaltype/Image.Subtract/param/0",
+        "name": "self"
+      },
+      {
+        "documentation": "@vara/globaltype/Image.Subtract/param/1",
+        "name": "other"
+      }
+    ],
+    "returns": [
+      "@vara/globaltype/Image.Subtract/return/0"
+    ]
+  },
+  "@vara/globaltype/Image.Subtract/param/1": {
+    "documentation": "The other image."
+  },
+  "@vara/globaltype/Image.Subtract/return/0": {
+    "documentation": "Itself."
+  },
+  "@vara/globaltype/Image.Width": {
+    "code_sample": "",
+    "documentation": "The width of the image in pixels."
   }
 }
