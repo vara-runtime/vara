@@ -4,21 +4,20 @@ local fs = require("@vara/fs")
 local path = require("@vara/path")
 local serde = require("@vara/serde")
 
-local entry_exclude = {
-    is_global = true,
-    code_sample = true,
-    documentation = true,
-    params = true,
-    returns = true
+type config = {
+    global: {entry},
+    userdata: {entry},
 }
 
+type entry_param = {["@name"]: string, ["#text"]: string}
+
 type entry = {
-    is_global: boolean,
+    ["@name"]: string,
+    ["#text"]: string,
     code_sample: string?,
-    documentation: string?,
-    params: {{name: string}}?,
-    returns: {{desc: string}}?
-} & {[string]: string}
+    param: {entry_param}?,
+    key: {entry}?,
+}
 
 type json_entry = {
     documentation: string,
@@ -27,81 +26,105 @@ type json_entry = {
     params: {{name: string, documentation: string}}?,
     returns: {string}?
 }
+local function trim(str: string): string
+    return str:match("^%s*(.-)%s*$") :: string
+end
 
-local function parse_params(name: string,params: {{name: string}},result: {[string]: json_entry})
+local function parse_params(name: string,params: {entry_param},result: {[string]: json_entry}): {{name: string, documentation: string}}
     local output = {}
-    for i,param_entry in params do
-        local data = {}
-        data.name = param_entry.name
+
+    if #params == 0 then
+        local param = params :: entry_param
+        local data = {} 
+        data.name = param["@name"]
+        data.documentation = `{name}/param/{0}`
+
+        
+        if param["#text"] ~= nil then
+            result[`{name}/param/0`] = {
+                documentation = param["#text"]
+            }
+        end
+        
+        return {data}
+    end
+
+    for i = 1,#params do
+        local param = params[i]
+        local data = {} :: {name: string, documentation: string}
+        data.name = param["@name"]
         data.documentation = `{name}/param/{i - 1}`
-        output[#output + 1] = data
+
+        table.insert(output,data)
+        
+        if param["#text"] == nil then continue end
+
+        result[`{name}/param/{i - 1}`] = {
+            documentation = param["#text"]
+        }
+
     end
 
     return output
 end
 
-local function parse_returns(name: string,returns: {{desc: string}},result: {[string]: json_entry})
-    for i,return_entry in returns do
-        local data = {} :: json_entry
-        data.documentation = return_entry.desc
+local function parse_entry(name: string, entry: entry, result: {[string]: json_entry})
+    local data = {} :: json_entry
+    data.code_sample = if entry.code_sample ~= nil then trim(entry.code_sample) else nil
 
-        print(return_entry)
+    data.documentation = trim(entry["#text"])
 
-        result[`{name}/return/{i - 1}`] = data
-    end
-end
+    if entry.key ~= nil then
+        local keys = {}
 
-local function parse_entry(name: string,entry: entry,result: {[string]: json_entry})
-    local json_entry: json_entry = {} :: json_entry
+        if #entry.key == 0 then
+            local key_entry = entry.key :: entry
+            local key_name = key_entry["@name"]
+            local index = `{name}.{key_name}`
 
-    json_entry.documentation = entry.documentation or ""
-    json_entry.code_sample = entry.code_sample
+            keys[index] = index
+            parse_entry(index, key_entry, result)
+        else
+            for i,key_entry in entry.key do
+                local key_name = key_entry["@name"]
+                local index = `{name}.{key_name}`
 
-    local keys = {}
-    local total = 0
-
-    for i,v in entry do
-        if entry_exclude[i] then continue end
-        keys[i] = path.WithExt(name,i)
-        parse_entry(path.WithExt(name,i), v, result)
-
-        total += 1
-    end
-
-    if total > 0 then
-        json_entry.keys = keys
-    end
-
-    result[name] = json_entry
-
-    if entry.params ~= nil then
-        json_entry.params = parse_params(name, entry.params, result)
-    end
-
-    if entry.returns ~= nil then
-        parse_returns(name, entry.returns, result)
-        json_entry.returns = {}
-        for i = 1,#entry.returns do
-            table.insert(json_entry.returns :: {string}, `{name}/return/{i}`)
+                keys[index] = index
+                parse_entry(index, key_entry, result)
+            end
         end
+        data.keys = keys
     end
+
+    if entry.param ~= nil then 
+        data.params = parse_params(name, entry.param, result)
+    end
+    
+    result[name] = data
 end
 
 local function into_docfile(file: File)
-    local source: {[string]: entry} = serde.Toml.Decode(file:Read()) :: {[string]: entry}
+    local source = serde.Xml.Decode(file:Read()) :: {config: config}
+
     local stem = path.Basename(path.WithExt(file.Path, ""))
     local output = fs.File(`typedef/definitions/{stem}.d.json`)
 
     local result = {}
 
-    for index,entry in source do
-        local name = `@vara/{entry.is_global and "global" or "globaltype"}/{index}`
+    for _,entry in source.config.global do
+        local name = `@vara/global/{trim(entry["@name"])}`
+        parse_entry(name, entry, result)
+    end
 
-        parse_entry(name,entry,result)
+    if source.config.userdata then
+        for _,entry in source.config.userdata do
+            local name = `@vara/userdata/{trim(entry["@name"])}`
+            parse_entry(name, entry, result)
+        end
     end
 
     output:Write(serde.Json.Encode(result,true))
 end
 
-into_docfile(fs.File("scripts/typedef_config/types.toml"))
+into_docfile(fs.File("scripts/typedef_config/types.xml"))
 print("finished")

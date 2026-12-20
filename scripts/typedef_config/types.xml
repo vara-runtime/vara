@@ -1,0 +1,15 @@
+<config>
+    <global name = " _RUNTIME">
+        _RUNTIME global to follow the [_RUNTIME](https://gist.github.com/Bottersnike/001470cbbb0cd63d9790a542ed5be1bf) spec. 
+        <key name="version"> Version information 
+            <key name="display">The display version of the runtime version</key>
+        </key>
+        <key name="name">The name of the runtime, vara</key>
+        <key name="url">The name of the runtime, The github repository for vara.</key>
+    </global>
+
+    <global name = "warn">
+        prints out a message as a warning.
+        <param name = "...">The message</param>
+    </global>
+</config>

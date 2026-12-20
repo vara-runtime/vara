@@ -17,7 +17,6 @@ declare extern type DateTime with
     function __eq(self,other : DateTime): boolean
     function __le(self,other : DateTime): boolean
     function __lt(self,other : DateTime): boolean
-
 end
 
 type ImageFormat = "PNG" | "JPEG" | "WEBP" | "PNM" | "TIFF" | "BMP" | "QOI" | "HDR" | "EXR"
@@ -52,11 +51,6 @@ type ImageHdrConfig =
         WhitePoint: number?
     }
 
---[=[
-	@class Image
-
-    An Object representing an image.
-]=]
 declare extern type Image with
     read Data: buffer
     read Width: number
@@ -164,7 +158,7 @@ declare extern type Image with
     function SetPixel(self,x: number,y: number,colour: Colour4)
     --[=[
         @within Image
-        @method SetPixel
+        @method HdrTonemap
         @param config
         @return Itself.
 

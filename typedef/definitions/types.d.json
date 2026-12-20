@@ -2,9 +2,9 @@
   "@vara/global/_RUNTIME": {
     "documentation": "_RUNTIME global to follow the [_RUNTIME](https://gist.github.com/Bottersnike/001470cbbb0cd63d9790a542ed5be1bf) spec.",
     "keys": {
-      "name": "@vara/global/_RUNTIME.name",
-      "url": "@vara/global/_RUNTIME.url",
-      "version": "@vara/global/_RUNTIME.version"
+      "@vara/global/_RUNTIME.name": "@vara/global/_RUNTIME.name",
+      "@vara/global/_RUNTIME.url": "@vara/global/_RUNTIME.url",
+      "@vara/global/_RUNTIME.version": "@vara/global/_RUNTIME.version"
     }
   },
   "@vara/global/_RUNTIME.name": {
@@ -16,100 +16,22 @@
   "@vara/global/_RUNTIME.version": {
     "documentation": "Version information",
     "keys": {
-      "display": "@vara/global/_RUNTIME.version.display"
+      "@vara/global/_RUNTIME.version.display": "@vara/global/_RUNTIME.version.display"
     }
   },
   "@vara/global/_RUNTIME.version.display": {
     "documentation": "The display version of the runtime version"
   },
-  "@vara/globaltype/DateTime": {
-    "code_sample": "local chrono = require(\"@vara/chrono\")\r\n\r\nlocal timestamp = chrono.FromUniversal({\r\n    Year = 2025,\r\n    Month = 9,\r\n    Day = 10,\r\n\r\n    Hour = 18,\r\n    Minute = 20,\r\n    Second = 0,\r\n    Millisecond = 0,\r\n})\r\n\r\nprint(timestamp)\r\n",
-    "documentation": "An Object representing a date and time.",
-    "keys": {
-      "Humanise": "@vara/globaltype/DateTime.Humanise",
-      "TimeOffset": "@vara/globaltype/DateTime.TimeOffset",
-      "ToApacheLog": "@vara/globaltype/DateTime.ToApacheLog",
-      "ToISO8601": "@vara/globaltype/DateTime.ToISO8601",
-      "ToRFC2822": "@vara/globaltype/DateTime.ToRFC2822",
-      "ToZH": "@vara/globaltype/DateTime.ToZH"
-    }
-  },
-  "@vara/globaltype/DateTime.Humanise": {
-    "documentation": "Formats the datetime so thats its human readable.",
+  "@vara/global/warn": {
+    "documentation": "prints out a message as a warning.",
     "params": [
       {
-        "documentation": "@vara/globaltype/DateTime.Humanise/param/0",
-        "name": "self"
+        "documentation": "@vara/global/warn/param/0",
+        "name": "..."
       }
-    ],
-    "returns": [
-      "@vara/globaltype/DateTime.Humanise/return/1"
     ]
   },
-  "@vara/globaltype/DateTime.Humanise/return/0": {
-    "documentation": "The formatted datetime as a string"
-  },
-  "@vara/globaltype/DateTime.TimeOffset": {
-    "documentation": "The UTC offset in hours."
-  },
-  "@vara/globaltype/DateTime.ToApacheLog": {
-    "documentation": "Formats the datetime as an Apache Log timestamp.",
-    "params": [
-      {
-        "documentation": "@vara/globaltype/DateTime.ToApacheLog/param/0",
-        "name": "self"
-      }
-    ],
-    "returns": [
-      "@vara/globaltype/DateTime.ToApacheLog/return/1"
-    ]
-  },
-  "@vara/globaltype/DateTime.ToApacheLog/return/0": {
-    "documentation": "The formatted datetime as a string"
-  },
-  "@vara/globaltype/DateTime.ToISO8601": {
-    "documentation": "Formats the datetime according to the ISO8601 standard.",
-    "params": [
-      {
-        "documentation": "@vara/globaltype/DateTime.ToISO8601/param/0",
-        "name": "self"
-      }
-    ],
-    "returns": [
-      "@vara/globaltype/DateTime.ToISO8601/return/1"
-    ]
-  },
-  "@vara/globaltype/DateTime.ToISO8601/return/0": {
-    "documentation": "The formatted datetime as a string"
-  },
-  "@vara/globaltype/DateTime.ToRFC2822": {
-    "documentation": "Formats the datetime according to the RFC2822 standard.",
-    "params": [
-      {
-        "documentation": "@vara/globaltype/DateTime.ToRFC2822/param/0",
-        "name": "self"
-      }
-    ],
-    "returns": [
-      "@vara/globaltype/DateTime.ToRFC2822/return/1"
-    ]
-  },
-  "@vara/globaltype/DateTime.ToRFC2822/return/0": {
-    "documentation": "The formatted datetime as a string"
-  },
-  "@vara/globaltype/DateTime.ToZH": {
-    "documentation": "Formats the datetime so that its human readable in mandarin.",
-    "params": [
-      {
-        "documentation": "@vara/globaltype/DateTime.ToZH/param/0",
-        "name": "self"
-      }
-    ],
-    "returns": [
-      "@vara/globaltype/DateTime.ToZH/return/1"
-    ]
-  },
-  "@vara/globaltype/DateTime.ToZH/return/0": {
-    "documentation": "The formatted datetime as a string"
+  "@vara/global/warn/param/0": {
+    "documentation": "The message"
   }
 }
