@@ -10,12 +10,14 @@ type config = {
 }
 
 type entry_param = {["@name"]: string, ["#text"]: string}
+type entry_returns = {["@name"]: string, ["#text"]: string}
 
 type entry = {
     ["@name"]: string,
     ["#text"]: string,
     code_sample: string?,
     param: {entry_param}?,
+    returns: {entry_returns}?,
     key: {entry}?,
 }
 
@@ -28,6 +30,37 @@ type json_entry = {
 }
 local function trim(str: string): string
     return str:match("^%s*(.-)%s*$") :: string
+end
+
+local function parse_returns(name: string,returns: {entry_param},result: {[string]: json_entry}): {string}
+    if #returns == 0 then
+        local param = returns :: entry_param
+            
+        if param["#text"] ~= nil then
+            result[`{name}/return/0`] = {
+                documentation = param["#text"]
+            }
+        end
+        
+        return {`{name}/return/{0}`}
+    end
+
+    local output = {}
+
+    for i = 1,#returns do
+        local param = returns[i]
+
+        table.insert(output,`{name}/return/{0}`)
+        
+        if param["#text"] == nil then continue end
+
+        result[`{name}/return/{i - 1}`] = {
+            documentation = param["#text"]
+        }
+
+    end
+
+    return output
 end
 
 local function parse_params(name: string,params: {entry_param},result: {[string]: json_entry}): {{name: string, documentation: string}}
@@ -45,7 +78,7 @@ local function parse_params(name: string,params: {entry_param},result: {[string]
                 documentation = param["#text"]
             }
         end
-        
+
         return {data}
     end
 
@@ -99,6 +132,10 @@ local function parse_entry(name: string, entry: entry, result: {[string]: json_e
     if entry.param ~= nil then 
         data.params = parse_params(name, entry.param, result)
     end
+
+    if entry.returns ~= nil then 
+        data.returns = parse_returns(name, entry.returns, result)
+    end
     
     result[name] = data
 end
@@ -112,14 +149,20 @@ local function into_docfile(file: File)
     local result = {}
 
     for _,entry in source.config.global do
-        local name = `@vara/global/{trim(entry["@name"])}`
+        local name = `@vara/global/{entry["@name"]}`
         parse_entry(name, entry, result)
     end
 
     if source.config.userdata then
-        for _,entry in source.config.userdata do
-            local name = `@vara/userdata/{trim(entry["@name"])}`
+        if #source.config.userdata == 0 then 
+            local entry = source.config.userdata :: entry
+            local name = `@vara/userdata/{entry["@name"]}`
             parse_entry(name, entry, result)
+        else
+            for _,entry in source.config.userdata do
+                local name = `@vara/userdata/{entry["@name"]}`
+                parse_entry(name, entry, result)
+            end
         end
     end
 
