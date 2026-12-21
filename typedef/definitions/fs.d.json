@@ -1,0 +1,304 @@
+{
+  "@vara_fs/globaltype/Directory": {
+    "code_sample": "",
+    "documentation": "An Object representing a file directory.",
+    "keys": {
+      "Accessed": "@vara_fs/globaltype/Directory.Accessed",
+      "Created": "@vara_fs/globaltype/Directory.Created",
+      "Delete": "@vara_fs/globaltype/Directory.Delete",
+      "Exists": "@vara_fs/globaltype/Directory.Exists",
+      "Make": "@vara_fs/globaltype/Directory.Make",
+      "Modified": "@vara_fs/globaltype/Directory.Modified",
+      "Move": "@vara_fs/globaltype/Directory.Move",
+      "Path": "@vara_fs/globaltype/Directory.Path",
+      "Walk": "@vara_fs/globaltype/Directory.Walk"
+    }
+  },
+  "@vara_fs/globaltype/Directory.Accessed": {
+    "code_sample": "",
+    "documentation": "The time the directory was accessed."
+  },
+  "@vara_fs/globaltype/Directory.Created": {
+    "code_sample": "",
+    "documentation": "The time the directory was created."
+  },
+  "@vara_fs/globaltype/Directory.Delete": {
+    "code_sample": "",
+    "documentation": "Deletes the file directory and all files inside it.",
+    "params": [
+      {
+        "documentation": "@vara_fs/globaltype/Directory.Delete/param/0",
+        "name": "self"
+      }
+    ]
+  },
+  "@vara_fs/globaltype/Directory.Exists": {
+    "code_sample": "",
+    "documentation": "Whether or not the directory exists yet."
+  },
+  "@vara_fs/globaltype/Directory.Make": {
+    "code_sample": "",
+    "documentation": "Creates a file directory where the directory object's path is located.",
+    "params": [
+      {
+        "documentation": "@vara_fs/globaltype/Directory.Make/param/0",
+        "name": "self"
+      }
+    ],
+    "returns": [
+      "@vara_fs/globaltype/Directory.Make/return/0"
+    ]
+  },
+  "@vara_fs/globaltype/Directory.Make/return/0": {
+    "documentation": "Itself"
+  },
+  "@vara_fs/globaltype/Directory.Modified": {
+    "code_sample": "",
+    "documentation": "The time the directory was modified."
+  },
+  "@vara_fs/globaltype/Directory.Move": {
+    "code_sample": "",
+    "documentation": "Moves the directory to a different location.",
+    "params": [
+      {
+        "documentation": "@vara_fs/globaltype/Directory.Move/param/0",
+        "name": "self"
+      },
+      {
+        "documentation": "@vara_fs/globaltype/Directory.Move/param/1",
+        "name": "path"
+      }
+    ],
+    "returns": [
+      "@vara_fs/globaltype/Directory.Move/return/0"
+    ]
+  },
+  "@vara_fs/globaltype/Directory.Move/param/1": {
+    "documentation": "The path to move to."
+  },
+  "@vara_fs/globaltype/Directory.Move/return/0": {
+    "documentation": "Itself"
+  },
+  "@vara_fs/globaltype/Directory.Path": {
+    "code_sample": "",
+    "documentation": "The absolute path to the directory."
+  },
+  "@vara_fs/globaltype/Directory.Walk": {
+    "code_sample": "",
+    "documentation": "Returns an non recursive iterator that walks through every file and directory in that directory.",
+    "params": [
+      {
+        "documentation": "@vara_fs/globaltype/Directory.Walk/param/0",
+        "name": "self"
+      }
+    ],
+    "returns": [
+      "@vara_fs/globaltype/Directory.Walk/return/0"
+    ]
+  },
+  "@vara_fs/globaltype/Directory.Walk/return/0": {
+    "documentation": "iterator"
+  },
+  "@vara_fs/globaltype/File": {
+    "code_sample": "",
+    "documentation": "An Object representing a file.",
+    "keys": {
+      "Accessed": "@vara_fs/globaltype/File.Accessed",
+      "Append": "@vara_fs/globaltype/File.Append",
+      "Copy": "@vara_fs/globaltype/File.Copy",
+      "Created": "@vara_fs/globaltype/File.Created",
+      "Delete": "@vara_fs/globaltype/File.Delete",
+      "Exists": "@vara_fs/globaltype/File.Exists",
+      "Extension": "@vara_fs/globaltype/File.Extension",
+      "Modified": "@vara_fs/globaltype/File.Modified",
+      "Move": "@vara_fs/globaltype/File.Move",
+      "Path": "@vara_fs/globaltype/File.Path",
+      "Read": "@vara_fs/globaltype/File.Read",
+      "Size": "@vara_fs/globaltype/File.Size",
+      "Write": "@vara_fs/globaltype/File.Write"
+    }
+  },
+  "@vara_fs/globaltype/File.Accessed": {
+    "code_sample": "",
+    "documentation": "The time the file was accessed."
+  },
+  "@vara_fs/globaltype/File.Append": {
+    "code_sample": "",
+    "documentation": "Appends the given contents onto the end of a file.\n            \nIf the file does not exist it will instead create a new file to append to.",
+    "params": [
+      {
+        "documentation": "@vara_fs/globaltype/File.Append/param/0",
+        "name": "self"
+      },
+      {
+        "documentation": "@vara_fs/globaltype/File.Append/param/1",
+        "name": "contents"
+      }
+    ],
+    "returns": [
+      "@vara_fs/globaltype/File.Append/return/0"
+    ]
+  },
+  "@vara_fs/globaltype/File.Append/param/1": {
+    "documentation": "The contents of the file."
+  },
+  "@vara_fs/globaltype/File.Append/return/0": {
+    "documentation": "Itself"
+  },
+  "@vara_fs/globaltype/File.Copy": {
+    "code_sample": "",
+    "documentation": "Copies the file to a new location.",
+    "params": [
+      {
+        "documentation": "@vara_fs/globaltype/File.Copy/param/0",
+        "name": "self"
+      },
+      {
+        "documentation": "@vara_fs/globaltype/File.Copy/param/1",
+        "name": "newPath"
+      }
+    ],
+    "returns": [
+      "@vara_fs/globaltype/File.Copy/return/0"
+    ]
+  },
+  "@vara_fs/globaltype/File.Copy/param/1": {
+    "documentation": "The path to copy to."
+  },
+  "@vara_fs/globaltype/File.Copy/return/0": {
+    "documentation": "The copy"
+  },
+  "@vara_fs/globaltype/File.Created": {
+    "code_sample": "",
+    "documentation": "The time the file was created."
+  },
+  "@vara_fs/globaltype/File.Delete": {
+    "code_sample": "",
+    "documentation": "Deletes the file.",
+    "params": [
+      {
+        "documentation": "@vara_fs/globaltype/File.Delete/param/0",
+        "name": "self"
+      }
+    ]
+  },
+  "@vara_fs/globaltype/File.Exists": {
+    "code_sample": "",
+    "documentation": "Whether or not the file exists yet."
+  },
+  "@vara_fs/globaltype/File.Extension": {
+    "code_sample": "",
+    "documentation": "The file extension of the file."
+  },
+  "@vara_fs/globaltype/File.Modified": {
+    "code_sample": "",
+    "documentation": "The time the file was modified."
+  },
+  "@vara_fs/globaltype/File.Move": {
+    "code_sample": "",
+    "documentation": "Moves the file to a different location.",
+    "params": [
+      {
+        "documentation": "@vara_fs/globaltype/File.Move/param/0",
+        "name": "self"
+      },
+      {
+        "documentation": "@vara_fs/globaltype/File.Move/param/1",
+        "name": "path"
+      }
+    ],
+    "returns": [
+      "@vara_fs/globaltype/File.Move/return/0"
+    ]
+  },
+  "@vara_fs/globaltype/File.Move/param/1": {
+    "documentation": "The path to move to."
+  },
+  "@vara_fs/globaltype/File.Move/return/0": {
+    "documentation": "Itself"
+  },
+  "@vara_fs/globaltype/File.Path": {
+    "code_sample": "",
+    "documentation": "The absolute path to the file."
+  },
+  "@vara_fs/globaltype/File.Read": {
+    "code_sample": "",
+    "documentation": "Reads the contents of a file as returns it as a buffer.",
+    "params": [
+      {
+        "documentation": "@vara_fs/globaltype/File.Read/param/0",
+        "name": "self"
+      }
+    ],
+    "returns": [
+      "@vara_fs/globaltype/File.Read/return/0"
+    ]
+  },
+  "@vara_fs/globaltype/File.Read/return/0": {
+    "documentation": "Contents of the file."
+  },
+  "@vara_fs/globaltype/File.Size": {
+    "code_sample": "",
+    "documentation": "The size of the file in bytes."
+  },
+  "@vara_fs/globaltype/File.Write": {
+    "code_sample": "",
+    "documentation": "Writes the given contents into a file.",
+    "params": [
+      {
+        "documentation": "@vara_fs/globaltype/File.Write/param/0",
+        "name": "self"
+      },
+      {
+        "documentation": "@vara_fs/globaltype/File.Write/param/1",
+        "name": "contents"
+      }
+    ],
+    "returns": [
+      "@vara_fs/globaltype/File.Write/return/0"
+    ]
+  },
+  "@vara_fs/globaltype/File.Write/param/1": {
+    "documentation": "The contents of the file."
+  },
+  "@vara_fs/globaltype/File.Write/return/0": {
+    "documentation": "Itself"
+  },
+  "@vara_fs/globaltype/FsObserver": {
+    "code_sample": "",
+    "documentation": "A object that watches files and directories.",
+    "keys": {
+      "Disconnect": "@vara_fs/globaltype/FsObserver.Disconnect",
+      "OnCreated": "@vara_fs/globaltype/FsObserver.OnCreated",
+      "OnModified": "@vara_fs/globaltype/FsObserver.OnModified",
+      "OnRemoved": "@vara_fs/globaltype/FsObserver.OnRemoved",
+      "Path": "@vara_fs/globaltype/FsObserver.Path"
+    }
+  },
+  "@vara_fs/globaltype/FsObserver.Disconnect": {
+    "code_sample": "",
+    "documentation": "Stops the observer from observing file events.",
+    "params": [
+      {
+        "documentation": "@vara_fs/globaltype/FsObserver.Disconnect/param/0",
+        "name": "self"
+      }
+    ]
+  },
+  "@vara_fs/globaltype/FsObserver.OnCreated": {
+    "code_sample": "",
+    "documentation": "Callback that fires when a new file is created in the directory being watched."
+  },
+  "@vara_fs/globaltype/FsObserver.OnModified": {
+    "code_sample": "",
+    "documentation": "Callback that fires when the file/directory being watched is modified."
+  },
+  "@vara_fs/globaltype/FsObserver.OnRemoved": {
+    "code_sample": "",
+    "documentation": "Callback that fires when either the file being watched is removed or if a file inside the directory being watched is removed."
+  },
+  "@vara_fs/globaltype/FsObserver.Path": {
+    "code_sample": "",
+    "documentation": "The file/directory being watched."
+  }
+}

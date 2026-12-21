@@ -1,0 +1,89 @@
+<config>
+    <alias>vara_fs</alias>
+
+    <userdata name="File">An Object representing a file.
+        <key name="Path">The absolute path to the file.</key>
+        <key name="Size">The size of the file in bytes.</key>
+        <key name="Created">The time the file was created.</key>
+        <key name="Accessed">The time the file was accessed.</key>
+        <key name="Modified">The time the file was modified.</key>
+        <key name="Exists">Whether or not the file exists yet.</key>
+        <key name="Extension">The file extension of the file.</key>
+
+        <key name="Read">Reads the contents of a file as returns it as a buffer.
+            <param name="self"/>
+            <returns>Contents of the file.</returns>
+        </key>
+
+        <key name="Write">Writes the given contents into a file.
+            <param name="self"/>
+            <param name="contents">The contents of the file.</param>
+            <returns>Itself</returns>
+        </key>
+
+        <key name="Append">Appends the given contents onto the end of a file.
+            <param name="self"/>
+If the file does not exist it will instead create a new file to append to.
+            <param name="contents">The contents of the file.</param>
+            <returns>Itself</returns>
+        </key>
+
+        <key name="Delete">Deletes the file.
+            <param name="self" />
+        </key>
+        
+        <key name="Move">Moves the file to a different location.
+            <param name="self"/>
+            <param name="path">The path to move to.</param>
+            <returns>Itself</returns>
+        </key>
+
+        <key name="Copy">Copies the file to a new location.
+            <param name="self" />
+            <param name="newPath">The path to copy to.</param>
+            <returns>The copy</returns>
+        </key>
+
+    </userdata>
+
+    <userdata name="Directory">An Object representing a file directory.
+        <key name="Path">The absolute path to the directory.</key>
+        <key name="Created">The time the directory was created.</key>
+        <key name="Accessed">The time the directory was accessed.</key>
+        <key name="Modified">The time the directory was modified.</key>
+        <key name="Exists">Whether or not the directory exists yet.</key>
+
+        <key name="Make">Creates a file directory where the directory object's path is located.
+            <returns>Itself</returns>
+            <param name="self"/>
+        </key>
+
+        <key name="Move">Moves the directory to a different location.
+            <param name="self"/>
+            <param name="path">The path to move to.</param>
+            <returns>Itself</returns>
+        </key>
+
+        <key name="Delete">Deletes the file directory and all files inside it.
+            <param name="self"/>
+        </key>
+
+        <key name="Walk">Returns an non recursive iterator that walks through every file and directory in that directory.
+            <param name="self"/>
+            <returns>iterator</returns>
+        </key>
+
+    </userdata>
+
+    <userdata name="FsObserver">A object that watches files and directories.
+        <key name="Path">The file/directory being watched.</key>
+        <key name="OnCreated">Callback that fires when a new file is created in the directory being watched.</key>
+        <key name="OnModified">Callback that fires when the file/directory being watched is modified.</key>
+        <key name="OnRemoved">Callback that fires when either the file being watched is removed or if a file inside the directory being watched is removed.</key>
+        
+        <key name="Disconnect">Stops the observer from observing file events.
+            <param name="self"/>
+        </key>
+    </userdata>
+
+</config>
