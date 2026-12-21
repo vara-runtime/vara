@@ -1,20 +1,17 @@
 ## todo
 
 ### v0.5.0
-- [ ] tooling
-    - [ ] .d.json documentation file automation
-    - [ ] .d.luau definition file automation
-    - [ ] doc page automation
+- [x] tooling
+    - [x] .d.json documentation file automation
 - [ ] standard library
-    - [ ] host
+    - [x] host
         - [x] application builder
         - [x] application
             - [x] logging
+            - [ ] window
     - [ ] serde rework
         - [x] CSV
         - [x] XML
-        - [ ] message pack
-        - [ ] CBOR?
         - [ ] compression
             - [ ] zlib
             - [ ] gzip
@@ -24,8 +21,7 @@
         - [ ] sha256
         - [ ] ML-KEM
         - [ ] MLDSA
-    - [ ] official extensions
-        - [ ] qt qml bridge
+    - [ ] skia
 - [ ] configuration
     - [ ] build folder
 
