@@ -13,12 +13,20 @@ const TASK_TYPEDEF: &str = include_str!("../../typedef/api/task.luau");
 const PATH_TYPEDEF: &str = include_str!("../../typedef/api/path.luau");
 const COLOUR_TYPEDEF: &str = include_str!("../../typedef/api/colour.luau");
 const TERMINAL_TYPEDEF: &str = include_str!("../../typedef/api/terminal.luau");
+const FFI_TYPEDEF: &str = include_str!("../../typedef/api/ffi.luau");
+const HOST_TYPEDEF: &str = include_str!("../../typedef/api/host.luau");
 
 const UNIT_TYPEDEF: &str = include_str!("../../typedef/api/test/unit.luau");
 
 const MAIN_DEF: &str = include_str!("../../typedef/definitions/types.d.luau");
 const NET_DEF: &str = include_str!("../../typedef/definitions/net.d.luau");
 const FS_DEF: &str = include_str!("../../typedef/definitions/fs.d.luau");
+const HOST_DEF: &str = include_str!("../../typedef/definitions/host.d.luau");
+
+const MAIN_DOC: &str = include_str!("../../typedef/definitions/types.d.json");
+const NET_DOC: &str = include_str!("../../typedef/definitions/net.d.json");
+const FS_DOC: &str = include_str!("../../typedef/definitions/fs.d.json");
+const HOST_DOC: &str = include_str!("../../typedef/definitions/host.d.json");
 
 pub async fn setup(folder: &PathBuf) -> Result<(), Box<dyn std::error::Error>>{
 
@@ -99,16 +107,25 @@ fn write_vscode(contents : &mut serde_json::Value,folder: &PathBuf) -> Result<()
     let version_string = env!("CARGO_PKG_VERSION");
 
     let definition = String::from("luau-lsp.types.definitionFiles");
+    let doc_definition = String::from("luau-lsp.types.documentationFiles");
 
-    let paths : [(String,String);3] = [
+    let def_paths : [(String,String);4] = [
         (String::from("vara"),format!("~/.vara/.typedefs/{}/definitions/types.d.luau",version_string)),
-        (String::from("vara/net"),format!("~/.vara/.typedefs/{}/definitions/net.d.luau",version_string)),
-        (String::from("vara/fs"),format!("~/.vara/.typedefs/{}/definitions/fs.d.luau",version_string)),
+        (String::from("vara_net"),format!("~/.vara/.typedefs/{}/definitions/net.d.luau",version_string)),
+        (String::from("vara_fs"),format!("~/.vara/.typedefs/{}/definitions/fs.d.luau",version_string)),
+        (String::from("vara_host"),format!("~/.vara/.typedefs/{}/definitions/host.d.luau",version_string))
     ];
 
-    if let Some(serde_json::Value::Object(definition)) = contents.get_mut(&definition) {
+    let doc_paths : [String;4] = [
+        format!("~/.vara/.typedefs/{}/definitions/types.d.json",version_string),
+        format!("~/.vara/.typedefs/{}/definitions/net.d.json",version_string),
+        format!("~/.vara/.typedefs/{}/definitions/fs.d.json",version_string),
+        format!("~/.vara/.typedefs/{}/definitions/host.d.json",version_string)
+    ];
 
-        for pair in paths {
+
+    if let Some(serde_json::Value::Object(definition)) = contents.get_mut(&definition) {
+        for pair in def_paths {
             let (key,value) = pair;
 
             let value_string = serde_json::Value::String(value);
@@ -124,11 +141,28 @@ fn write_vscode(contents : &mut serde_json::Value,folder: &PathBuf) -> Result<()
     } else {
         let mut map = serde_json::Map::new();
 
-        for(key,value) in paths{
+        for(key,value) in def_paths{
             map.insert(key.to_string(), serde_json::Value::String(value.to_string()));
         }
 
         contents[definition] = serde_json::Value::Object(map);
+    }
+
+    if let Some(serde_json::Value::Array(definition)) = contents.get_mut(&doc_definition) {
+        definition.clear();
+        for value in doc_paths {
+            let value_string = serde_json::Value::String(value);
+
+            definition.push(value_string);
+        }
+    } else {
+        let mut paths = Vec::new();
+
+        for value in doc_paths{
+            paths.push(serde_json::Value::String(value.to_string()));
+        }
+
+        contents[doc_definition] = serde_json::Value::Array(paths);
     }
 
     let encoded = serde_json::to_vec_pretty(&contents)?;
@@ -185,11 +219,19 @@ async fn generate_typedef() -> Result<(), Box<dyn std::error::Error>> {
     async_fs::write(api_directory.join("path").with_extension("luau"),PATH_TYPEDEF).await?;
     async_fs::write(api_directory.join("colour").with_extension("luau"),COLOUR_TYPEDEF).await?;
     async_fs::write(api_directory.join("terminal").with_extension("luau"),TERMINAL_TYPEDEF).await?;
+    async_fs::write(api_directory.join("ffi").with_extension("luau"),FFI_TYPEDEF).await?;
+    async_fs::write(api_directory.join("host").with_extension("luau"),HOST_TYPEDEF).await?;
 
     async_fs::write(test_api_directory.join("unit").with_extension("luau"),UNIT_TYPEDEF).await?;
 
     async_fs::write(typedef_directory.join("types").with_extension("d.luau"),MAIN_DEF).await?;
     async_fs::write(typedef_directory.join("net").with_extension("d.luau"),NET_DEF).await?;
     async_fs::write(typedef_directory.join("fs").with_extension("d.luau"),FS_DEF).await?;
+    async_fs::write(typedef_directory.join("host").with_extension("d.luau"),HOST_DEF).await?;
+
+    async_fs::write(typedef_directory.join("types").with_extension("d.json"),MAIN_DOC).await?;
+    async_fs::write(typedef_directory.join("net").with_extension("d.json"),NET_DOC).await?;
+    async_fs::write(typedef_directory.join("fs").with_extension("d.json"),FS_DOC).await?;
+    async_fs::write(typedef_directory.join("host").with_extension("d.json"),HOST_DOC).await?;
     Ok(())
 }
