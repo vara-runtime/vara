@@ -19,6 +19,7 @@ This value differs from the original URI provided when making the request if at 
 
 
         <key name="AddQuery">Adds a query to the http request.
+            <param name="self"/>
             <param name="key">The key value of the query.</param>
             <param name="value">The value of the query.</param>
             <returns>HttpResponse</returns>
@@ -32,17 +33,20 @@ Defaults to 30 seconds.
 
         <key name="Headers">The header information provided to http requests.</key>
             <key name="SendAsync">Sends a http request to the given url.
+                <param name="self" />
             <param name="url">The URL to send the request to.</param>
             <returns>HttpResponse</returns>
         </key>
 
         <key name="AddHeader">Adds a header to the http client.
+            <param name="self" />
             <param name="key">The key value of the header.</param>
             <param name="value">The value of the header.</param>
             <returns>itself</returns>
         </key>
 
         <key name="SetTimeout">Helper method for setting the timeout
+            <param name="self" />
             <param name="duration">The duration the</param>
             <returns>itself</returns>
         </key>

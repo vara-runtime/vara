@@ -16,10 +16,14 @@
     "params": [
       {
         "documentation": "@vara_net/globaltype/HttpClient.AddHeader/param/0",
-        "name": "key"
+        "name": "self"
       },
       {
         "documentation": "@vara_net/globaltype/HttpClient.AddHeader/param/1",
+        "name": "key"
+      },
+      {
+        "documentation": "@vara_net/globaltype/HttpClient.AddHeader/param/2",
         "name": "value"
       }
     ],
@@ -27,10 +31,10 @@
       "@vara_net/globaltype/HttpClient.AddHeader/return/0"
     ]
   },
-  "@vara_net/globaltype/HttpClient.AddHeader/param/0": {
+  "@vara_net/globaltype/HttpClient.AddHeader/param/1": {
     "documentation": "The key value of the header."
   },
-  "@vara_net/globaltype/HttpClient.AddHeader/param/1": {
+  "@vara_net/globaltype/HttpClient.AddHeader/param/2": {
     "documentation": "The value of the header."
   },
   "@vara_net/globaltype/HttpClient.AddHeader/return/0": {
@@ -46,6 +50,10 @@
     "params": [
       {
         "documentation": "@vara_net/globaltype/HttpClient.SendAsync/param/0",
+        "name": "self"
+      },
+      {
+        "documentation": "@vara_net/globaltype/HttpClient.SendAsync/param/1",
         "name": "url"
       }
     ],
@@ -53,7 +61,7 @@
       "@vara_net/globaltype/HttpClient.SendAsync/return/0"
     ]
   },
-  "@vara_net/globaltype/HttpClient.SendAsync/param/0": {
+  "@vara_net/globaltype/HttpClient.SendAsync/param/1": {
     "documentation": "The URL to send the request to."
   },
   "@vara_net/globaltype/HttpClient.SendAsync/return/0": {
@@ -65,6 +73,10 @@
     "params": [
       {
         "documentation": "@vara_net/globaltype/HttpClient.SetTimeout/param/0",
+        "name": "self"
+      },
+      {
+        "documentation": "@vara_net/globaltype/HttpClient.SetTimeout/param/1",
         "name": "duration"
       }
     ],
@@ -72,7 +84,7 @@
       "@vara_net/globaltype/HttpClient.SetTimeout/return/0"
     ]
   },
-  "@vara_net/globaltype/HttpClient.SetTimeout/param/0": {
+  "@vara_net/globaltype/HttpClient.SetTimeout/param/1": {
     "documentation": "The duration the"
   },
   "@vara_net/globaltype/HttpClient.SetTimeout/return/0": {
@@ -99,10 +111,14 @@
     "params": [
       {
         "documentation": "@vara_net/globaltype/HttpRequest.AddQuery/param/0",
-        "name": "key"
+        "name": "self"
       },
       {
         "documentation": "@vara_net/globaltype/HttpRequest.AddQuery/param/1",
+        "name": "key"
+      },
+      {
+        "documentation": "@vara_net/globaltype/HttpRequest.AddQuery/param/2",
         "name": "value"
       }
     ],
@@ -110,10 +126,10 @@
       "@vara_net/globaltype/HttpRequest.AddQuery/return/0"
     ]
   },
-  "@vara_net/globaltype/HttpRequest.AddQuery/param/0": {
+  "@vara_net/globaltype/HttpRequest.AddQuery/param/1": {
     "documentation": "The key value of the query."
   },
-  "@vara_net/globaltype/HttpRequest.AddQuery/param/1": {
+  "@vara_net/globaltype/HttpRequest.AddQuery/param/2": {
     "documentation": "The value of the query."
   },
   "@vara_net/globaltype/HttpRequest.AddQuery/return/0": {
