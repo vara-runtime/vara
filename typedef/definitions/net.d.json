@@ -1,0 +1,169 @@
+{
+  "@vara_net/globaltype/HttpClient": {
+    "code_sample": "",
+    "documentation": "A object that sends http requests.",
+    "keys": {
+      "AddHeader": "@vara_net/globaltype/HttpClient.AddHeader",
+      "Headers": "@vara_net/globaltype/HttpClient.Headers",
+      "SendAsync": "@vara_net/globaltype/HttpClient.SendAsync",
+      "SetTimeout": "@vara_net/globaltype/HttpClient.SetTimeout",
+      "Timeout": "@vara_net/globaltype/HttpClient.Timeout"
+    }
+  },
+  "@vara_net/globaltype/HttpClient.AddHeader": {
+    "code_sample": "",
+    "documentation": "Adds a header to the http client.",
+    "params": [
+      {
+        "documentation": "@vara_net/globaltype/HttpClient.AddHeader/param/0",
+        "name": "key"
+      },
+      {
+        "documentation": "@vara_net/globaltype/HttpClient.AddHeader/param/1",
+        "name": "value"
+      }
+    ],
+    "returns": [
+      "@vara_net/globaltype/HttpClient.AddHeader/return/0"
+    ]
+  },
+  "@vara_net/globaltype/HttpClient.AddHeader/param/0": {
+    "documentation": "The key value of the header."
+  },
+  "@vara_net/globaltype/HttpClient.AddHeader/param/1": {
+    "documentation": "The value of the header."
+  },
+  "@vara_net/globaltype/HttpClient.AddHeader/return/0": {
+    "documentation": "itself"
+  },
+  "@vara_net/globaltype/HttpClient.Headers": {
+    "code_sample": "",
+    "documentation": "The header information provided to http requests."
+  },
+  "@vara_net/globaltype/HttpClient.SendAsync": {
+    "code_sample": "",
+    "documentation": "Sends a http request to the given url.",
+    "params": [
+      {
+        "documentation": "@vara_net/globaltype/HttpClient.SendAsync/param/0",
+        "name": "url"
+      }
+    ],
+    "returns": [
+      "@vara_net/globaltype/HttpClient.SendAsync/return/0"
+    ]
+  },
+  "@vara_net/globaltype/HttpClient.SendAsync/param/0": {
+    "documentation": "The URL to send the request to."
+  },
+  "@vara_net/globaltype/HttpClient.SendAsync/return/0": {
+    "documentation": "HttpResponse"
+  },
+  "@vara_net/globaltype/HttpClient.SetTimeout": {
+    "code_sample": "",
+    "documentation": "Helper method for setting the timeout",
+    "params": [
+      {
+        "documentation": "@vara_net/globaltype/HttpClient.SetTimeout/param/0",
+        "name": "duration"
+      }
+    ],
+    "returns": [
+      "@vara_net/globaltype/HttpClient.SetTimeout/return/0"
+    ]
+  },
+  "@vara_net/globaltype/HttpClient.SetTimeout/param/0": {
+    "documentation": "The duration the"
+  },
+  "@vara_net/globaltype/HttpClient.SetTimeout/return/0": {
+    "documentation": "itself"
+  },
+  "@vara_net/globaltype/HttpClient.Timeout": {
+    "code_sample": "",
+    "documentation": "How long the http request lasts until it cancels.\nDefaults to 30 seconds."
+  },
+  "@vara_net/globaltype/HttpRequest": {
+    "code_sample": "",
+    "documentation": "A object that represents a http request.",
+    "keys": {
+      "AddQuery": "@vara_net/globaltype/HttpRequest.AddQuery",
+      "Body": "@vara_net/globaltype/HttpRequest.Body",
+      "Method": "@vara_net/globaltype/HttpRequest.Method",
+      "Query": "@vara_net/globaltype/HttpRequest.Query",
+      "Url": "@vara_net/globaltype/HttpRequest.Url"
+    }
+  },
+  "@vara_net/globaltype/HttpRequest.AddQuery": {
+    "code_sample": "",
+    "documentation": "Adds a query to the http request.",
+    "params": [
+      {
+        "documentation": "@vara_net/globaltype/HttpRequest.AddQuery/param/0",
+        "name": "key"
+      },
+      {
+        "documentation": "@vara_net/globaltype/HttpRequest.AddQuery/param/1",
+        "name": "value"
+      }
+    ],
+    "returns": [
+      "@vara_net/globaltype/HttpRequest.AddQuery/return/0"
+    ]
+  },
+  "@vara_net/globaltype/HttpRequest.AddQuery/param/0": {
+    "documentation": "The key value of the query."
+  },
+  "@vara_net/globaltype/HttpRequest.AddQuery/param/1": {
+    "documentation": "The value of the query."
+  },
+  "@vara_net/globaltype/HttpRequest.AddQuery/return/0": {
+    "documentation": "HttpResponse"
+  },
+  "@vara_net/globaltype/HttpRequest.Body": {
+    "code_sample": "",
+    "documentation": "The body of the http request."
+  },
+  "@vara_net/globaltype/HttpRequest.Method": {
+    "code_sample": "",
+    "documentation": "The HTTP method associated with the request."
+  },
+  "@vara_net/globaltype/HttpRequest.Query": {
+    "code_sample": "",
+    "documentation": "Query data for the request."
+  },
+  "@vara_net/globaltype/HttpRequest.Url": {
+    "code_sample": "",
+    "documentation": "The url that the request is being sent to."
+  },
+  "@vara_net/globaltype/HttpResponse": {
+    "code_sample": "",
+    "documentation": "The result of a http request.",
+    "keys": {
+      "Body": "@vara_net/globaltype/HttpResponse.Body",
+      "Headers": "@vara_net/globaltype/HttpResponse.Headers",
+      "Ok": "@vara_net/globaltype/HttpResponse.Ok",
+      "Status": "@vara_net/globaltype/HttpResponse.Status",
+      "Url": "@vara_net/globaltype/HttpResponse.Url"
+    }
+  },
+  "@vara_net/globaltype/HttpResponse.Body": {
+    "code_sample": "",
+    "documentation": "The contents of the http response."
+  },
+  "@vara_net/globaltype/HttpResponse.Headers": {
+    "code_sample": "",
+    "documentation": "Header data returned from the http request."
+  },
+  "@vara_net/globaltype/HttpResponse.Ok": {
+    "code_sample": "",
+    "documentation": "Whether the http request was sucessful or not."
+  },
+  "@vara_net/globaltype/HttpResponse.Status": {
+    "code_sample": "",
+    "documentation": "The status code returned."
+  },
+  "@vara_net/globaltype/HttpResponse.Url": {
+    "code_sample": "",
+    "documentation": "The effective URI of the http response.\nThis value differs from the original URI provided when making the request if at least one redirect was followed."
+  }
+}

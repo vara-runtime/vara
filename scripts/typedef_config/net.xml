@@ -1,0 +1,52 @@
+<config>
+    <alias>vara_net</alias>
+    <userdata name="HttpResponse">
+        The result of a http request.
+        <key name="Status">The status code returned.</key>
+        <key name="Body">The contents of the http response.</key>
+        <key name="Ok">Whether the http request was sucessful or not.</key>
+        <key name="Headers">Header data returned from the http request.</key>
+        <key name="Url">The effective URI of the http response.
+This value differs from the original URI provided when making the request if at least one redirect was followed.
+        </key>
+    </userdata>
+
+    <userdata name="HttpRequest"> A object that represents a http request.
+        <key name="Method">The HTTP method associated with the request.</key>
+        <key name="Query">Query data for the request.</key>
+        <key name="Body">The body of the http request.</key>
+        <key name="Url">The url that the request is being sent to.</key>
+
+
+        <key name="AddQuery">Adds a query to the http request.
+            <param name="key">The key value of the query.</param>
+            <param name="value">The value of the query.</param>
+            <returns>HttpResponse</returns>
+        </key>
+    </userdata>
+
+    <userdata name="HttpClient">A object that sends http requests.
+        <key name="Timeout">How long the http request lasts until it cancels.
+Defaults to 30 seconds.
+        </key>
+
+        <key name="Headers">The header information provided to http requests.</key>
+            <key name="SendAsync">Sends a http request to the given url.
+            <param name="url">The URL to send the request to.</param>
+            <returns>HttpResponse</returns>
+        </key>
+
+        <key name="AddHeader">Adds a header to the http client.
+            <param name="key">The key value of the header.</param>
+            <param name="value">The value of the header.</param>
+            <returns>itself</returns>
+        </key>
+
+        <key name="SetTimeout">Helper method for setting the timeout
+            <param name="duration">The duration the</param>
+            <returns>itself</returns>
+        </key>
+
+    </userdata>
+
+</config>

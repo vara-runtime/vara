@@ -156,9 +156,11 @@ local function into_docfile(file: File)
 
     local result = {}
 
-    for _,entry in source.config.global do
-        local name = `@{alias}/global/{entry["@name"]}`
-        parse_entry(name, entry, result)
+    if source.config.global then
+        for _,entry in source.config.global do
+            local name = `@{alias}/global/{entry["@name"]}`
+            parse_entry(name, entry, result)
+        end
     end
 
     if source.config.userdata then
