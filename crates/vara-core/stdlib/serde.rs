@@ -209,7 +209,7 @@ fn decode_xml(context: &mlua::Lua,value: mlua::Buffer) -> mlua::Result<mlua::Val
 
 // compression
 
-fn deflate_compress(context: &mlua::Lua, data: mlua::Buffer) -> mlua::Result<mlua::Buffer>{
+fn flate_compress(context: &mlua::Lua, data: mlua::Buffer) -> mlua::Result<mlua::Buffer>{
 
     let bytes = &data.to_vec();
     let mut encoder = flate2::write::DeflateEncoder::new(Vec::new(),flate2::Compression::default());
@@ -220,10 +220,51 @@ fn deflate_compress(context: &mlua::Lua, data: mlua::Buffer) -> mlua::Result<mlu
     context.create_buffer(result_data)
 }
 
-
-fn deflate_decompress(context: &mlua::Lua, data: mlua::Buffer) -> mlua::Result<mlua::Buffer> {
+fn flate_decompress(context: &mlua::Lua, data: mlua::Buffer) -> mlua::Result<mlua::Buffer> {
     let bytes = &data.to_vec();
     let mut decoder = flate2::write::DeflateDecoder::new(Vec::new());
+    decoder.write_all(bytes).into_lua_err()?;
+
+    let result_data = decoder.finish().into_lua_err()?;
+
+    context.create_buffer(result_data)
+}
+
+fn gzip_compress(context: &mlua::Lua, data: mlua::Buffer) -> mlua::Result<mlua::Buffer>{
+
+    let bytes = &data.to_vec();
+    let mut encoder = flate2::write::GzEncoder::new(Vec::new(),flate2::Compression::default());
+    encoder.write_all(bytes).into_lua_err()?;
+
+    let result_data = encoder.finish().into_lua_err()?;
+
+    context.create_buffer(result_data)
+}
+
+fn gzip_decompress(context: &mlua::Lua, data: mlua::Buffer) -> mlua::Result<mlua::Buffer> {
+    let bytes = &data.to_vec();
+    let mut decoder = flate2::write::GzDecoder::new(Vec::new());
+    decoder.write_all(bytes).into_lua_err()?;
+
+    let result_data = decoder.finish().into_lua_err()?;
+
+    context.create_buffer(result_data)
+}
+
+fn zlib_compress(context: &mlua::Lua, data: mlua::Buffer) -> mlua::Result<mlua::Buffer>{
+
+    let bytes = &data.to_vec();
+    let mut encoder = flate2::write::ZlibEncoder::new(Vec::new(),flate2::Compression::default());
+    encoder.write_all(bytes).into_lua_err()?;
+
+    let result_data = encoder.finish().into_lua_err()?;
+
+    context.create_buffer(result_data)
+}
+
+fn zlib_decompress(context: &mlua::Lua, data: mlua::Buffer) -> mlua::Result<mlua::Buffer> {
+    let bytes = &data.to_vec();
+    let mut decoder = flate2::write::ZlibDecoder::new(Vec::new());
     decoder.write_all(bytes).into_lua_err()?;
 
     let result_data = decoder.finish().into_lua_err()?;
@@ -258,11 +299,20 @@ pub fn get_module(context: &mlua::Lua) -> mlua::Result<mlua::Table> {
         .add_function("Decode", decode_xml)?
         .build_readonly()?;
 
-    let deflate_table = TableBuilder::new(context.clone())?
-        .add_function("Compress", deflate_compress)?
-        .add_function("Decompress", deflate_decompress)?
+    let flate_table = TableBuilder::new(context.clone())?
+        .add_function("Compress", flate_compress)?
+        .add_function("Decompress", flate_decompress)?
         .build_readonly()?;
 
+    let gzip_table = TableBuilder::new(context.clone())?
+        .add_function("Compress", gzip_compress)?
+        .add_function("Decompress", gzip_decompress)?
+        .build_readonly()?;
+
+    let zlib_table = TableBuilder::new(context.clone())?
+        .add_function("Compress", zlib_compress)?
+        .add_function("Decompress", zlib_decompress)?
+        .build_readonly()?;
 
     TableBuilder::new(context.clone())?
         .add_value("Json", json_table)?
@@ -270,6 +320,8 @@ pub fn get_module(context: &mlua::Lua) -> mlua::Result<mlua::Table> {
         .add_value("Yaml", yaml_table)?
         .add_value("Csv", csv_table)?
         .add_value("Xml", xml_table)?
-        .add_value("Deflate", deflate_table)?
+        .add_value("Flate", flate_table)?
+        .add_value("Gzip", gzip_table)?
+        .add_value("Zlib", zlib_table)?
         .build_readonly()
 }

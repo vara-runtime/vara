@@ -174,10 +174,10 @@ module.Xml = {
 }
 
 --[=[
-	@class serdeDeflate
-	serde namespace for compression and decompression using the DEFLATE algorithm.
+	@class serdeFlate
+	serde namespace for compression and decompression using the FLATE algorithms.
 ]=]
-module.Deflate = {
+module.Flate = {
 	--[=[
 		@within serde
 		@method Compress
@@ -197,7 +197,70 @@ module.Deflate = {
 		@tag must_use
 		@return The decompressed data.
 		
-		Decompresses data that was compressed using DEFLATE.
+		Decompresses data that was compressed using INFLATE.
+	]=]
+	Decompress = function(data: buffer): buffer
+		return nil :: unknown
+	end
+}
+
+--[=[
+	@class serdeGzip
+	serde namespace for compression and decompression using the gzip algorithm.
+]=]
+module.Gzip = {
+	--[=[
+		@within serde
+		@method Compress
+		@param data The data being compressed.
+		@tag must_use
+		@return The decompressed data.
+		
+		Compresses the data using gzip.
+	]=]
+	Compress = function(data: buffer): buffer
+		return nil :: unknown
+	end,
+	--[=[
+		@within serde
+		@method Decode
+		@param data The data being decompressed.
+		@tag must_use
+		@return The decompressed data.
+		
+		Decompresses data that was compressed using gzip.
+	]=]
+	Decompress = function(data: buffer): buffer
+		return nil :: unknown
+	end
+}
+
+
+--[=[
+	@class serdeZlib
+	serde namespace for compression and decompression using the zlib algorithm.
+]=]
+module.Zlib = {
+	--[=[
+		@within serde
+		@method Compress
+		@param data The data being compressed.
+		@tag must_use
+		@return The decompressed data.
+		
+		Compresses the data using zlib.
+	]=]
+	Compress = function(data: buffer): buffer
+		return nil :: unknown
+	end,
+	--[=[
+		@within serde
+		@method Decode
+		@param data The data being decompressed.
+		@tag must_use
+		@return The decompressed data.
+		
+		Decompresses data that was compressed using zlib.
 	]=]
 	Decompress = function(data: buffer): buffer
 		return nil :: unknown

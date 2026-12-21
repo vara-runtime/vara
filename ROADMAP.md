@@ -13,9 +13,10 @@
         - [x] CSV
         - [x] XML
         - [ ] compression
-            - [ ] zlib
-            - [ ] gzip
-            - [ ] zstd
+            - [ ] flate
+            - [x] zlib
+            - [x] gzip
+            - [] zstd
     - [ ] cryptography
         - [ ] OAuth
         - [ ] sha256
