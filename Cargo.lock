@@ -3540,6 +3540,7 @@ version = "0.4.0"
 dependencies = [
  "csv",
  "fast-glob",
+ "flate2",
  "mlua",
  "mlua-luau-scheduler",
  "quick-xml",

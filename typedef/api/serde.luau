@@ -173,4 +173,35 @@ module.Xml = {
 	end
 }
 
+--[=[
+	@class serdeDeflate
+	serde namespace for compression and decompression using the DEFLATE algorithm.
+]=]
+module.Deflate = {
+	--[=[
+		@within serde
+		@method Compress
+		@param data The data being compressed.
+		@tag must_use
+		@return The decompressed data.
+		
+		Compresses the data using DEFLATE.
+	]=]
+	Compress = function(data: buffer): buffer
+		return nil :: unknown
+	end,
+	--[=[
+		@within serde
+		@method Decode
+		@param data The data being decompressed.
+		@tag must_use
+		@return The decompressed data.
+		
+		Decompresses data that was compressed using DEFLATE.
+	]=]
+	Decompress = function(data: buffer): buffer
+		return nil :: unknown
+	end
+}
+
 return module

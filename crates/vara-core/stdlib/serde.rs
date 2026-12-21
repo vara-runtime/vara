@@ -205,6 +205,18 @@ fn decode_xml(context: &mlua::Lua,value: mlua::Buffer) -> mlua::Result<mlua::Val
     Ok(mlua::Value::Table(root))
 }
 
+// compression
+
+fn deflate_compress(context: &mlua::Lua, data: mlua::Buffer) -> mlua::Result<mlua::Buffer> {
+
+    unimplemented!()
+}
+
+
+fn deflate_decompress(context: &mlua::Lua, data: mlua::Buffer) -> mlua::Result<mlua::Buffer> {
+
+    unimplemented!()
+}
 
 pub fn get_module(context: &mlua::Lua) -> mlua::Result<mlua::Table> {
 
@@ -233,6 +245,11 @@ pub fn get_module(context: &mlua::Lua) -> mlua::Result<mlua::Table> {
         .add_function("Decode", decode_xml)?
         .build_readonly()?;
 
+    let deflate_table = TableBuilder::new(context.clone())?
+        .add_function("Compress", deflate_compress)?
+        .add_function("Decompress", deflate_decompress)?
+        .build_readonly()?;
+
 
     TableBuilder::new(context.clone())?
         .add_value("Json", json_table)?
@@ -240,5 +257,6 @@ pub fn get_module(context: &mlua::Lua) -> mlua::Result<mlua::Table> {
         .add_value("Yaml", yaml_table)?
         .add_value("Csv", csv_table)?
         .add_value("Xml", xml_table)?
+        .add_value("Deflate", deflate_table)?
         .build_readonly()
 }
