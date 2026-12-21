@@ -275,12 +275,13 @@ module.Zstd = {
 		@within serde
 		@method Compress
 		@param data The data being compressed.
+		@param level The level of compression from 1 - 22, default = 3.
 		@tag must_use
 		@return The decompressed data.
 		
 		Compresses the data using zstd.
 	]=]
-	Compress = function(data: buffer): buffer
+	Compress = function(data: buffer,level: number?): buffer
 		return nil :: unknown
 	end,
 	--[=[

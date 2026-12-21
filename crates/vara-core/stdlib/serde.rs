@@ -272,12 +272,21 @@ fn zlib_decompress(context: &mlua::Lua, data: mlua::Buffer) -> mlua::Result<mlua
     context.create_buffer(result_data)
 }
 
-fn zstd_compress(context: &mlua::Lua, data: mlua::Buffer) -> mlua::Result<mlua::Buffer>{
-    unimplemented!()
+fn zstd_compress(context: &mlua::Lua, (data,level): (mlua::Buffer,Option<i32>)) -> mlua::Result<mlua::Buffer>{
+    let level = level.unwrap_or(zstd::DEFAULT_COMPRESSION_LEVEL);
+    let mut cursor = data.cursor();
+
+    let compressed: Vec<u8> = zstd::encode_all(&mut cursor,level).into_lua_err()?;
+
+    context.create_buffer(compressed)
 }
 
 fn zstd_decompress(context: &mlua::Lua, data: mlua::Buffer) -> mlua::Result<mlua::Buffer>{
-    unimplemented!()
+    let mut cursor = data.cursor();
+
+    let compressed: Vec<u8> = zstd::decode_all(&mut cursor).into_lua_err()?;
+
+    context.create_buffer(compressed)
 }
 
 pub fn get_module(context: &mlua::Lua) -> mlua::Result<mlua::Table> {

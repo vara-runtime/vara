@@ -12,11 +12,11 @@
     - [ ] serde rework
         - [x] CSV
         - [x] XML
-        - [ ] compression
-            - [ ] flate
+        - [x] compression
+            - [x] flate
             - [x] zlib
             - [x] gzip
-            - [] zstd
+            - [x] zstd
     - [ ] cryptography
         - [ ] OAuth
         - [ ] sha256
