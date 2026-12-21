@@ -1,7 +1,15 @@
 --!strict
 local fs = require("@vara/fs")
+local host = require("@vara/host")
 local path = require("@vara/path")
 local serde = require("@vara/serde")
+
+
+local app = host.ApplicationBuilder()
+    :EnableConsoleLog()
+    :Build()
+
+local logger = app:Logger()
 
 type config = {
     global: {entry},
@@ -169,5 +177,11 @@ local function into_docfile(file: File)
     output:Write(serde.Json.Encode(result,true))
 end
 
-into_docfile(fs.File("scripts/typedef_config/types.xml"))
-print("finished")
+for file in fs.Directory("scripts/typedef_config"):Walk() do
+    if typeof(file) ~= "File" then continue end
+    into_docfile(file)
+
+    logger:Info(`\x1b[32m{file.Path}\x1b[0m`)
+end
+
+logger:Info("\x1b[32mfinished\x1b[0m")
