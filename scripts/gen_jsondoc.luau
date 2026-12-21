@@ -6,6 +6,7 @@ local serde = require("@vara/serde")
 type config = {
     global: {entry},
     userdata: {entry},
+    alias: string
 }
 
 type entry_param = {["@name"]: string,["#text"]: string}
@@ -143,21 +144,23 @@ local function into_docfile(file: File)
     local stem = path.Basename(path.WithExt(file.Path, ""))
     local output = fs.File(`typedef/definitions/{stem}.d.json`)
 
+    local alias = source.config.alias
+
     local result = {}
 
     for _,entry in source.config.global do
-        local name = `@vara/global/{entry["@name"]}`
+        local name = `@{alias}/global/{entry["@name"]}`
         parse_entry(name, entry, result)
     end
 
     if source.config.userdata then
         if #source.config.userdata == 0 then 
             local entry = source.config.userdata :: entry
-            local name = `@vara/globaltype/{entry["@name"]}`
+            local name = `@{alias}/globaltype/{entry["@name"]}`
             parse_entry(name, entry, result)
         else
             for _,entry in source.config.userdata do
-                local name = `@vara/globaltype/{entry["@name"]}`
+                local name = `@{alias}/globaltype/{entry["@name"]}`
                 parse_entry(name, entry, result)
             end
         end

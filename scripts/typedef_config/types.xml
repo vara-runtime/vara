@@ -1,4 +1,5 @@
 <config>
+    <alias>vara</alias>
     <global name = "_RUNTIME">
         _RUNTIME global to follow the [_RUNTIME](https://gist.github.com/Bottersnike/001470cbbb0cd63d9790a542ed5be1bf) spec. 
         <key name="version"> Version information 
