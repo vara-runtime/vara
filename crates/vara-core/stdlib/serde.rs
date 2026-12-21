@@ -272,6 +272,14 @@ fn zlib_decompress(context: &mlua::Lua, data: mlua::Buffer) -> mlua::Result<mlua
     context.create_buffer(result_data)
 }
 
+fn zstd_compress(context: &mlua::Lua, data: mlua::Buffer) -> mlua::Result<mlua::Buffer>{
+    unimplemented!()
+}
+
+fn zstd_decompress(context: &mlua::Lua, data: mlua::Buffer) -> mlua::Result<mlua::Buffer>{
+    unimplemented!()
+}
+
 pub fn get_module(context: &mlua::Lua) -> mlua::Result<mlua::Table> {
 
     let json_table = TableBuilder::new(context.clone())?
@@ -314,6 +322,12 @@ pub fn get_module(context: &mlua::Lua) -> mlua::Result<mlua::Table> {
         .add_function("Decompress", zlib_decompress)?
         .build_readonly()?;
 
+    let zstd_table = TableBuilder::new(context.clone())?
+        .add_function("Compress", zstd_compress)?
+        .add_function("Decompress", zstd_decompress)?
+        .build_readonly()?;
+
+
     TableBuilder::new(context.clone())?
         .add_value("Json", json_table)?
         .add_value("Toml", toml_table)?
@@ -323,5 +337,6 @@ pub fn get_module(context: &mlua::Lua) -> mlua::Result<mlua::Table> {
         .add_value("Flate", flate_table)?
         .add_value("Gzip", gzip_table)?
         .add_value("Zlib", zlib_table)?
+        .add_value("Zstd", zstd_table)?
         .build_readonly()
 }

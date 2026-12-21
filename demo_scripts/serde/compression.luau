@@ -9,8 +9,7 @@ Maecenas volutpat euismod tortor nec aliquam. Sed gravida libero imperdiet phare
 
 Curabitur eget dictum est. Duis tempus, tellus at molestie vestibulum, mauris leo consequat elit, vitae pellentesque nunc lorem ac libero. Ut id purus eget quam lobortis commodo in vitae augue. Nullam nec lacinia sapien. Aenean augue metus, scelerisque eget suscipit eu, egestas sit amet nibh. Vivamus magna elit, tempus sit amet ullamcorper vel, auctor ut sem. Nam tellus sem, tincidunt at est et, vulputate lacinia magna. Nam id commodo elit. Ut molestie, urna non accumsan euismod, magna ligula sagittis neque, ac vehicula nisl ligula sed libero. Integer sit amet elit mauris. Praesent tristique vulputate mauris, vitae mollis lectus dictum nec. In cursus posuere nisi at viverra. Vivamus sed semper ante, quis fringilla turpis. Maecenas sodales at urna.]])
 
-local compressed = serde.Flate.Compress(sample)
-local decompressed = serde.Flate.Decompress(compressed)
+local compressed = serde.Zstd.Compress(sample)
 
 local raw_size = buffer.len(sample)
 local compressed_size = buffer.len(compressed)

@@ -235,7 +235,6 @@ module.Gzip = {
 	end
 }
 
-
 --[=[
 	@class serdeZlib
 	serde namespace for compression and decompression using the zlib algorithm.
@@ -261,6 +260,37 @@ module.Zlib = {
 		@return The decompressed data.
 		
 		Decompresses data that was compressed using zlib.
+	]=]
+	Decompress = function(data: buffer): buffer
+		return nil :: unknown
+	end
+}
+
+--[=[
+	@class serdeZstd
+	serde namespace for compression and decompression using the zstd algorithm.
+]=]
+module.Zstd = {
+	--[=[
+		@within serde
+		@method Compress
+		@param data The data being compressed.
+		@tag must_use
+		@return The decompressed data.
+		
+		Compresses the data using zstd.
+	]=]
+	Compress = function(data: buffer): buffer
+		return nil :: unknown
+	end,
+	--[=[
+		@within serde
+		@method Decode
+		@param data The data being decompressed.
+		@tag must_use
+		@return The decompressed data.
+		
+		Decompresses data that was compressed using zstd.
 	]=]
 	Decompress = function(data: buffer): buffer
 		return nil :: unknown
