@@ -434,4 +434,26 @@ the ansi code will be normalised to 0 -&gt; 255.
 
     </userdata>
 
+    <userdata name="Clipboard">An object that accesses the system's clipboard.
+        <key name ="GetText">Gets text data from the user's clipboard.
+            <param name = "self"/>
+            <returns>Text data from the user's clipboard.</returns>
+        </key>
+
+        <key name ="SetText">Places text onto the clipboard
+            <param name = "self"/>
+            <param name="text">The text being added to the clipboard.</param>
+        </key>
+
+        <key name ="GetImage">Gets image data from the clipboard.
+            <param name = "self"/>
+            <returns>Image data from the user's clipboard.</returns>
+        </key>
+
+        <key name ="SetImage">Places an image onto the clipboard
+            <param name = "self"/>
+            <param name="Image">The image being added to the clipboard.</param>
+        </key>
+
+    </userdata>
 </config>

@@ -580,6 +580,82 @@
   "@vara/globaltype/Audio.Trim/return/0": {
     "documentation": "Itself."
   },
+  "@vara/globaltype/Clipboard": {
+    "code_sample": "",
+    "documentation": "An object that accesses the system's clipboard.",
+    "keys": {
+      "GetImage": "@vara/globaltype/Clipboard.GetImage",
+      "GetText": "@vara/globaltype/Clipboard.GetText",
+      "SetImage": "@vara/globaltype/Clipboard.SetImage",
+      "SetText": "@vara/globaltype/Clipboard.SetText"
+    }
+  },
+  "@vara/globaltype/Clipboard.GetImage": {
+    "code_sample": "",
+    "documentation": "Gets image data from the clipboard.",
+    "params": [
+      {
+        "documentation": "@vara/globaltype/Clipboard.GetImage/param/0",
+        "name": "self"
+      }
+    ],
+    "returns": [
+      "@vara/globaltype/Clipboard.GetImage/return/0"
+    ]
+  },
+  "@vara/globaltype/Clipboard.GetImage/return/0": {
+    "documentation": "Image data from the user's clipboard."
+  },
+  "@vara/globaltype/Clipboard.GetText": {
+    "code_sample": "",
+    "documentation": "Gets text data from the user's clipboard.",
+    "params": [
+      {
+        "documentation": "@vara/globaltype/Clipboard.GetText/param/0",
+        "name": "self"
+      }
+    ],
+    "returns": [
+      "@vara/globaltype/Clipboard.GetText/return/0"
+    ]
+  },
+  "@vara/globaltype/Clipboard.GetText/return/0": {
+    "documentation": "Text data from the user's clipboard."
+  },
+  "@vara/globaltype/Clipboard.SetImage": {
+    "code_sample": "",
+    "documentation": "Places an image onto the clipboard",
+    "params": [
+      {
+        "documentation": "@vara/globaltype/Clipboard.SetImage/param/0",
+        "name": "self"
+      },
+      {
+        "documentation": "@vara/globaltype/Clipboard.SetImage/param/1",
+        "name": "Image"
+      }
+    ]
+  },
+  "@vara/globaltype/Clipboard.SetImage/param/1": {
+    "documentation": "The image being added to the clipboard."
+  },
+  "@vara/globaltype/Clipboard.SetText": {
+    "code_sample": "",
+    "documentation": "Places text onto the clipboard",
+    "params": [
+      {
+        "documentation": "@vara/globaltype/Clipboard.SetText/param/0",
+        "name": "self"
+      },
+      {
+        "documentation": "@vara/globaltype/Clipboard.SetText/param/1",
+        "name": "text"
+      }
+    ]
+  },
+  "@vara/globaltype/Clipboard.SetText/param/1": {
+    "documentation": "The text being added to the clipboard."
+  },
   "@vara/globaltype/Colour4": {
     "code_sample": "",
     "documentation": "An Object representing a linear rgba colour.\n        Colour4 supports HDR, allowing colours channels to be greater than 1.",
