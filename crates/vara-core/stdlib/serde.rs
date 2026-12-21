@@ -1,3 +1,5 @@
+use std::io::Write;
+
 use mlua::ExternalError;
 use mlua::ExternalResult;
 use mlua::LuaSerdeExt;
@@ -207,15 +209,26 @@ fn decode_xml(context: &mlua::Lua,value: mlua::Buffer) -> mlua::Result<mlua::Val
 
 // compression
 
-fn deflate_compress(context: &mlua::Lua, data: mlua::Buffer) -> mlua::Result<mlua::Buffer> {
+fn deflate_compress(context: &mlua::Lua, data: mlua::Buffer) -> mlua::Result<mlua::Buffer>{
 
-    unimplemented!()
+    let bytes = &data.to_vec();
+    let mut encoder = flate2::write::DeflateEncoder::new(Vec::new(),flate2::Compression::default());
+    encoder.write_all(bytes).into_lua_err()?;
+
+    let result_data = encoder.finish().into_lua_err()?;
+
+    context.create_buffer(result_data)
 }
 
 
 fn deflate_decompress(context: &mlua::Lua, data: mlua::Buffer) -> mlua::Result<mlua::Buffer> {
+    let bytes = &data.to_vec();
+    let mut decoder = flate2::write::DeflateDecoder::new(Vec::new());
+    decoder.write_all(bytes).into_lua_err()?;
 
-    unimplemented!()
+    let result_data = decoder.finish().into_lua_err()?;
+
+    context.create_buffer(result_data)
 }
 
 pub fn get_module(context: &mlua::Lua) -> mlua::Result<mlua::Table> {
