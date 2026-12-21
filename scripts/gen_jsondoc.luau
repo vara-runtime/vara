@@ -27,6 +27,7 @@ type entry = {
     param: {entry_param}?,
     returns: {entry_returns}?,
     key: {entry}?,
+    learn_more_link: string?
 }
 
 type json_entry = {
@@ -34,7 +35,8 @@ type json_entry = {
     code_sample: string?,
     keys: {[string]: string}?,
     params: {{name: string, documentation: string}}?,
-    returns: {string}?
+    returns: {string}?,
+    learn_more_link: string?
 }
 local function trim(str: string): string
     return str:match("^%s*(.-)%s*$") :: string
@@ -112,6 +114,7 @@ local function parse_entry(name: string, entry: entry, result: {[string]: json_e
     data.code_sample = if entry.code_sample ~= nil then trim(entry.code_sample) else ""
 
     data.documentation = trim(entry["#text"])
+    data.learn_more_link = entry.learn_more_link
 
     if entry.key ~= nil then
         local keys = {}

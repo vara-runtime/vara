@@ -1,0 +1,71 @@
+<config>
+    <alias>vara_host</alias>
+    <userdata name="ApplicationBuilder">A object for building application objects.
+        <key name="SetName"> Sets the name for the application.
+            <param name="self"/>
+            <param name="name"> The name of the application.</param>
+            <returns>Itself.</returns>
+        </key>
+
+        <key name="SetVersion">Sets the version for the application.
+            <param name="self"/>
+            <param name="version"> The version of the application.</param>
+            <returns>Itself.</returns>
+        </key>
+
+        <key name="EnableConsoleLog">Enable loggers to output to the console.
+            <param name="self"/>
+            <returns>Itself.</returns>
+        </key>
+
+        <key name="EnableFileLog">Enable loggers to output to a log.ndjson file using the [open telemetry](https://opentelemetry.io/docs/specs/otel/logs/data-model/) specification.
+            <param name="self"/>
+            <returns>Itself.</returns>
+            <learn_more_link>https://opentelemetry.io/docs/specs/otel/logs/data-model/</learn_more_link>
+        </key>
+
+        <key name="Build">Builds a new application object.
+            <param name="self"/>
+            <returns>A new application object.</returns>
+        </key>
+    </userdata>
+
+    <userdata name="Application">A object for managing applications.
+        <key name="Name">The name of the application.</key>
+        <key name="Version">The version of the application.</key>
+
+        <key name="Logger">Creates a new logger object.
+            <param name="self"/>
+            <returns>A new logger object.</returns>
+        </key>
+    </userdata>
+
+    <userdata name="Logger">Logs formatted information to the console and/or a file.
+        <key name="Debug">Logs a message with log level = Debug
+            <param name="self"/>
+            <param name="message">The message being logged.</param>
+        </key>
+        
+        <key name="Info">Logs a message with log level = Info
+            <param name="self"/>
+            <param name="message">The message being logged.</param>
+        </key>
+        
+        <key name="Warning">Logs a message with log level = Warning
+            <param name="self"/>
+            <param name="message">The message being logged.</param>
+        </key>
+        
+        <key name="Error">Logs a message with log level = Error
+            <param name="self"/>
+            <param name="message">The message being logged.</param>
+        </key>
+        
+        <key name="Critical">Logs a message with log level = Critical
+            <param name="self"/>
+            <param name="message">The message being logged.</param>
+        </key>
+        
+    </userdata>
+
+</config>

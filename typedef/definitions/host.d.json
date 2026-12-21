@@ -1,0 +1,237 @@
+{
+  "@vara_host/globaltype/Application": {
+    "code_sample": "",
+    "documentation": "A object for managing applications.",
+    "keys": {
+      "Logger": "@vara_host/globaltype/Application.Logger",
+      "Name": "@vara_host/globaltype/Application.Name",
+      "Version": "@vara_host/globaltype/Application.Version"
+    }
+  },
+  "@vara_host/globaltype/Application.Logger": {
+    "code_sample": "",
+    "documentation": "Creates a new logger object.",
+    "params": [
+      {
+        "documentation": "@vara_host/globaltype/Application.Logger/param/0",
+        "name": "self"
+      }
+    ],
+    "returns": [
+      "@vara_host/globaltype/Application.Logger/return/0"
+    ]
+  },
+  "@vara_host/globaltype/Application.Logger/return/0": {
+    "documentation": "A new logger object."
+  },
+  "@vara_host/globaltype/Application.Name": {
+    "code_sample": "",
+    "documentation": "The name of the application."
+  },
+  "@vara_host/globaltype/Application.Version": {
+    "code_sample": "",
+    "documentation": "The version of the application."
+  },
+  "@vara_host/globaltype/ApplicationBuilder": {
+    "code_sample": "",
+    "documentation": "A object for building application objects.",
+    "keys": {
+      "Build": "@vara_host/globaltype/ApplicationBuilder.Build",
+      "EnableConsoleLog": "@vara_host/globaltype/ApplicationBuilder.EnableConsoleLog",
+      "EnableFileLog": "@vara_host/globaltype/ApplicationBuilder.EnableFileLog",
+      "SetName": "@vara_host/globaltype/ApplicationBuilder.SetName",
+      "SetVersion": "@vara_host/globaltype/ApplicationBuilder.SetVersion"
+    }
+  },
+  "@vara_host/globaltype/ApplicationBuilder.Build": {
+    "code_sample": "",
+    "documentation": "Builds a new application object.",
+    "params": [
+      {
+        "documentation": "@vara_host/globaltype/ApplicationBuilder.Build/param/0",
+        "name": "self"
+      }
+    ],
+    "returns": [
+      "@vara_host/globaltype/ApplicationBuilder.Build/return/0"
+    ]
+  },
+  "@vara_host/globaltype/ApplicationBuilder.Build/return/0": {
+    "documentation": "A new application object."
+  },
+  "@vara_host/globaltype/ApplicationBuilder.EnableConsoleLog": {
+    "code_sample": "",
+    "documentation": "Enable loggers to output to the console.",
+    "params": [
+      {
+        "documentation": "@vara_host/globaltype/ApplicationBuilder.EnableConsoleLog/param/0",
+        "name": "self"
+      }
+    ],
+    "returns": [
+      "@vara_host/globaltype/ApplicationBuilder.EnableConsoleLog/return/0"
+    ]
+  },
+  "@vara_host/globaltype/ApplicationBuilder.EnableConsoleLog/return/0": {
+    "documentation": "Itself."
+  },
+  "@vara_host/globaltype/ApplicationBuilder.EnableFileLog": {
+    "code_sample": "",
+    "documentation": "Enable loggers to output to a log.ndjson file using the [open telemetry](https://opentelemetry.io/docs/specs/otel/logs/data-model/) specification.",
+    "learn_more_link": "https://opentelemetry.io/docs/specs/otel/logs/data-model/",
+    "params": [
+      {
+        "documentation": "@vara_host/globaltype/ApplicationBuilder.EnableFileLog/param/0",
+        "name": "self"
+      }
+    ],
+    "returns": [
+      "@vara_host/globaltype/ApplicationBuilder.EnableFileLog/return/0"
+    ]
+  },
+  "@vara_host/globaltype/ApplicationBuilder.EnableFileLog/return/0": {
+    "documentation": "Itself."
+  },
+  "@vara_host/globaltype/ApplicationBuilder.SetName": {
+    "code_sample": "",
+    "documentation": "Sets the name for the application.",
+    "params": [
+      {
+        "documentation": "@vara_host/globaltype/ApplicationBuilder.SetName/param/0",
+        "name": "self"
+      },
+      {
+        "documentation": "@vara_host/globaltype/ApplicationBuilder.SetName/param/1",
+        "name": "name"
+      }
+    ],
+    "returns": [
+      "@vara_host/globaltype/ApplicationBuilder.SetName/return/0"
+    ]
+  },
+  "@vara_host/globaltype/ApplicationBuilder.SetName/param/1": {
+    "documentation": " The name of the application."
+  },
+  "@vara_host/globaltype/ApplicationBuilder.SetName/return/0": {
+    "documentation": "Itself."
+  },
+  "@vara_host/globaltype/ApplicationBuilder.SetVersion": {
+    "code_sample": "",
+    "documentation": "Sets the version for the application.",
+    "params": [
+      {
+        "documentation": "@vara_host/globaltype/ApplicationBuilder.SetVersion/param/0",
+        "name": "self"
+      },
+      {
+        "documentation": "@vara_host/globaltype/ApplicationBuilder.SetVersion/param/1",
+        "name": "version"
+      }
+    ],
+    "returns": [
+      "@vara_host/globaltype/ApplicationBuilder.SetVersion/return/0"
+    ]
+  },
+  "@vara_host/globaltype/ApplicationBuilder.SetVersion/param/1": {
+    "documentation": " The version of the application."
+  },
+  "@vara_host/globaltype/ApplicationBuilder.SetVersion/return/0": {
+    "documentation": "Itself."
+  },
+  "@vara_host/globaltype/Logger": {
+    "code_sample": "",
+    "documentation": "Logs formatted information to the console and/or a file.",
+    "keys": {
+      "Critical": "@vara_host/globaltype/Logger.Critical",
+      "Debug": "@vara_host/globaltype/Logger.Debug",
+      "Error": "@vara_host/globaltype/Logger.Error",
+      "Info": "@vara_host/globaltype/Logger.Info",
+      "Warning": "@vara_host/globaltype/Logger.Warning"
+    }
+  },
+  "@vara_host/globaltype/Logger.Critical": {
+    "code_sample": "",
+    "documentation": "Logs a message with log level = Critical",
+    "params": [
+      {
+        "documentation": "@vara_host/globaltype/Logger.Critical/param/0",
+        "name": "self"
+      },
+      {
+        "documentation": "@vara_host/globaltype/Logger.Critical/param/1",
+        "name": "message"
+      }
+    ]
+  },
+  "@vara_host/globaltype/Logger.Critical/param/1": {
+    "documentation": "The message being logged."
+  },
+  "@vara_host/globaltype/Logger.Debug": {
+    "code_sample": "",
+    "documentation": "Logs a message with log level = Debug",
+    "params": [
+      {
+        "documentation": "@vara_host/globaltype/Logger.Debug/param/0",
+        "name": "self"
+      },
+      {
+        "documentation": "@vara_host/globaltype/Logger.Debug/param/1",
+        "name": "message"
+      }
+    ]
+  },
+  "@vara_host/globaltype/Logger.Debug/param/1": {
+    "documentation": "The message being logged."
+  },
+  "@vara_host/globaltype/Logger.Error": {
+    "code_sample": "",
+    "documentation": "Logs a message with log level = Error",
+    "params": [
+      {
+        "documentation": "@vara_host/globaltype/Logger.Error/param/0",
+        "name": "self"
+      },
+      {
+        "documentation": "@vara_host/globaltype/Logger.Error/param/1",
+        "name": "message"
+      }
+    ]
+  },
+  "@vara_host/globaltype/Logger.Error/param/1": {
+    "documentation": "The message being logged."
+  },
+  "@vara_host/globaltype/Logger.Info": {
+    "code_sample": "",
+    "documentation": "Logs a message with log level = Info",
+    "params": [
+      {
+        "documentation": "@vara_host/globaltype/Logger.Info/param/0",
+        "name": "self"
+      },
+      {
+        "documentation": "@vara_host/globaltype/Logger.Info/param/1",
+        "name": "message"
+      }
+    ]
+  },
+  "@vara_host/globaltype/Logger.Info/param/1": {
+    "documentation": "The message being logged."
+  },
+  "@vara_host/globaltype/Logger.Warning": {
+    "code_sample": "",
+    "documentation": "Logs a message with log level = Warning",
+    "params": [
+      {
+        "documentation": "@vara_host/globaltype/Logger.Warning/param/0",
+        "name": "self"
+      },
+      {
+        "documentation": "@vara_host/globaltype/Logger.Warning/param/1",
+        "name": "message"
+      }
+    ]
+  },
+  "@vara_host/globaltype/Logger.Warning/param/1": {
+    "documentation": "The message being logged."
+  }
+}
