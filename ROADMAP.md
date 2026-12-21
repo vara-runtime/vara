@@ -19,9 +19,23 @@
             - [x] zstd
     - [ ] cryptography
         - [ ] OAuth
-        - [ ] sha256
-        - [ ] ML-KEM
-        - [ ] MLDSA
+        - [ ] hash
+            - [ ] sha256
+            - [ ] sha3
+            - [ ] blake3
+            - [ ] Keccak-256
+            - [ ] HMAC secrets
+        - [ ] random
+            - [ ] secure random bytes
+            - [ ] uuid
+        - [ ] passwords
+            - [ ] argon2id
+        - [ ] encryption
+            - [ ] AES-256-GCM
+            - [ ] ChaCha20-Poly1305
+        - [ ] post quantum
+            - [ ] ML-KEM
+            - [ ] ML-DSA
     - [ ] skia
 - [ ] configuration
     - [ ] build folder
