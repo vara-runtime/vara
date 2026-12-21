@@ -456,4 +456,16 @@ the ansi code will be normalised to 0 -&gt; 255.
         </key>
 
     </userdata>
+
+    <userdata name="ForeignLibrary">An object that dynamically accesses a foriegn library via the C ABI.
+        <key name="Defined">If any definitions have been defined for this library.</key>
+        <key name = "Define">Defines a function within the library.
+            <param name ="self"/>
+            <param name="name">The name of the function inside the library</param>
+            <param name="args" >The arguments of the function</param>
+            <param name="returns">The return value of the function inside the library</param>
+            <returns>Itself.</returns>
+        </key>
+    </userdata>
+
 </config>

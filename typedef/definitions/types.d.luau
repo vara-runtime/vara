@@ -218,13 +218,6 @@ type FfiType = FfiArg | "void"
 ]=]
 declare extern type ForeignLibrary with
     Defined: boolean
-    --[=[
-        @within ForeignLibrary
-        @method Define
-        @return Itself.
-
-        Defines a function within the library.
-    ]=]
     function Define(self,name: string,args: {FfiArg},returns: FfiType?) : ForeignLibrary
     function __index(self,name: string): unknown
 end
@@ -233,10 +226,6 @@ end
     @class _RUNTIME
 
     _RUNTIME global to follow the [_RUNTIME](https://gist.github.com/Bottersnike/001470cbbb0cd63d9790a542ed5be1bf) spec.
-
-    @prop name The name of the runtime, vara.
-    @prop version Version information
-    @prop url The github repository for vara.
 ]=]
 declare _RUNTIME: {
     read name: "vara",

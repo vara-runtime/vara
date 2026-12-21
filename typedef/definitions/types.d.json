@@ -1127,6 +1127,55 @@
     "code_sample": "",
     "documentation": "The ammount of years."
   },
+  "@vara/globaltype/ForeignLibrary": {
+    "code_sample": "",
+    "documentation": "An object that dynamically accesses a foriegn library via the C ABI.",
+    "keys": {
+      "Define": "@vara/globaltype/ForeignLibrary.Define",
+      "Defined": "@vara/globaltype/ForeignLibrary.Defined"
+    }
+  },
+  "@vara/globaltype/ForeignLibrary.Define": {
+    "code_sample": "",
+    "documentation": "Defines a function within the library.",
+    "params": [
+      {
+        "documentation": "@vara/globaltype/ForeignLibrary.Define/param/0",
+        "name": "self"
+      },
+      {
+        "documentation": "@vara/globaltype/ForeignLibrary.Define/param/1",
+        "name": "name"
+      },
+      {
+        "documentation": "@vara/globaltype/ForeignLibrary.Define/param/2",
+        "name": "args"
+      },
+      {
+        "documentation": "@vara/globaltype/ForeignLibrary.Define/param/3",
+        "name": "returns"
+      }
+    ],
+    "returns": [
+      "@vara/globaltype/ForeignLibrary.Define/return/0"
+    ]
+  },
+  "@vara/globaltype/ForeignLibrary.Define/param/1": {
+    "documentation": "The name of the function inside the library"
+  },
+  "@vara/globaltype/ForeignLibrary.Define/param/2": {
+    "documentation": "The arguments of the function"
+  },
+  "@vara/globaltype/ForeignLibrary.Define/param/3": {
+    "documentation": "The return value of the function inside the library"
+  },
+  "@vara/globaltype/ForeignLibrary.Define/return/0": {
+    "documentation": "Itself."
+  },
+  "@vara/globaltype/ForeignLibrary.Defined": {
+    "code_sample": "",
+    "documentation": "If any definitions have been defined for this library."
+  },
   "@vara/globaltype/Image": {
     "code_sample": "",
     "documentation": "An Object representing an image.",
