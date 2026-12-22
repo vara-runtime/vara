@@ -31,7 +31,8 @@ vara_colour = { path = "../vara-colour" }
 vara_net = { path = "../vara-net" } 
 vara_system = { path = "../vara-system" }
 vara_ffi = { path = "../vara-ffi" } 
-vara_host = { path = "../vara-host" } 
+vara_host = { path = "../vara-host" }
+vara_crypto = { path = "../vara-crypto" } 
 
 mlua-luau-scheduler = "0.3.0"
 fast-glob = "1.1.2"

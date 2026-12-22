@@ -4,7 +4,8 @@
     A object representing a cryptographic hash.
 ]=]
 declare extern type CryptoHash with
-    
+    function Update(self,data: buffer): CryptoHash
+    function Digest(self): buffer
 end
 
 --[=[

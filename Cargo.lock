@@ -3552,6 +3552,7 @@ dependencies = [
  "toml",
  "vara_chrono",
  "vara_colour",
+ "vara_crypto",
  "vara_ffi",
  "vara_files",
  "vara_host",
