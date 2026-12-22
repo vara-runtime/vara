@@ -5,7 +5,7 @@
 ]=]
 declare extern type CryptoHash with
     function Update(self,data: buffer): CryptoHash
-    function Digest(self): buffer
+    function Digest(self,encoding: "BINARY" | "HEX"): buffer
 end
 
 --[=[

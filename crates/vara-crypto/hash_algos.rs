@@ -18,6 +18,23 @@ const SHA256_K: &[u32] = &[
     0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2,
 ];
 
+fn big_sig_0(x: u32) -> u32 {
+    x.rotate_right(2) ^ x.rotate_right(13) ^ x.rotate_right(22)
+}
+
+
+fn big_sig_1(x: u32) -> u32 {
+    x.rotate_right(6) ^ x.rotate_right(11) ^ x.rotate_right(25)
+}
+
+fn choose(x: u32,y: u32,z: u32) -> u32 {
+    (x & y) ^ (!x & z)
+}
+
+fn majority(x: u32,y: u32,z: u32) -> u32 {
+    (x & y) ^ (x & z) ^ (y & z)
+}
+
 // decided to handroll these because they're like 100 lines long
 // tests will be done in tests/crypto.spec.luau
 pub fn sha256(data: Vec<u8>) -> Vec<u8> {
@@ -33,7 +50,7 @@ pub fn sha256(data: Vec<u8>) -> Vec<u8> {
     processed.extend_from_slice(&bit_length.to_be_bytes());
 
     // each inital hash value is the first 32bit of the fractional part of the square roots of the first 8 prime numbers.
-    let mut h = [
+    let mut hash_values: [u32;8] = [
         0x6a09e667,
         0xbb67ae85,
         0x3c6ef372,
@@ -42,9 +59,7 @@ pub fn sha256(data: Vec<u8>) -> Vec<u8> {
         0x9b05688c,
         0x1f83d9ab,
         0x5be0cd19,
-    ]
-
-    // println!("{:?}",processed);
+    ];
 
     for chunk in processed.chunks_exact(64) {
         let mut words = [0u32;64];
@@ -71,11 +86,46 @@ pub fn sha256(data: Vec<u8>) -> Vec<u8> {
             
             words[i] = sig_1.wrapping_add(w_7).wrapping_add(sig_0).wrapping_add(w_16);
         }
+
+        let mut a = hash_values[0];
+        let mut b = hash_values[1];
+        let mut c = hash_values[2];
+        let mut d = hash_values[3];
+        let mut e = hash_values[4];
+        let mut f = hash_values[5];
+        let mut g = hash_values[6];
+        let mut h = hash_values[7];
+
+        for i in 0..64 {
+            let t_1 = h.wrapping_add(big_sig_1(e)).wrapping_add(choose(e,f,g)).wrapping_add(SHA256_K[i]).wrapping_add(words[i]);
+            let t_2 = big_sig_0(a).wrapping_add(majority(a,b,c));
+            h = g;
+            g = f;
+            f = e;
+            e = d.wrapping_add(t_1);
+            d = c;
+            c = b;
+            b = a;
+            a = t_1.wrapping_add(t_2);
+        }
+
+        hash_values[0] = hash_values[0].wrapping_add(a);
+        hash_values[1] = hash_values[1].wrapping_add(b);
+        hash_values[2] = hash_values[2].wrapping_add(c);
+        hash_values[3] = hash_values[3].wrapping_add(d);
+        hash_values[4] = hash_values[4].wrapping_add(e);
+        hash_values[5] = hash_values[5].wrapping_add(f);
+        hash_values[6] = hash_values[6].wrapping_add(g);
+        hash_values[7] = hash_values[7].wrapping_add(h);
     }
 
+    let mut result = Vec::with_capacity(32);
 
-    // unimplemented!()
-    Vec::new()
+    for value in hash_values {
+        result.extend_from_slice(&value.to_be_bytes());
+    }
+
+    result
 }
 
 pub fn sha3(data: Vec<u8>) -> Vec<u8> {
