@@ -60,8 +60,6 @@ impl CryptoHash {
             HashAlgorithm::SHA3 => hash_algos::sha3(self.data.clone()),
             HashAlgorithm::KECCAK256 => hash_algos::keccak256(self.data.clone()),
             HashAlgorithm::BLAKE3 => unimplemented!(),
-
-            _ => unreachable!()
         };
 
         match encoding {

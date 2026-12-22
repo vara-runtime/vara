@@ -39,7 +39,7 @@ fn majority(x: u32,y: u32,z: u32) -> u32 {
 // tests will be done in tests/crypto.spec.luau
 pub fn sha256(data: Vec<u8>) -> Vec<u8> {
     let length = data.len();
-    let zero_pad = (56 - ((length + 1) % 64)) % 64;
+    let zero_pad = (56usize.wrapping_sub((length + 1) % 64)) % 64;
 
     let mut processed = Vec::from(data);
     processed.push(0x80);
@@ -128,11 +128,11 @@ pub fn sha256(data: Vec<u8>) -> Vec<u8> {
     result
 }
 
-pub fn sha3(data: Vec<u8>) -> Vec<u8> {
+pub fn sha3(_data: Vec<u8>) -> Vec<u8> {
     unimplemented!()
 }
 
 
-pub fn keccak256(data: Vec<u8>) -> Vec<u8> {
+pub fn keccak256(_data: Vec<u8>) -> Vec<u8> {
     unimplemented!()
 }
