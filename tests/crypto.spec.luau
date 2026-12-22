@@ -10,8 +10,6 @@ function module.SHA256()
 
     local data_a = hash_a:Digest("HEX")
 
-    print(data_a)
-
     unit.AssertEquals("e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",buffer.tostring(data_a))
 
     local hash_b = crypto.Hash("SHA256")
@@ -21,6 +19,51 @@ function module.SHA256()
 
     unit.AssertEquals("ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",buffer.tostring(data_b))
 
+    local hash_c = crypto.Hash("SHA256")
+    hash_c:Update(buffer.fromstring("abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq"))
+
+    local data_c = hash_c:Digest("HEX")
+
+    unit.AssertEquals("248d6a61d20638b8e5c026930c3e6039a33ce45964ff2167f6ecedd419db06c1",buffer.tostring(data_c))
+
+    local hash_d = crypto.Hash("SHA256")
+    hash_d:Update(buffer.fromstring(("a"):rep(1_000_000)))
+
+    local data_d = hash_d:Digest("HEX")
+
+    unit.AssertEquals("cdc76e5c9914fb9281a1c7e284d73e67f1809a48a497200e046d39ccc7112cd0",buffer.tostring(data_d))
+end
+
+function module.IncrementalSHA256()
+    local hash_a = crypto.Hash("SHA256")
+    hash_a:Update(buffer.fromstring("a"))
+
+    hash_a:Update(buffer.fromstring("bc"))
+
+    local hash_b = crypto.Hash("SHA256")
+    hash_b:Update(buffer.fromstring("abc"))
+
+    unit.AssertEquals(buffer.tostring(hash_b:Digest("HEX")), buffer.tostring(hash_a:Digest("HEX")))
+end
+
+function module.SHA256Padding()
+    local lengths = {
+        0, 1, 2, 3,
+        54, 55, 56, 57,
+        62, 63, 64, 65,
+        119, 120, 127, 128, 129,
+        191, 192, 193,
+        255, 256, 257,
+        511, 512, 513
+    }
+
+    for _,length in lengths do
+        local hash = crypto.Hash("SHA256")
+        hash:Update(buffer.fromstring(("a"):rep(length)))
+
+        local result = hash:Digest("HEX")
+        unit.AssertEquals(64, buffer.len(result))
+    end
 end
 
 function module.SHA3()
