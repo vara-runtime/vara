@@ -15,6 +15,7 @@ const COLOUR_TYPEDEF: &str = include_str!("../../typedef/api/colour.luau");
 const TERMINAL_TYPEDEF: &str = include_str!("../../typedef/api/terminal.luau");
 const FFI_TYPEDEF: &str = include_str!("../../typedef/api/ffi.luau");
 const HOST_TYPEDEF: &str = include_str!("../../typedef/api/host.luau");
+const CRYPTO_TYPEDEF: &str = include_str!("../../typedef/api/crypto.luau");
 
 const UNIT_TYPEDEF: &str = include_str!("../../typedef/api/test/unit.luau");
 
@@ -221,6 +222,7 @@ async fn generate_typedef() -> Result<(), Box<dyn std::error::Error>> {
     async_fs::write(api_directory.join("terminal").with_extension("luau"),TERMINAL_TYPEDEF).await?;
     async_fs::write(api_directory.join("ffi").with_extension("luau"),FFI_TYPEDEF).await?;
     async_fs::write(api_directory.join("host").with_extension("luau"),HOST_TYPEDEF).await?;
+    async_fs::write(api_directory.join("crypto").with_extension("luau"),CRYPTO_TYPEDEF).await?;
 
     async_fs::write(test_api_directory.join("unit").with_extension("luau"),UNIT_TYPEDEF).await?;
 

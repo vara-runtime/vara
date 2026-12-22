@@ -25,6 +25,9 @@
             - [ ] blake3
             - [ ] Keccak-256
             - [ ] HMAC secrets
+        - [ ] cipher
+            - [ ] AES-256-GCM
+            - [ ] ChaCha20-Poly1305
         - [ ] random
             - [ ] secure random bytes
             - [ ] uuid

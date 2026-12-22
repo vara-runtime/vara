@@ -10,6 +10,7 @@ members = [
     "crates/vara-colour",
     "crates/vara-ffi",
     "crates/vara-host",
+    "crates/vara-crypto",
     "crates/vara-util"
 ]
 

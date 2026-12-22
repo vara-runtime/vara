@@ -3563,6 +3563,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "vara_crypto"
+version = "0.0.0"
+dependencies = [
+ "mlua",
+ "vara_util",
+]
+
+[[package]]
 name = "vara_ffi"
 version = "0.0.0"
 dependencies = [
