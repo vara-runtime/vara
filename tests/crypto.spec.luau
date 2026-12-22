@@ -32,6 +32,13 @@ function module.SHA256()
     local data_d = hash_d:Digest("HEX")
 
     unit.AssertEquals("cdc76e5c9914fb9281a1c7e284d73e67f1809a48a497200e046d39ccc7112cd0",buffer.tostring(data_d))
+
+    local hash_e = crypto.Hash("SHA256")
+    hash_e:Update(buffer.fromstring(("abcdefghbcdefghicdefghijdefghijkefghijklfghijklmghijklmnhijklmno"):rep(16777216)))
+
+    local data_e = hash_e:Digest("HEX")
+
+    unit.AssertEquals("50e72a0e26442fe2552dc3938ac58658228c0cbfb1d2ca872ae435266fcd055e",buffer.tostring(data_e))
 end
 
 function module.IncrementalSHA256()
