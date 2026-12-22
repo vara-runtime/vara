@@ -10,6 +10,13 @@ use super::assertion::AssertionEngine;
 
 static ASSERTION_GLOBAL: LazyLock<Mutex<AssertionEngine>> = LazyLock::new(|| Mutex::new(AssertionEngine::new()));
 
+fn value_to_lossy_string(value: &mlua::Value) -> mlua::Result<String> {
+    match value {
+        mlua::Value::String(s) => Ok(String::from_utf8_lossy(s.as_bytes().as_ref()).into_owned()),
+        _ => value.to_string()
+    }
+}
+
 fn assert_eq(_: &mlua::Lua,(expected,actual) : (mlua::Value,mlua::Value)) -> mlua::Result<()>{
 
     let result = expected.equals(&actual)?;
@@ -18,7 +25,7 @@ fn assert_eq(_: &mlua::Lua,(expected,actual) : (mlua::Value,mlua::Value)) -> mlu
         let mut assert_mutex = ASSERTION_GLOBAL.lock().map_err(|_| "poisioned assertion engine mutex".into_lua_err())?;
 
         assert_mutex.record_assert(AssertRecord {
-            message: format!("{} is not equal to {}",expected.to_string()?,actual.to_string()?),
+            message: format!("{} is not equal to {}",value_to_lossy_string(&expected)?,value_to_lossy_string(&actual)?),
         });
     }
 
@@ -33,7 +40,7 @@ fn assert_neq(_: &mlua::Lua,(expected,actual) : (mlua::Value,mlua::Value)) -> ml
         let mut assert_mutex = ASSERTION_GLOBAL.lock().map_err(|_| "poisioned assertion engine mutex".into_lua_err())?;
 
         assert_mutex.record_assert(AssertRecord {
-            message: format!("{} is equal to {}",expected.to_string()?,actual.to_string()?),
+            message: format!("{} is equal to {}",value_to_lossy_string(&expected)?,value_to_lossy_string(&actual)?),
         });
     }
 
@@ -59,7 +66,7 @@ fn assert_not_nil(_: &mlua::Lua,value : mlua::Value) -> mlua::Result<()>{
         let mut assert_mutex = ASSERTION_GLOBAL.lock().map_err(|_| "poisioned assertion engine mutex".into_lua_err())?;
 
         assert_mutex.record_assert(AssertRecord {
-            message: format!("{} is not nil",value.to_string()?),
+            message: format!("{} is not nil",value_to_lossy_string(&value)?),
         });
     }
 

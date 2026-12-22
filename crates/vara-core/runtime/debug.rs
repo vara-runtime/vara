@@ -23,6 +23,15 @@ fn to_print_string(_context: &mlua::Lua, params : mlua::MultiValue) -> mlua::Res
         match param {
             mlua::Value::Table(tab) => result += print_table(tab)?.as_str(),
             mlua::Value::Buffer(buffer) => result += print_buffer(buffer)?.as_str(),
+            mlua::Value::String(s) => {
+                let bytes = s.as_bytes();
+
+                match std::str::from_utf8(&bytes) {
+                    Ok(text) => result.push_str(text),
+                    Err(_) => result.push_str(&"\u{FFFD}".repeat(bytes.len())),
+                }
+                
+            } 
             _ => result += &param.to_string()?,
         }
     }
