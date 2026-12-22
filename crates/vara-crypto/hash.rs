@@ -1,3 +1,5 @@
+use crate::hash_algos;
+
 #[derive(PartialEq)]
 enum HashAlgorithm {
     SHA256,
@@ -43,7 +45,15 @@ impl CryptoHash {
         {
             let mut crypto_hash = this.borrow_mut::<CryptoHash>()?;
 
+            let bytes = data.to_vec();
 
+            let processed = match crypto_hash.hash_algorithm {
+                HashAlgorithm::SHA256 => hash_algos::sha256(bytes),
+                HashAlgorithm::SHA3 => hash_algos::sha3(bytes),
+                HashAlgorithm::KECCAK256 => hash_algos::keccak256(bytes),
+
+                _ => unreachable!()
+            };
         }
         Ok(this)
     }
