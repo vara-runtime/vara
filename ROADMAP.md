@@ -20,10 +20,10 @@
     - [ ] cryptography
         - [ ] OAuth
         - [ ] hash
-            - [ ] sha256
-            - [ ] blake3
-            - [ ] Keccak-256
-            - [ ] HMAC secrets
+            - [x] sha256
+            - [x] blake3
+            - [x] Keccak-256
+            - [x] HMAC secrets
         - [ ] cipher
             - [ ] AES-256-GCM
             - [ ] ChaCha20-Poly1305

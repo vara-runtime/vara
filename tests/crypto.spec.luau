@@ -105,4 +105,22 @@ function module.BLAKE3()
     unit.AssertEquals("6437b3ac38465133ffb63b75273a8db548c558465d79db03fd359c6cd5bd9d85",buffer.tostring(data_b))
 end
 
+function module.HMAC()
+    local key = buffer.create(20)
+
+    for i = 0,19 do
+        buffer.writeu8(key,i,0x0b)
+    end
+
+    local message = buffer.fromstring("Hi There")
+
+    local hash = crypto.Hash("SHA256"):Update(message)
+
+    local result = hash:Hmac(key, "HEX")
+
+    unit.AssertEquals("b0344c61d8db38535ca8afceaf0bf12b881dc200c9833da726e9376c2e32cff7", buffer.tostring(result))
+
+end
+
+
 return module
