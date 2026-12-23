@@ -19,7 +19,7 @@ fn hash_algo_from_string(algo: &str) -> mlua::Result<HashAlgorithm> {
             _ => Err(mlua::Error::FromLuaConversionError {
             from: "String",
             to: "HashAlgorithm".to_string(),
-            message: Some(format!("Invalid hasing algorithm {}",algo)),
+            message: Some(format!("Invalid hashing algorithm {}",algo)),
         }),
     }
 }
