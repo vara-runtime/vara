@@ -14,10 +14,10 @@ buffer.writeu32(nonce, 8, 789)
 
 local message = buffer.fromstring([[Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque luctus sapien ante, quis gravida sapien molestie vel. Aliquam id velit.]])
 
-local cipher = crypto.Cipher(key, "AES256GCM")
+local cipher = crypto.Cipher(key, "CHACHA20POLY1305")
 
 local encrypted = cipher:Encrypt(message,nonce)
-print(buffer.tostring(encrypted))
+print(encrypted)
 
 local decrypted = cipher:Decrypt(encrypted, nonce)
-print(buffer.tostring(decrypted))
+print(decrypted)
