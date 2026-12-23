@@ -15,5 +15,6 @@ end
     A object representing a cipher.
 ]=]
 declare extern type Cipher with
-
+    function Encrypt(self,data: buffer,nonce: buffer): buffer
+    function Decrypt(self,data: buffer): buffer
 end
