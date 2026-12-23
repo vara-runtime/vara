@@ -73,12 +73,20 @@ function module.SHA256Padding()
     end
 end
 
-function module.SHA3()
-    
-end
-
 function module.KECCAK256()
+    local hash_a = crypto.Hash("KECCAK256")
+    hash_a:Update(buffer.fromstring(""))
+
+    local data_a = hash_a:Digest("HEX")
+
+    unit.AssertEquals("c5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470",buffer.tostring(data_a))
     
+    local hash_b = crypto.Hash("KECCAK256")
+    hash_b:Update(buffer.fromstring("abc"))
+
+    local data_b = hash_b:Digest("HEX")
+
+    unit.AssertEquals("4e03657aea45a94fc7d47ba826c8d667c0d1e6e33a64a036ec44f58fa12d6c45",buffer.tostring(data_b))
 end
 
 return module

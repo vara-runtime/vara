@@ -127,12 +127,3 @@ pub fn sha256(data: Vec<u8>) -> Vec<u8> {
 
     result
 }
-
-pub fn sha3(_data: Vec<u8>) -> Vec<u8> {
-    unimplemented!()
-}
-
-
-pub fn keccak256(_data: Vec<u8>) -> Vec<u8> {
-    unimplemented!()
-}

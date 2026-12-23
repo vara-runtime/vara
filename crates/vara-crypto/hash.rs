@@ -1,12 +1,12 @@
 use std::fmt::Write;
 use mlua::{ExternalError, ExternalResult};
+use sha3::Digest;
 
 use crate::hash_algos;
 
 #[derive(PartialEq)]
 enum HashAlgorithm {
     SHA256,
-    SHA3,
     BLAKE3,
     KECCAK256
 }
@@ -14,7 +14,6 @@ enum HashAlgorithm {
 fn hash_algo_from_string(algo: &str) -> mlua::Result<HashAlgorithm> {
         match algo {
             "SHA256" => Ok(HashAlgorithm::SHA256),
-            "SHA3" => Ok(HashAlgorithm::SHA3),
             "BLAKE3" => Ok(HashAlgorithm::BLAKE3),
             "KECCAK256" => Ok(HashAlgorithm::KECCAK256),
             _ => Err(mlua::Error::FromLuaConversionError {
@@ -57,8 +56,9 @@ impl CryptoHash {
 
         let processed = match self.hash_algorithm {
             HashAlgorithm::SHA256 => hash_algos::sha256(self.data.clone()),
-            HashAlgorithm::SHA3 => hash_algos::sha3(self.data.clone()),
-            HashAlgorithm::KECCAK256 => hash_algos::keccak256(self.data.clone()),
+            HashAlgorithm::KECCAK256 => {
+                sha3::Keccak256::digest(&self.data).to_vec()
+            },
             HashAlgorithm::BLAKE3 => unimplemented!(),
         };
 

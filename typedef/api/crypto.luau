@@ -5,7 +5,7 @@
 ]=]
 local module = {}
 
-type HashAlgorithm = "SHA256" | "SHA3" | "BLAKE3" | "KECCAK256"
+type HashAlgorithm = "SHA256" | "KECCAK256" | "BLAKE3" 
 type CipherAlgorithm = "AES256GCM" | "CHACHA20POLY1305"
 
 --[=[

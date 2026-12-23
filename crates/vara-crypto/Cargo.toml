@@ -13,5 +13,6 @@ mlua = { version = "0.12.1", features = [
     "serde",
     "macros",
 ] }
+sha3 = "0.12.0"
 
 vara_util = { path = "../vara-util" }
