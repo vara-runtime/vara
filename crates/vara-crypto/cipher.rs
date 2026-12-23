@@ -54,7 +54,8 @@ impl Cipher {
                 let encrypted = aes_gcm::Aes256Gcm::new_from_slice(&self.key)
                     .into_lua_err()?
                     .encrypt(&nonce, data.as_ref())
-                    .into_lua_err()?;
+                    .map_err(|_| mlua::Error::RuntimeError("AES256GCM encryption failed".into()))?;
+
                 
 
                 context.create_buffer(encrypted)
@@ -66,8 +67,26 @@ impl Cipher {
     }
 
     #[lua(name="Decrypt")]
-    fn decrypt(&self,context: &mlua::Lua,data: mlua::Buffer) -> mlua::Result<mlua::Buffer> {
-        unimplemented!()
+    fn decrypt(&self,context: &mlua::Lua,data: mlua::Buffer,nonce: mlua::Buffer) -> mlua::Result<mlua::Buffer> {
+        let data = data.to_vec();
+        let nonce = nonce.to_vec();
+
+        match self.cipher_algorithm {
+            CipherAlgorithm::AES256GCM => {
+                let nonce_bytes: [u8;12] = nonce.as_slice().try_into().map_err(|_| mlua::Error::RuntimeError("AES256GCM Nonce must be exactly 12 bytes".into()))?;
+                let nonce = aes_gcm::Nonce::from(nonce_bytes);
+
+                let decrypted = aes_gcm::Aes256Gcm::new_from_slice(&self.key)
+                    .into_lua_err()?
+                    .decrypt(&nonce, data.as_ref())
+                    .map_err(|_| mlua::Error::RuntimeError("AES256GCM decryption failed: invalid cipher text, incorrect key, incorrect nonce or authentication tag mismatch".into()))?;
+
+                context.create_buffer(decrypted)
+            },
+            CipherAlgorithm::CHACHA20POLY1305 => {
+                context.create_buffer(&data.to_vec())
+            },
+        }
     }
 
 }

@@ -17,4 +17,7 @@ local message = buffer.fromstring([[Lorem ipsum dolor sit amet, consectetur adip
 local cipher = crypto.Cipher(key, "AES256GCM")
 
 local encrypted = cipher:Encrypt(message,nonce)
-print(encrypted)
+print(buffer.tostring(encrypted))
+
+local decrypted = cipher:Decrypt(encrypted, nonce)
+print(buffer.tostring(decrypted))
