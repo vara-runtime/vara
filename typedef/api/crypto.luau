@@ -23,13 +23,13 @@ end
 --[=[
     @within crypto
     @method Hash
-    @param hash A cryptohash used by the cipher
+    @param key The key used to encrypt and decrypt data.
     @param algorithm The encryption algorithm used to cipher.
     @return Cipher
 
     Creates a cryptographic cipher.
 ]=]
-module.Cipher = function(hash: CryptoHash,algorithm: CipherAlgorithm)
+module.Cipher = function(key: buffer,algorithm: CipherAlgorithm): Cipher
     return nil :: unknown
 end
 
