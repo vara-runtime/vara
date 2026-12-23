@@ -59,7 +59,9 @@ impl CryptoHash {
             HashAlgorithm::KECCAK256 => {
                 sha3::Keccak256::digest(&self.data).to_vec()
             },
-            HashAlgorithm::BLAKE3 => unimplemented!(),
+            HashAlgorithm::BLAKE3 => {
+                blake3::hash(&self.data).as_bytes().to_vec()
+            },
         };
 
         match encoding {

@@ -21,7 +21,6 @@
         - [ ] OAuth
         - [ ] hash
             - [ ] sha256
-            - [ ] sha3
             - [ ] blake3
             - [ ] Keccak-256
             - [ ] HMAC secrets

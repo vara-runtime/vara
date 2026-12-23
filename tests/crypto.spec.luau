@@ -89,4 +89,20 @@ function module.KECCAK256()
     unit.AssertEquals("4e03657aea45a94fc7d47ba826c8d667c0d1e6e33a64a036ec44f58fa12d6c45",buffer.tostring(data_b))
 end
 
+function module.BLAKE3()
+    local hash_a = crypto.Hash("BLAKE3")
+    hash_a:Update(buffer.fromstring(""))
+
+    local data_a = hash_a:Digest("HEX")
+
+    unit.AssertEquals("af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",buffer.tostring(data_a))
+    
+    local hash_b = crypto.Hash("BLAKE3")
+    hash_b:Update(buffer.fromstring("abc"))
+
+    local data_b = hash_b:Digest("HEX")
+
+    unit.AssertEquals("6437b3ac38465133ffb63b75273a8db548c558465d79db03fd359c6cd5bd9d85",buffer.tostring(data_b))
+end
+
 return module
