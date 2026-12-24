@@ -33,16 +33,28 @@ module.Cipher = function(key: buffer,algorithm: CipherAlgorithm): Cipher
     return nil :: unknown
 end
 
+--[=[
+    @within crypto
+    @method HashPassword
+    @param password The inital password.
+    @return Password
+
+    Hashes a password from a given buffer using argon2id.
+]=]
+module.HashPassword = function(password: buffer): buffer
+    return nil :: unknown
+end
 
 --[=[
     @within crypto
     @method Hash
-    @param password The inital password.
+    @param password The unverified password.
+    @param hash The hashed password
     @return Password
 
-    Creates a cryptographic password from a given buffer.
+    Verifies a password using an existing hash using argon2id.
 ]=]
-module.Password = function(password: buffer)
+module.VerifyPassword = function(password: buffer,hash: buffer): boolean
     return nil :: unknown
 end
 
@@ -56,73 +68,5 @@ end
 module.RandomFill = function(data: buffer,offset: number,length: number): buffer
     return nil :: unknown
 end
-
---[=[
-    @class ChaCha20Poly1305
-
-    A lower level ChaCha20Poly1305 encrypt/decrypt scheme.
-]=]
-module.ChaCha20Poly1305 = {
-    --[=[
-        @within ChaCha20Poly1305
-        @method Encrypt
-        @param key The cryptographic key
-        @param data The data being encrypted
-        @param nonce Number added to make sure data isn't repeated.
-        @return Encrypted data
-
-        Encrypts data using ChaCha20Poly1305.
-    ]=]
-    Encrypt = function(key: buffer,data: buffer,nonce: number): buffer
-        
-    end,
-    
-     --[=[
-        @within ChaCha20Poly1305
-        @method Decrypt
-        @param encrypted The data being decrypted
-        @return Encrypted data
-
-        Decrypts data that was encrypted using ChaCha20Poly1305.
-    ]=]
-    Decrypt = function(encrypted: buffer): buffer
-        
-    end
-}
-
---[=[
-    @class AES256GCM
-
-    A lower level AES256GCM encrypt/decrypt scheme.
-]=]
-module.AES256GCM = {
-        
-    --[=[
-        @within AES256GCM
-        @method Encrypt
-        @param key The cryptographic key
-        @param data The data being encrypted
-        @param nonce Number added to make sure data isn't repeated.
-        @return Encrypted data
-
-        Encrypts data using AES256GCM.
-    ]=]
-    Encrypt = function(key: buffer,data: buffer,nonce: number): buffer
-        
-    end,
-    
-     --[=[
-        @within AES256GCM
-        @method Decrypt
-        @param encrypted The data being decrypted
-        @return Encrypted data
-
-        Decrypts data that was encrypted using AES256GCM.
-    ]=]
-    Decrypt = function(encrypted: buffer): buffer
-        
-    end
-}
-
 
 return module

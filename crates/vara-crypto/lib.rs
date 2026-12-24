@@ -1,3 +1,5 @@
+use argon2::{Argon2, PasswordHash, PasswordHasher, PasswordVerifier};
+use mlua::ExternalResult;
 use vara_util::table_builder::TableBuilder;
 
 mod hash;
@@ -12,10 +14,30 @@ fn create_cipher(_: &mlua::Lua,(key,algorithm) : (mlua::Buffer,String)) -> mlua:
     cipher::Cipher::new(key, algorithm)
 }
 
+fn hash_password(context: &mlua::Lua,password: mlua::Buffer) -> mlua::Result<mlua::Buffer> {
+    let password = password.to_vec();
+    
+    let argon = Argon2::default();
+    let password_hash = argon.hash_password(&password).into_lua_err()?;
+        
+    context.create_buffer(password_hash.to_string().as_bytes())
+}
+
+fn verify_password(_: &mlua::Lua,(password,hash): (mlua::Buffer,mlua::Buffer)) -> mlua::Result<bool> {
+    let argon = Argon2::default();
+
+    let hash_string = String::from_utf8(hash.to_vec()).into_lua_err()?;
+    let parsed_hash = PasswordHash::new(&hash_string).into_lua_err()?;
+
+    Ok(argon.verify_password(&password.to_vec(), &parsed_hash).is_ok())
+}
+
 pub fn get_module(context: &mlua::Lua) -> mlua::Result<mlua::Table> {
 
     TableBuilder::new(context.clone())?
         .add_function("Hash", create_hash)?
         .add_function("Cipher", create_cipher)?
+        .add_function("HashPassword", hash_password)?
+        .add_function("VerifyPassword", verify_password)?
         .build_readonly()
 }

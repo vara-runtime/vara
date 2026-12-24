@@ -18,35 +18,39 @@
             - [x] gzip
             - [x] zstd
     - [ ] cryptography
-        - [ ] OAuth
-        - [ ] hash
+        - [x] hash
             - [x] sha256
             - [x] blake3
             - [x] Keccak-256
             - [x] HMAC secrets
-        - [ ] cipher
-            - [ ] AES-256-GCM
-            - [ ] ChaCha20-Poly1305
+        - [x] cipher
+            - [x] AES-256-GCM
+            - [x] ChaCha20-Poly1305
         - [ ] random
             - [ ] secure random bytes
-            - [ ] uuid
         - [ ] passwords
-            - [ ] argon2id
-        - [ ] encryption
-            - [ ] AES-256-GCM
-            - [ ] ChaCha20-Poly1305
-        - [ ] post quantum
-            - [ ] ML-KEM
-            - [ ] ML-DSA
-    - [ ] skia
+            - [x] hashing
+            - [x] verification
+    - [ ] Authentication
+        - [ ] OAuth
 - [ ] configuration
     - [ ] build folder
+        
+    - [ ] skia
 
 ### v0.6.0
 - [ ] standard library
     - [ ] networking
+        - [ ] TLS
         - [ ] websockets
         - [ ] UDP
+    - [ ] cryptography
+        - [ ] key derivation
+            - [ ] HKDF
+        - [ ] post quantum
+            - [ ] ML-KEM
+            - [ ] ML-DSA
+    - [ ] secrets (os credentials storage)
 
 
 ### do at a later veresion
