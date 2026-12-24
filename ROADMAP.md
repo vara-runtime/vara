@@ -27,7 +27,7 @@
             - [x] AES-256-GCM
             - [x] ChaCha20-Poly1305
         - [ ] random
-            - [ ] secure random bytes
+            - [x] secure random bytes
         - [ ] passwords
             - [x] hashing
             - [x] verification
