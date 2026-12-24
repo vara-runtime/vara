@@ -32,6 +32,15 @@ fn verify_password(_: &mlua::Lua,(password,hash): (mlua::Buffer,mlua::Buffer)) -
     Ok(argon.verify_password(&password.to_vec(), &parsed_hash).is_ok())
 }
 
+fn random_fill(_: &mlua::Lua,(buffer,offset,length): (mlua::Buffer,usize,u32)) -> mlua::Result<()> {
+    let mut data = vec![0;length as usize];
+    getrandom::fill(&mut data).into_lua_err()?;
+
+    buffer.write_bytes(offset as usize, &data);
+    Ok(())
+}
+
+
 pub fn get_module(context: &mlua::Lua) -> mlua::Result<mlua::Table> {
 
     TableBuilder::new(context.clone())?
@@ -39,5 +48,6 @@ pub fn get_module(context: &mlua::Lua) -> mlua::Result<mlua::Table> {
         .add_function("Cipher", create_cipher)?
         .add_function("HashPassword", hash_password)?
         .add_function("VerifyPassword", verify_password)?
+        .add_function("RandomFill", random_fill)?
         .build_readonly()
 }

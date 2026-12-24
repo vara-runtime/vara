@@ -63,9 +63,9 @@ end
     @method RandomFill
     @return The filled buffer
 
-    Fills a buffer with cryptographically secure random bytes.
+    Fills a buffer with cryptographically secure random bytes from the operating systems native CSPRNG.
 ]=]
-module.RandomFill = function(data: buffer,offset: number,length: number): buffer
+module.RandomFill = function(data: buffer,offset: number,length: number): ()
     return nil :: unknown
 end
 
