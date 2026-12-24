@@ -28,6 +28,7 @@ const MAIN_DOC: &str = include_str!("../../typedef/definitions/types.d.json");
 const NET_DOC: &str = include_str!("../../typedef/definitions/net.d.json");
 const FS_DOC: &str = include_str!("../../typedef/definitions/fs.d.json");
 const HOST_DOC: &str = include_str!("../../typedef/definitions/host.d.json");
+const CRYPTO_DOC: &str = include_str!("../../typedef/definitions/crypto.d.json");
 
 pub async fn setup(folder: &PathBuf) -> Result<(), Box<dyn std::error::Error>>{
 
@@ -117,11 +118,12 @@ fn write_vscode(contents : &mut serde_json::Value,folder: &PathBuf) -> Result<()
         (String::from("vara_host"),format!("~/.vara/.typedefs/{}/definitions/host.d.luau",version_string))
     ];
 
-    let doc_paths : [String;4] = [
+    let doc_paths : [String;5] = [
         format!("~/.vara/.typedefs/{}/definitions/types.d.json",version_string),
         format!("~/.vara/.typedefs/{}/definitions/net.d.json",version_string),
         format!("~/.vara/.typedefs/{}/definitions/fs.d.json",version_string),
-        format!("~/.vara/.typedefs/{}/definitions/host.d.json",version_string)
+        format!("~/.vara/.typedefs/{}/definitions/host.d.json",version_string),
+        format!("~/.vara/.typedefs/{}/definitions/crypto.d.json",version_string)
     ];
 
 
@@ -235,5 +237,6 @@ async fn generate_typedef() -> Result<(), Box<dyn std::error::Error>> {
     async_fs::write(typedef_directory.join("net").with_extension("d.json"),NET_DOC).await?;
     async_fs::write(typedef_directory.join("fs").with_extension("d.json"),FS_DOC).await?;
     async_fs::write(typedef_directory.join("host").with_extension("d.json"),HOST_DOC).await?;
+    async_fs::write(typedef_directory.join("crypto").with_extension("d.json"),CRYPTO_DOC).await?;
     Ok(())
 }

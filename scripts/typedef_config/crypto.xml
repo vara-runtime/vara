@@ -1,0 +1,32 @@
+<config>
+    <alias>vara_host</alias>
+    <userdata name="CryptoHash">A object representing a cryptographic hash.
+        <key name="Update">Updates the hash with new data.
+            <param name="self"/>
+            <param name="data">Data passed into the cryptohash.</param>
+        </key>
+        <key name="Hmac">Outputs hash using a provided key.
+            <param name="self"/>
+            <param name="format">The format to output the result as.</param>
+        </key>
+        <key name="Digest">Outputs hash digest.
+            <param name="self"/>
+            <param name="format">The format to output the result as.</param>
+        </key>
+
+    </userdata>
+    <userdata name="Cipher">A object representing a cipher.
+        <key name="Encrypt">Encrypts the data passed.
+            <param name="self"/>
+            <param name="data">The data that is encrypted.</param>
+            <param name="nonce">Data fed into encryption to ensure data is unique.</param>
+        </key>
+        <key name="Decrypt">Decrypts the data passed in.
+            <param name="self"/>
+            <param name="data">The data that is being decrypted.</param>
+            <param name="nonce">Data fed into encryption to ensure data is unique.</param>
+        </key>
+
+    </userdata>
+
+</config>

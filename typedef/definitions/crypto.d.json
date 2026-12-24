@@ -1,0 +1,118 @@
+{
+  "@vara_host/globaltype/Cipher": {
+    "code_sample": "",
+    "documentation": "A object representing a cipher.",
+    "keys": {
+      "Decrypt": "@vara_host/globaltype/Cipher.Decrypt",
+      "Encrypt": "@vara_host/globaltype/Cipher.Encrypt"
+    }
+  },
+  "@vara_host/globaltype/Cipher.Decrypt": {
+    "code_sample": "",
+    "documentation": "Decrypts the data passed in.",
+    "params": [
+      {
+        "documentation": "@vara_host/globaltype/Cipher.Decrypt/param/0",
+        "name": "self"
+      },
+      {
+        "documentation": "@vara_host/globaltype/Cipher.Decrypt/param/1",
+        "name": "data"
+      },
+      {
+        "documentation": "@vara_host/globaltype/Cipher.Decrypt/param/2",
+        "name": "nonce"
+      }
+    ]
+  },
+  "@vara_host/globaltype/Cipher.Decrypt/param/1": {
+    "documentation": "The data that is being decrypted."
+  },
+  "@vara_host/globaltype/Cipher.Decrypt/param/2": {
+    "documentation": "Data fed into encryption to ensure data is unique."
+  },
+  "@vara_host/globaltype/Cipher.Encrypt": {
+    "code_sample": "",
+    "documentation": "Encrypts the data passed.",
+    "params": [
+      {
+        "documentation": "@vara_host/globaltype/Cipher.Encrypt/param/0",
+        "name": "self"
+      },
+      {
+        "documentation": "@vara_host/globaltype/Cipher.Encrypt/param/1",
+        "name": "data"
+      },
+      {
+        "documentation": "@vara_host/globaltype/Cipher.Encrypt/param/2",
+        "name": "nonce"
+      }
+    ]
+  },
+  "@vara_host/globaltype/Cipher.Encrypt/param/1": {
+    "documentation": "The data that is encrypted."
+  },
+  "@vara_host/globaltype/Cipher.Encrypt/param/2": {
+    "documentation": "Data fed into encryption to ensure data is unique."
+  },
+  "@vara_host/globaltype/CryptoHash": {
+    "code_sample": "",
+    "documentation": "A object representing a cryptographic hash.",
+    "keys": {
+      "Digest": "@vara_host/globaltype/CryptoHash.Digest",
+      "Hmac": "@vara_host/globaltype/CryptoHash.Hmac",
+      "Update": "@vara_host/globaltype/CryptoHash.Update"
+    }
+  },
+  "@vara_host/globaltype/CryptoHash.Digest": {
+    "code_sample": "",
+    "documentation": "Outputs hash digest.",
+    "params": [
+      {
+        "documentation": "@vara_host/globaltype/CryptoHash.Digest/param/0",
+        "name": "self"
+      },
+      {
+        "documentation": "@vara_host/globaltype/CryptoHash.Digest/param/1",
+        "name": "format"
+      }
+    ]
+  },
+  "@vara_host/globaltype/CryptoHash.Digest/param/1": {
+    "documentation": "The format to output the result as."
+  },
+  "@vara_host/globaltype/CryptoHash.Hmac": {
+    "code_sample": "",
+    "documentation": "Outputs hash using a provided key.",
+    "params": [
+      {
+        "documentation": "@vara_host/globaltype/CryptoHash.Hmac/param/0",
+        "name": "self"
+      },
+      {
+        "documentation": "@vara_host/globaltype/CryptoHash.Hmac/param/1",
+        "name": "format"
+      }
+    ]
+  },
+  "@vara_host/globaltype/CryptoHash.Hmac/param/1": {
+    "documentation": "The format to output the result as."
+  },
+  "@vara_host/globaltype/CryptoHash.Update": {
+    "code_sample": "",
+    "documentation": "Updates the hash with new data.",
+    "params": [
+      {
+        "documentation": "@vara_host/globaltype/CryptoHash.Update/param/0",
+        "name": "self"
+      },
+      {
+        "documentation": "@vara_host/globaltype/CryptoHash.Update/param/1",
+        "name": "data"
+      }
+    ]
+  },
+  "@vara_host/globaltype/CryptoHash.Update/param/1": {
+    "documentation": "Data passed into the cryptohash."
+  }
+}

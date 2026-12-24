@@ -26,17 +26,14 @@
         - [x] cipher
             - [x] AES-256-GCM
             - [x] ChaCha20-Poly1305
-        - [ ] random
+        - [x] random
             - [x] secure random bytes
-        - [ ] passwords
+        - [x] passwords
             - [x] hashing
             - [x] verification
-    - [ ] Authentication
-        - [ ] OAuth
+    - [ ] skia
 - [ ] configuration
     - [ ] build folder
-        
-    - [ ] skia
 
 ### v0.6.0
 - [ ] standard library
@@ -51,6 +48,8 @@
             - [ ] ML-KEM
             - [ ] ML-DSA
     - [ ] secrets (os credentials storage)
+    - [ ] Authentication
+        - [ ] OAuth
 
 
 ### do at a later veresion
