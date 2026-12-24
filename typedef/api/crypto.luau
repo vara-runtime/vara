@@ -37,11 +37,12 @@ end
     @within crypto
     @method HashPassword
     @param password The inital password.
+    @param salt Optional unique random data thats mixed in with the hash.
     @return Password
 
     Hashes a password from a given buffer using argon2id.
 ]=]
-module.HashPassword = function(password: buffer): buffer
+module.HashPassword = function(password: buffer,salt: buffer?): buffer
     return nil :: unknown
 end
 
@@ -49,7 +50,7 @@ end
     @within crypto
     @method Hash
     @param password The unverified password.
-    @param hash The hashed password
+    @param hash The hashed password.
     @return Password
 
     Verifies a password using an existing hash using argon2id.

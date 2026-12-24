@@ -14,13 +14,17 @@ fn create_cipher(_: &mlua::Lua,(key,algorithm) : (mlua::Buffer,String)) -> mlua:
     cipher::Cipher::new(key, algorithm)
 }
 
-fn hash_password(context: &mlua::Lua,password: mlua::Buffer) -> mlua::Result<mlua::Buffer> {
+fn hash_password(context: &mlua::Lua,(password,salt): (mlua::Buffer,Option<mlua::Buffer>)) -> mlua::Result<mlua::Buffer> {
     let password = password.to_vec();
-    
     let argon = Argon2::default();
-    let password_hash = argon.hash_password(&password).into_lua_err()?;
-        
-    context.create_buffer(password_hash.to_string().as_bytes())
+
+    if let Some(salt) = salt {
+        let password_hash = argon.hash_password_with_salt(&password, &salt.to_vec()).into_lua_err()?;
+        context.create_buffer(password_hash.to_string().as_bytes())
+    } else {
+        let password_hash = argon.hash_password(&password).into_lua_err()?;
+        context.create_buffer(password_hash.to_string().as_bytes())
+    }
 }
 
 fn verify_password(_: &mlua::Lua,(password,hash): (mlua::Buffer,mlua::Buffer)) -> mlua::Result<bool> {
