@@ -40,7 +40,7 @@ impl Application {
         Ok(logger)
     }
     #[lua(name="GfxContext")]
-    fn create_gfx_context(&self) -> mlua::Result<GraphicsContext> {
-        Ok(GraphicsContext::new())
+    fn create_gfx_context(&self,width: i32, height: i32) -> mlua::Result<GraphicsContext> {
+        GraphicsContext::new(width,height)
     }
 }

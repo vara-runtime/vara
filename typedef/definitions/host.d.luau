@@ -20,7 +20,7 @@ declare extern type Application with
     read Name: string
     read Version: string
     function Logger(self): Logger
-    function GfxContext(self): GraphicsContext
+    function GfxContext(self,width: number,height: number): GraphicsContext
 end
 
 
@@ -43,5 +43,6 @@ end
     Object for managing graphics using skia.
 ]=]
 declare extern type GraphicsContext with
-    
+    function Clear(self,colour: Colour4)
+    function ExportImage(self): Image
 end

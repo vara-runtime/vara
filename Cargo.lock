@@ -4727,6 +4727,8 @@ dependencies = [
  "serde_json",
  "skia-safe",
  "vara_chrono",
+ "vara_colour",
+ "vara_media",
  "vara_util",
  "winit",
 ]
