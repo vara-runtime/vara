@@ -1,7 +1,6 @@
 use std::{path::Path, sync::Arc};
 
-use crate::{log_file_sink::LogFileSink, logger::Logger};
-
+use crate::{graphics_context::GraphicsContext, log_file_sink::LogFileSink, logger::Logger};
 
 #[derive(mlua::UserData)]
 pub struct Application{
@@ -39,5 +38,9 @@ impl Application {
         logger.file_sink = Some(Arc::clone(&self.log_file_sink));
 
         Ok(logger)
+    }
+    #[lua(name="GfxContext")]
+    fn create_gfx_context(&self) -> mlua::Result<GraphicsContext> {
+        Ok(GraphicsContext::new())
     }
 }

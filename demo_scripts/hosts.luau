@@ -10,3 +10,6 @@ local app = host.ApplicationBuilder()
 local logger = app:Logger()
 
 logger:Info("test")
+
+local graphics = app:GfxContext()
+print(graphics)

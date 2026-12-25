@@ -8,7 +8,10 @@
         - [x] application builder
         - [x] application
             - [x] logging
-            - [ ] window
+            - [ ] graphics
+                - [ ] windows
+                - [ ] skia
+                - [ ] image output
     - [ ] serde rework
         - [x] CSV
         - [x] XML
@@ -31,7 +34,6 @@
         - [x] passwords
             - [x] hashing
             - [x] verification
-    - [ ] skia
 - [ ] configuration
     - [ ] build folder
 

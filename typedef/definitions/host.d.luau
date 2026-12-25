@@ -20,6 +20,7 @@ declare extern type Application with
     read Name: string
     read Version: string
     function Logger(self): Logger
+    function GfxContext(self): GraphicsContext
 end
 
 
@@ -34,4 +35,13 @@ declare extern type Logger with
     function Warning(self,message: string) 
     function Error(self,message: string)
     function Critical(self,message: string)
+end
+
+--[=[
+    @class GraphicsContext
+
+    Object for managing graphics using skia.
+]=]
+declare extern type GraphicsContext with
+    
 end
