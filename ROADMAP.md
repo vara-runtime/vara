@@ -9,9 +9,14 @@
         - [x] application
             - [x] logging
             - [ ] graphics
-                - [ ] windows
-                - [ ] skia
-                - [ ] image output
+                - [x] image output
+                - [ ] shapes
+                - [ ] images
+                - [ ] text
+                - [ ] clipping
+            - [ ] window handling
+                - [ ] window events
+                - [ ] graphics output
     - [ ] serde rework
         - [x] CSV
         - [x] XML
