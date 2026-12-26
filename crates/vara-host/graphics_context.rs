@@ -11,11 +11,11 @@ pub struct GraphicsContext {
     pub stroke_style: StrokeStyle,
 }
 
-struct FillStyle {
+pub struct FillStyle {
     pub colour: skia_safe::Color4f
 }
 
-struct StrokeStyle {
+pub struct StrokeStyle {
     pub colour: skia_safe::Color4f,
     pub stroke_width: f32
 }
@@ -38,12 +38,12 @@ impl GraphicsContext {
         Ok(Self {
             surface,
             fill_style: FillStyle {
-                colour: skia_safe::Color4f::new(0.05,0.05,0.05,1.0)
+                colour: skia_safe::Color4f::new(0.5,0.5,0.5,1.0)
             },
 
             stroke_style: StrokeStyle {
-                colour: skia_safe::Color4f::new(0.0,0.0,0.0,1.0),
-                stroke_width: 5.0
+                colour: skia_safe::Color4f::new(0.2,0.2,0.2,1.0),
+                stroke_width: 2.0
             }
         })
     }
@@ -60,37 +60,28 @@ impl GraphicsContext {
 
     // shapes
 
-    #[lua(name="FillCircle")]
-    fn fill_circle(this: mlua::AnyUserData,position: mlua::Vector,radius: f32) -> mlua::Result<mlua::AnyUserData> {
+    #[lua(name="Circle")]
+    fn circle(this: mlua::AnyUserData,position: mlua::Vector,radius: f32) -> mlua::Result<mlua::AnyUserData> {
         {
             let mut gfx = this.borrow_mut::<GraphicsContext>()?;
         
-            let mut paint = skia_safe::Paint::default();
-            paint.set_anti_alias(true);
-            paint.set_color(gfx.fill_style.colour.to_color());
-            paint.set_style(skia_safe::PaintStyle::Fill);
+            let mut fill_paint = skia_safe::Paint::default();
+            fill_paint.set_anti_alias(true);
+            fill_paint.set_color(gfx.fill_style.colour.to_color());
+            fill_paint.set_style(skia_safe::PaintStyle::Fill);
 
-            gfx.surface.canvas().draw_circle((position.x(),position.y()), radius, &paint);
+            let mut stroke_paint = skia_safe::Paint::default();
+            stroke_paint.set_anti_alias(true);
+            stroke_paint.set_color(gfx.stroke_style.colour.to_color());
+            stroke_paint.set_stroke_width(gfx.stroke_style.stroke_width);
+            stroke_paint.set_style(skia_safe::PaintStyle::Stroke);
+
+            gfx.surface.canvas().draw_circle((position.x(),position.y()), radius, &fill_paint);
+            gfx.surface.canvas().draw_circle((position.x(),position.y()), radius, &stroke_paint);
         }
        
         Ok(this)
     }
-
-    #[lua(name="StrokeCircle")]
-    fn stroke_circle(this: mlua::AnyUserData,position: mlua::Vector,radius: f32) -> mlua::Result<mlua::AnyUserData> {
-        {
-            let mut gfx = this.borrow_mut::<GraphicsContext>()?;
-            let mut paint = skia_safe::Paint::default();
-            paint.set_anti_alias(true);
-            paint.set_color(gfx.stroke_style.colour.to_color());
-            paint.set_stroke_width(gfx.stroke_style.stroke_width);
-            paint.set_style(skia_safe::PaintStyle::Stroke);
-    
-            gfx.surface.canvas().draw_circle((position.x(),position.y()), radius, &paint);
-        }
-        Ok(this)
-    }
-
     // setters
     #[lua(name="SetStrokeStyle")]
     fn set_stroke_style(this: mlua::AnyUserData,colour: &Colour4,stroke_width: f32) -> mlua::Result<mlua::AnyUserData> {

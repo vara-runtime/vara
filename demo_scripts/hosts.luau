@@ -20,11 +20,10 @@ local clear_colour = colour.FromHex("#6495ED")
 
 graphics:Clear(clear_colour)
 
-graphics:SetStrokeStyle(colour.FromHex("#885bb6"), 5)
+graphics:SetStrokeStyle(colour.FromHex("#885bb6"), 2)
 graphics:SetFillStyle(colour.FromHex("#b47bd5"))
 
-graphics:FillCircle(vector.create(256,256), 128)
-graphics:StrokeCircle(vector.create(256,256), 128)
+graphics:Circle(vector.create(256,256), 128)
 
 local image = graphics:ExportImage()
 
