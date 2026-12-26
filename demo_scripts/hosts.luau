@@ -21,7 +21,7 @@ local clear_colour = colour.FromHex("#6495ED")
 graphics:Clear(clear_colour)
     :SetStrokeStyle(colour.FromHex("#885bb6"), 2)
     :SetFillStyle(colour.FromHex("#b47bd5"))
-    :Circle(vector.create(256,256), 128)
+    :Rect(vector.create(128,128),vector.create(256,256))
 
 local image = graphics:ExportImage()
 

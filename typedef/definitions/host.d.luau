@@ -46,6 +46,7 @@ declare extern type GraphicsContext with
     function Clear(self,colour: Colour4): GraphicsContext
     
     function Circle(self,position: vector,radius: number): GraphicsContext
+    function Rect(self,position: vector,size: vector): GraphicsContext
 
     function SetStrokeStyle(self,colour: Colour4,stroke_width: number): GraphicsContext
     function SetFillStyle(self,colour: Colour4): GraphicsContext
