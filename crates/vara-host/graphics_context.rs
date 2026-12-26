@@ -49,13 +49,17 @@ impl GraphicsContext {
     }
 
     #[lua(name="Clear")]
-    pub fn clear(&mut self, clear_colour: &Colour4) -> mlua::Result<()> {
+    pub fn clear(this: mlua::AnyUserData, clear_colour: &Colour4) -> mlua::Result<mlua::AnyUserData> {
 
         let (red,green,blue,alpha) = clear_colour.to_srgba()?;
 
         let skia_colour = skia_safe::Color4f::new(red,green,blue,alpha);
-        self.surface.canvas().clear(skia_colour);
-        Ok(())
+        {
+            let mut gfx = this.borrow_mut::<GraphicsContext>()?;
+            gfx.surface.canvas().clear(skia_colour);
+        }
+        
+        Ok(this)
     }
 
     // shapes

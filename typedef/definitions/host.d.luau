@@ -43,7 +43,7 @@ end
     Object for managing graphics using skia.
 ]=]
 declare extern type GraphicsContext with
-    function Clear(self,colour: Colour4)
+    function Clear(self,colour: Colour4): GraphicsContext
     
     function Circle(self,position: vector,radius: number): GraphicsContext
 
