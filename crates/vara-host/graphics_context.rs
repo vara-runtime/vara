@@ -4,7 +4,20 @@ use vara_colour::colour::Colour4;
 #[derive(mlua::UserData)]
 pub struct GraphicsContext {
     #[lua(skip)]
-    surface: skia_safe::Surface
+    pub surface: skia_safe::Surface,
+    #[lua(skip)]
+    pub fill_style: FillStyle,
+    #[lua(skip)]
+    pub stroke_style: StrokeStyle,
+}
+
+struct FillStyle {
+    pub colour: skia_safe::Color4f
+}
+
+struct StrokeStyle {
+    pub colour: skia_safe::Color4f,
+    pub stroke_width: f32
 }
 
 #[mlua::userdata_impl]
@@ -23,7 +36,15 @@ impl GraphicsContext {
             .ok_or_else(|| mlua::Error::external("Failed to create skia surface."))?;
 
         Ok(Self {
-            surface
+            surface,
+            fill_style: FillStyle {
+                colour: skia_safe::Color4f::new(0.05,0.05,0.05,1.0)
+            },
+
+            stroke_style: StrokeStyle {
+                colour: skia_safe::Color4f::new(0.0,0.0,0.0,1.0),
+                stroke_width: 5.0
+            }
         })
     }
 
@@ -37,8 +58,67 @@ impl GraphicsContext {
         Ok(())
     }
 
+    // shapes
+
+    #[lua(name="FillCircle")]
+    fn fill_circle(this: mlua::AnyUserData,position: mlua::Vector,radius: f32) -> mlua::Result<mlua::AnyUserData> {
+        {
+            let mut gfx = this.borrow_mut::<GraphicsContext>()?;
+        
+            let mut paint = skia_safe::Paint::default();
+            paint.set_anti_alias(true);
+            paint.set_color(gfx.fill_style.colour.to_color());
+            paint.set_style(skia_safe::PaintStyle::Fill);
+
+            gfx.surface.canvas().draw_circle((position.x(),position.y()), radius, &paint);
+        }
+       
+        Ok(this)
+    }
+
+    #[lua(name="StrokeCircle")]
+    fn stroke_circle(this: mlua::AnyUserData,position: mlua::Vector,radius: f32) -> mlua::Result<mlua::AnyUserData> {
+        {
+            let mut gfx = this.borrow_mut::<GraphicsContext>()?;
+            let mut paint = skia_safe::Paint::default();
+            paint.set_anti_alias(true);
+            paint.set_color(gfx.stroke_style.colour.to_color());
+            paint.set_stroke_width(gfx.stroke_style.stroke_width);
+            paint.set_style(skia_safe::PaintStyle::Stroke);
+    
+            gfx.surface.canvas().draw_circle((position.x(),position.y()), radius, &paint);
+        }
+        Ok(this)
+    }
+
+    // setters
+    #[lua(name="SetStrokeStyle")]
+    fn set_stroke_style(this: mlua::AnyUserData,colour: &Colour4,stroke_width: f32) -> mlua::Result<mlua::AnyUserData> {
+        let (red,green,blue,alpha) = colour.to_srgba()?;
+        let skia_colour = skia_safe::Color4f::new(red,green,blue,alpha);
+    
+        {
+            let mut gfx = this.borrow_mut::<GraphicsContext>()?;
+            gfx.stroke_style.colour = skia_colour;
+            gfx.stroke_style.stroke_width = stroke_width;
+        }
+        Ok(this)
+    }
+    #[lua(name="SetFillStyle")]
+    fn set_fill_style(this: mlua::AnyUserData,colour: &Colour4) -> mlua::Result<mlua::AnyUserData> {
+        let (red,green,blue,alpha) = colour.to_srgba()?;
+        let skia_colour = skia_safe::Color4f::new(red,green,blue,alpha);
+        {
+            let mut gfx = this.borrow_mut::<GraphicsContext>()?;
+            gfx.fill_style.colour = skia_colour;
+        }
+
+        Ok(this)
+    }
+
     #[lua(name="ExportImage")]
     pub fn output_image(&mut self) -> mlua::Result<vara_media::Image> {
+
         let width = self.surface.width();
         let height = self.surface.height();
 

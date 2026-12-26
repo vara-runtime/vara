@@ -18,10 +18,14 @@ local graphics = app:GfxContext(512,512)
 
 local clear_colour = colour.FromHex("#6495ED")
 
-graphics:Clear(colour.FromHex("#6495ED"))
-local image = graphics:ExportImage()
+graphics:Clear(clear_colour)
 
-print(clear_colour)
-print(image:GetPixel(1,1))
+graphics:SetStrokeStyle(colour.FromHex("#885bb6"), 5)
+graphics:SetFillStyle(colour.FromHex("#b47bd5"))
+
+graphics:FillCircle(vector.create(256,256), 128)
+graphics:StrokeCircle(vector.create(256,256), 128)
+
+local image = graphics:ExportImage()
 
 fs.File("demo_scripts/images/skia.png"):Write(image:Encode("PNG"))
