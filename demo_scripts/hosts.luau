@@ -19,9 +19,10 @@ local graphics = app:GfxContext(512,512)
 local clear_colour = colour.FromHex("#6495ED")
 
 graphics:Clear(clear_colour)
-    :SetStrokeStyle(colour.FromHex("#885bb6"), 2)
+    :SetStrokeStyle(colour.FromHex("#885bb6"), 10)
     :SetFillStyle(colour.FromHex("#b47bd5"))
-    :Rect(vector.create(128,128),vector.create(256,256))
+    :Line(vector.create(128,128),vector.create(384,384))
+    :Line(vector.create(384,384),vector.create(384,128))
 
 local image = graphics:ExportImage()
 

@@ -17,7 +17,7 @@ pub struct FillStyle {
 
 pub struct StrokeStyle {
     pub colour: skia_safe::Color4f,
-    pub stroke_width: f32
+    pub stroke_width: f32,
 }
 
 #[mlua::userdata_impl]
@@ -43,7 +43,7 @@ impl GraphicsContext {
 
             stroke_style: StrokeStyle {
                 colour: skia_safe::Color4f::new(0.2,0.2,0.2,1.0),
-                stroke_width: 2.0
+                stroke_width: 2.0,
             }
         })
     }
@@ -105,6 +105,24 @@ impl GraphicsContext {
 
             gfx.surface.canvas().draw_rect(skia_safe::Rect::from_xywh(position.x(),position.y(),size.x(),size.y()), &fill_paint);
             gfx.surface.canvas().draw_rect(skia_safe::Rect::from_xywh(position.x(),position.y(),size.x(),size.y()), &stroke_paint);
+        }
+       
+        Ok(this)
+    }
+
+    #[lua(name="Line")]
+    fn line(this: mlua::AnyUserData,position_0: mlua::Vector,position_1: mlua::Vector) -> mlua::Result<mlua::AnyUserData> {
+        {
+            let mut gfx = this.borrow_mut::<GraphicsContext>()?;
+        
+            let mut paint = skia_safe::Paint::default();
+            paint.set_anti_alias(true);
+            paint.set_color(gfx.stroke_style.colour.to_color());
+            paint.set_stroke_width(gfx.stroke_style.stroke_width);
+            paint.set_stroke_cap(skia_safe::PaintCap::Round);
+            paint.set_style(skia_safe::PaintStyle::Fill);
+
+            gfx.surface.canvas().draw_line((position_0.x(),position_0.y()),(position_1.x(),position_1.y()),&paint);
         }
        
         Ok(this)
