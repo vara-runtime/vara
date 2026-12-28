@@ -171,7 +171,40 @@ impl GraphicsContext {
         Ok(this)
     }
 
-    
+    // canvas sate
+    #[lua(name="SaveState")]
+    fn save_state(this: mlua::AnyUserData) -> mlua::Result<mlua::AnyUserData> {
+        {
+            let mut gfx = this.borrow_mut::<GraphicsContext>()?;
+            gfx.surface.canvas().save();
+        }
+        Ok(this)
+    }
+
+    #[lua(name="RestoreState")]
+    fn restore_state(this: mlua::AnyUserData) -> mlua::Result<mlua::AnyUserData> {
+        {
+            let mut gfx = this.borrow_mut::<GraphicsContext>()?;
+            gfx.surface.canvas().restore();
+        }
+        Ok(this)
+    }
+
+
+    #[lua(name="ClipRect")]
+    fn clip_rect(this: mlua::AnyUserData,position: mlua::Vector,size: mlua::Vector) -> mlua::Result<mlua::AnyUserData> {
+        {
+            let mut gfx = this.borrow_mut::<GraphicsContext>()?;
+            gfx.surface.canvas().clip_rect(
+                &skia_safe::Rect::from_xywh(position.x(), position.y(), size.x(), size.y()),
+                skia_safe::ClipOp::Intersect,
+                true
+            );
+        }
+        
+        Ok(this)
+    }
+
     // setters
     #[lua(name="SetStrokeStyle")]
     fn set_stroke_style(this: mlua::AnyUserData,colour: &Colour4,stroke_width: f32) -> mlua::Result<mlua::AnyUserData> {
