@@ -127,6 +127,51 @@ impl GraphicsContext {
        
         Ok(this)
     }
+    
+    #[lua(name="DrawImage")]
+    fn draw_image(this: mlua::AnyUserData,image: &vara_media::Image,position: mlua::Vector,size: Option<mlua::Vector>) -> mlua::Result<mlua::AnyUserData> {
+        let colour_space = skia_safe::ColorSpace::new_srgb_linear();
+        let image_info = skia_safe::ImageInfo::new(
+            (image.width as i32,image.height as i32),
+            skia_safe::ColorType::RGBAF32,
+            skia_safe::AlphaType::Premul,
+            colour_space
+        );
+
+        let row_bytes = image.width as usize * 4  * std::mem::size_of::<f32>();
+
+        let bytes = bytemuck::cast_slice(&image.data);
+        let skia_image = skia_safe::images::raster_from_data(
+            &image_info, 
+            skia_safe::Data::new_copy(bytes), 
+            row_bytes
+        ).ok_or_else(|| "Failed to create skia image".into_lua_err())?;
+
+        {
+            let mut gfx = this.borrow_mut::<GraphicsContext>()?;
+    
+            if let Some(size) = size {
+                gfx.surface.canvas().draw_image_rect(
+                    skia_image,
+                    None,
+                    skia_safe::Rect::from_xywh(position.x(),position.y(),size.x(),size.y()),
+                    &skia_safe::Paint::default()
+                );
+            } else {
+                gfx.surface.canvas().draw_image(
+                    skia_image,
+                    (position.x(),position.y()),
+                    Some(&skia_safe::Paint::default())
+                );
+            }
+          
+        }
+
+
+        Ok(this)
+    }
+
+    
     // setters
     #[lua(name="SetStrokeStyle")]
     fn set_stroke_style(this: mlua::AnyUserData,colour: &Colour4,stroke_width: f32) -> mlua::Result<mlua::AnyUserData> {

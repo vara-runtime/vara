@@ -10,11 +10,11 @@
             - [x] logging
             - [ ] graphics
                 - [x] image output
-                - [ ] shapes
+                - [xz] shapes
                     - [x] rect
                     - [x] circle
                     - [x] line
-                - [ ] images
+                - [x] images
                 - [ ] text
                 - [ ] clipping
             - [ ] window handling

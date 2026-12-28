@@ -2,6 +2,7 @@
 const colour = require("@vara/colour")
 const fs = require("@vara/fs")
 const host = require("@vara/host")
+const media = require("@vara/media")
 
 local app = host.ApplicationBuilder()
     :SetName("Test Application")
@@ -11,19 +12,17 @@ local app = host.ApplicationBuilder()
     :Build()
 
 local logger = app:Logger()
-
 logger:Info("test")
 
 local graphics = app:GfxContext(512,512)
 
 local clear_colour = colour.FromHex("#6495ED")
 
+local test_image = media.Image("demo_scripts/images/monarch.png")
+
 graphics:Clear(clear_colour)
     :SetStrokeStyle(colour.FromHex("#885bb6"), 10)
     :SetFillStyle(colour.FromHex("#b47bd5"))
-    :Line(vector.create(128,128),vector.create(384,384))
-    :Line(vector.create(384,384),vector.create(384,128))
+    :DrawImage(test_image, vector.zero,vector.create(256,256))
 
-local image = graphics:ExportImage()
-
-fs.File("demo_scripts/images/skia.png"):Write(image:Encode("PNG"))
+fs.File("demo_scripts/images/skia.png"):Write(graphics:ExportImage():Encode("PNG"))
