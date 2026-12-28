@@ -1,4 +1,5 @@
 use mlua::ExternalError;
+use skia_safe::Font;
 use vara_colour::colour::Colour4;
 
 #[derive(mlua::UserData)]
@@ -171,6 +172,36 @@ impl GraphicsContext {
         Ok(this)
     }
 
+    #[lua(name="Text")]
+    fn text(this: mlua::AnyUserData,text: String,position: mlua::Vector,font_size: Option<f32>) -> mlua::Result<mlua::AnyUserData> {
+        let font_mgr = skia_safe::FontMgr::default();
+
+        let typeface = font_mgr.match_family_style("Arial", skia_safe::FontStyle::normal())
+            .ok_or_else(|| "failed to load typeface".into_lua_err())?;
+        
+        let font = Font::from_typeface(typeface,font_size.unwrap_or(18.0));
+
+        {
+            let mut gfx = this.borrow_mut::<GraphicsContext>()?;
+
+            let mut fill_paint = skia_safe::Paint::default();
+            fill_paint.set_anti_alias(true);
+            fill_paint.set_color(gfx.fill_style.colour.to_color());
+            fill_paint.set_style(skia_safe::PaintStyle::Fill);
+
+            let mut stroke_paint = skia_safe::Paint::default();
+            stroke_paint.set_anti_alias(true);
+            stroke_paint.set_color(gfx.stroke_style.colour.to_color());
+            stroke_paint.set_stroke_width(gfx.stroke_style.stroke_width);
+            stroke_paint.set_style(skia_safe::PaintStyle::Stroke);
+
+            gfx.surface.canvas().draw_str(&text,(position.x(),position.y()),&font,&fill_paint);
+            gfx.surface.canvas().draw_str(&text,(position.x(),position.y()),&font,&stroke_paint);            
+        }
+
+        Ok(this)
+    }
+
     // canvas sate
     #[lua(name="SaveState")]
     fn save_state(this: mlua::AnyUserData) -> mlua::Result<mlua::AnyUserData> {
@@ -190,7 +221,6 @@ impl GraphicsContext {
         Ok(this)
     }
 
-
     #[lua(name="ClipRect")]
     fn clip_rect(this: mlua::AnyUserData,position: mlua::Vector,size: mlua::Vector) -> mlua::Result<mlua::AnyUserData> {
         {
@@ -201,7 +231,7 @@ impl GraphicsContext {
                 true
             );
         }
-        
+
         Ok(this)
     }
 

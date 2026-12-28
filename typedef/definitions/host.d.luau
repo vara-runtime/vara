@@ -49,7 +49,8 @@ declare extern type GraphicsContext with
     function Rect(self,position: vector,size: vector): GraphicsContext
     function Line(self,position_0: vector,position_1: vector): GraphicsContext
     function DrawImage(self,image: Image,position: vector,size: vector?): GraphicsContext
-        
+    function Text(self,text: string,position: vector,font_size: number?): GraphicsContext
+
     function SaveState(self): GraphicsContext
     function RestoreState(self): GraphicsContext
     

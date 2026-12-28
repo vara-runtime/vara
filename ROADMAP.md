@@ -15,8 +15,8 @@
                     - [x] circle
                     - [x] line
                 - [x] images
-                - [ ] text
-                - [ ] clipping
+                - [x] text
+                - [x] clipping
             - [ ] window handling
                 - [ ] window events
                 - [ ] graphics output
